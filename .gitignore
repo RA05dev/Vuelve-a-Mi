@@ -11,3 +11,10 @@ app/google-services.json
 *.jks
 *.keystore
 service-account*.json
+
+# Server credentials and local tooling
+*firebase-adminsdk*.json
+*.secrets.env
+node_modules/
+.supabase/
+supabase/.temp/

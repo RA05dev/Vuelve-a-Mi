@@ -26,3 +26,7 @@ Cada sprint requiere validación propia. Para el chat se prefieren mensajes estr
 
 - https://supabase.com/docs/guides/auth/third-party/firebase-auth
 - https://developer.android.com/build/releases/agp-8-5-0-release-notes
+
+## Autorización en Spark
+
+La función `firebase-access` se implementa en Supabase Edge Functions para habilitar el rol desde una sesión Firebase verificada. Ver [contrato y despliegue](autorizacion-firebase-supabase.md). Despliegue y pruebas reales pendientes.

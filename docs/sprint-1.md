@@ -1,6 +1,6 @@
 # Sprint 1 — Autenticación y perfil
 
-Estado: iniciado con diseño y migración local propuesta. Integraciones remotas y pantallas pendientes.
+Estado: migración local propuesta y función firebase-access implementada/probada localmente. Despliegue, integración Android y pruebas remotas pendientes.
 
 ## Historias y aceptación
 
@@ -12,7 +12,7 @@ Estado: iniciado con diseño y migración local propuesta. Integraciones remotas
 ## Orden de trabajo
 
 1. Revisar/aplicar migración de perfiles en entorno de desarrollo y validar RLS con dos identidades.
-2. Configurar Firebase como proveedor externo de Supabase para proyecto `vuelve-a-mi` y emisión confiable del claim `role: authenticated`. Renovar token con reintento limitado tras alta; el trigger puede ser asíncrono.
+2. Configurar Firebase como proveedor externo de Supabase para proyecto `vuelve-a-mi` y emisión confiable del claim `role: authenticated`. Usar la Edge Function firebase-access y renovar token tras respuesta satisfactoria; ver autorizacion-firebase-supabase.md.
 3. Integrar SDK Firebase Android, repositorio de identidad y estados de UI; configurar acceso a Supabase con token Firebase.
 4. Registro, acceso, recuperación, cierre y recuperación de registro parcial.
 5. Perfil y Storage privado para avatar con políticas por propietario.
@@ -23,7 +23,7 @@ Estado: iniciado con diseño y migración local propuesta. Integraciones remotas
 - applicationId: `com.example.aplicacionesmoviles`.
 - Firebase: `vuelve-a-mi`; JSON local presente. Proveedor email/contraseña habilitado según usuario, aún no probado por esta base.
 - Supabase: `https://obqvmdvrxhgdijktvfqz.supabase.co`; clave publicable ya recibida. No hacen falta nuevas claves de cliente.
-- Las credenciales de servidor no se guardan en Android ni en el repositorio. Si se requiere activar facturación para desplegar funciones, revisar costo y solicitar decisión antes de hacerlo.
+- Las credenciales de servidor no se guardan en Android ni en el repositorio. Se mantiene Firebase Spark y se usan Edge Functions de Supabase dentro del plan gratuito. No activar facturación.
 
 ## Validación pendiente de la migración
 

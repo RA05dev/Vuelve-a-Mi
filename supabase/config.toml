@@ -1,0 +1,6 @@
+project_id = "vuelve-a-mi"
+
+[functions.firebase-access]
+# Firebase tokens are verified by Firebase Admin inside the handler.
+# The gateway's legacy Supabase JWT check cannot authorize this bootstrap flow.
+verify_jwt = false
