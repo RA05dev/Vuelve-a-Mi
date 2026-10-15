@@ -1,5 +1,6 @@
 package com.example.aplicacionesmoviles.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
 import android.widget.ImageButton
@@ -18,6 +19,14 @@ import com.example.aplicacionesmoviles.R
 
 class MainActivity : AppCompatActivity() {
     private lateinit var accountModel: AccountViewModel
+    private lateinit var publications: PublicationsViewModel
+    private var homeController: HomeController? = null
+    private val publicationLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) publications.refresh()
+    }
+    fun openPublication(type: String) {
+        publicationLauncher.launch(Intent(this, PublicarActivity::class.java).putExtra("tipo", type))
+    }
     private val photoPicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) accountModel.uploadAvatar(contentResolver, uri)
     }
@@ -25,6 +34,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val model = ViewModelProvider(this)[AccountViewModel::class.java]
         accountModel = model
+        publications = ViewModelProvider(this)[PublicationsViewModel::class.java]
         var displayed: AccountScreen? = null
         fun text(id: Int) = findViewById<EditText?>(id)?.text?.toString().orEmpty()
         fun click(id: Int, action: () -> Unit) { findViewById<View?>(id)?.setOnClickListener { action() } }
@@ -35,7 +45,9 @@ class MainActivity : AppCompatActivity() {
         }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (displayed == AccountScreen.WELCOME) finish() else model.back()
+                if (model.state.value?.busy != true) {
+                    if (displayed == AccountScreen.WELCOME || displayed == AccountScreen.HOME) finish() else model.back()
+                }
             }
         })
         model.state.observe(this) { state ->
@@ -46,9 +58,15 @@ class MainActivity : AppCompatActivity() {
                     AccountScreen.LOGIN -> R.layout.activity_login
                     AccountScreen.REGISTER, AccountScreen.COMPLETE -> R.layout.activity_registro
                     AccountScreen.RECOVER -> R.layout.activity_recuperar
+                    AccountScreen.HOME -> R.layout.activity_inicio
                     AccountScreen.PROFILE -> R.layout.activity_perfil
                     AccountScreen.EDIT -> R.layout.activity_editar_perfil
                 })
+                homeController?.dispose()
+                homeController = if (state.screen == AccountScreen.HOME) HomeController(this, model, publications).also {
+                    it.renderFeed(publications.state.value!!)
+                    publications.refresh()
+                } else null
                 click(R.id.btnIngresar) { model.navigate(AccountScreen.LOGIN) }
                 click(R.id.txtRegistro) { model.navigate(AccountScreen.REGISTER) }
                 click(R.id.txtIrLogin) { model.navigate(AccountScreen.LOGIN) }
@@ -117,9 +135,12 @@ class MainActivity : AppCompatActivity() {
             label(R.id.txtCorreoPerfil, state.email)
             label(R.id.txtTelefonoPerfil, state.phone.ifBlank { "Sin teléfono registrado" })
             label(R.id.txtVerificacion, if (state.verified) "Correo verificado" else "Correo sin verificar · toca para verificar")
+            homeController?.render(state)
+            if (state.screen == AccountScreen.WELCOME) publications.reset()
             label(R.id.txtEstado, state.message)
             findViewById<View?>(R.id.progress)?.visibility = if (state.busy) View.VISIBLE else View.GONE
         }
+        publications.state.observe(this) { state -> homeController?.renderFeed(state) }
         model.notice.observe(this) { text ->
             if (text != null) {
                 model.noticeShown()
@@ -131,7 +152,15 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (::accountModel.isInitialized) accountModel.refreshVerification()
+        if (::accountModel.isInitialized) {
+            accountModel.refreshVerification()
+            if (accountModel.state.value?.screen == AccountScreen.HOME) publications.refresh()
+        }
+    }
+
+    override fun onDestroy() {
+        homeController?.dispose()
+        super.onDestroy()
     }
 
     private fun passwordToggle(field: EditText, button: ImageButton) {
