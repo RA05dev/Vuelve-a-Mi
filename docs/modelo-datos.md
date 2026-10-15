@@ -1,10 +1,10 @@
 # Modelo lógico de datos
 
-Diseño propuesto; aún no hay migraciones ejecutadas ni tablas remotas verificadas. Se conserva el dominio de la matriz HU01–HU10 del informe y se adapta la persistencia a PostgreSQL.
+Perfiles implementado y validado en Supabase el 15/10/2026; las demás entidades continúan como diseño propuesto. Se conserva el dominio de la matriz HU01–HU10 del informe y se adapta la persistencia a PostgreSQL.
 
 | Entidad del informe | Diseño propuesto | Sprint |
 |---|---|---|
-| USUARIOS | perfiles: firebase_uid text PK, nombre, avatar_path nullable, created_at, updated_at. Identidad y contraseña en Firebase Auth. | 1 |
+| USUARIOS | perfiles: firebase_uid text PK, nombre, telefono, created_at, updated_at; avatar privado en avatars/<UID>/avatar.jpg. Identidad y contraseña en Firebase Auth. | 1 |
 | PUBLICACIONES | publicaciones: UUID PK, autor_uid FK perfiles, tipo perdido/encontrado, descripción, categoria_id, estacion_id, fecha del suceso, estado, created_at. | 2 |
 | CATEGORIAS | categorias: id PK, nombre único, activo. Catálogo común para ambos tipos. | 2 |
 | ESTACIONES | estaciones: id PK, nombre único, latitud, longitud, orden. Validar catálogo completo antes del mapa. | 2–3 |

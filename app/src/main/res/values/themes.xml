@@ -1,7 +1,7 @@
 <resources>
-    <style name="Theme.VuelveAMi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">#00695C</item>
-        <item name="colorPrimaryVariant">#004D40</item>
-        <item name="colorOnPrimary">#FFFFFF</item>
+    <style name="Theme.VuelveAMi" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#32CD32</item>
+        <item name="colorPrimaryVariant">#4CAF50</item>
+        <item name="colorOnPrimary">#153015</item>
     </style>
 </resources>

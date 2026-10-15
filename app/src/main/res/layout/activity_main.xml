@@ -1,9 +1,47 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:gravity="center" android:padding="32dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/app_name" android:textAppearance="?attr/textAppearanceHeadline4" android:gravity="center" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="24dp" android:text="@string/welcome"
-        android:textAppearance="?attr/textAppearanceBody1" android:gravity="center" />
-</LinearLayout>
+<?xml version='1.0' encoding='utf-8'?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/main">
+
+    <!-- FONDO -->
+  <ImageView
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:src="@drawable/fondo_inicio"
+      android:scaleType="centerCrop" />
+  <ImageView
+      android:id="@+id/logo"
+      android:layout_width="250dp"
+      android:layout_height="250dp"
+      android:src="@drawable/logo"
+      android:layout_centerHorizontal="true"
+      android:layout_marginTop="40dp" />
+
+    <!-- BOTÓN INGRESAR -->
+  <Button
+      android:id="@+id/btnIngresar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:text="@string/ingresar"
+      android:textColor="#153015"
+      android:backgroundTint="#32CD32"
+      android:layout_alignParentBottom="true"
+      android:layout_marginStart="40dp"
+      android:layout_marginEnd="40dp"
+      android:layout_marginBottom="120dp" />
+
+    <!-- TEXTO REGISTRO -->
+  <TextView
+      android:id="@+id/txtRegistro"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="@string/registro"
+      android:textColor="#FFFFFF"
+      android:textSize="15sp"
+      android:textStyle="bold"
+      android:layout_centerHorizontal="true"
+      android:layout_alignParentBottom="true"
+      android:layout_marginBottom="50dp"
+      android:minHeight="48dp" />
+</RelativeLayout>
