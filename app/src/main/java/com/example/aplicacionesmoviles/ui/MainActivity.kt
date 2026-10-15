@@ -40,7 +40,6 @@ class MainActivity : AppCompatActivity() {
                 })
                 click(R.id.btnIngresar) { model.navigate(AccountScreen.LOGIN) }
                 click(R.id.txtRegistro) { model.navigate(AccountScreen.REGISTER) }
-                click(R.id.btnGoRegister) { model.navigate(AccountScreen.REGISTER) }
                 click(R.id.txtIrLogin) { model.navigate(AccountScreen.LOGIN) }
                 click(R.id.txtRecuperar) { model.navigate(AccountScreen.RECOVER) }
                 click(R.id.txtVolverLogin) { model.back() }
@@ -48,10 +47,6 @@ class MainActivity : AppCompatActivity() {
                 click(R.id.btnRegister) { model.submit(text(R.id.etNombre), text(R.id.etCorreo), text(R.id.etPassword), text(R.id.etTelefono)) }
                 click(R.id.btnRecuperar) { model.recover(text(R.id.etCorreoRecuperar)) }
                 click(R.id.btnEditarPerfil) { model.navigate(AccountScreen.EDIT) }
-                click(R.id.btnOpTelefono) { model.navigate(AccountScreen.EDIT) }
-                click(R.id.btnOpSeguridad) { model.navigate(AccountScreen.RECOVER) }
-                click(R.id.btnVolver) { model.back() }
-                click(R.id.btnVolverEditar) { model.back() }
                 click(R.id.btnLogout) { model.logout() }
                 click(R.id.btnGuardarPerfil) { model.submit(text(R.id.editNombre), state.email, "", text(R.id.editTelefono)) }
                 if (state.screen == AccountScreen.EDIT) {
