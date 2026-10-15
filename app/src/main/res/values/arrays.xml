@@ -1,0 +1,32 @@
+<resources>
+    <!-- Catálogo completo, de sur a norte. Fuente: guía oficial de Línea 1. -->
+    <string-array name="home_estaciones">
+        <item>Todas las estaciones</item>
+        <item>Villa El Salvador</item>
+        <item>Parque Industrial</item>
+        <item>Pumacahua</item>
+        <item>Villa María</item>
+        <item>María Auxiliadora</item>
+        <item>San Juan</item>
+        <item>Atocongo</item>
+        <item>Jorge Chávez</item>
+        <item>Ayacucho</item>
+        <item>Cabitos</item>
+        <item>Angamos</item>
+        <item>San Borja Sur</item>
+        <item>La Cultura</item>
+        <item>Nicolás Arriola</item>
+        <item>Gamarra</item>
+        <item>Miguel Grau</item>
+        <item>El Ángel</item>
+        <item>Presbítero Maestro</item>
+        <item>Caja de Agua</item>
+        <item>Pirámide del Sol</item>
+        <item>Los Jardines</item>
+        <item>Los Postes</item>
+        <item>San Carlos</item>
+        <item>San Martín</item>
+        <item>Santa Rosa</item>
+        <item>Bayóvar</item>
+    </string-array>
+</resources>

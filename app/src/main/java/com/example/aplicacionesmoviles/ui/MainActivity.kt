@@ -16,7 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 
-class MainActivity : AppCompatActivity() {
+open class MainActivity : AppCompatActivity() {
     private lateinit var accountModel: AccountViewModel
     private val photoPicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) accountModel.uploadAvatar(contentResolver, uri)
@@ -26,6 +26,7 @@ class MainActivity : AppCompatActivity() {
         val model = ViewModelProvider(this)[AccountViewModel::class.java]
         accountModel = model
         var displayed: AccountScreen? = null
+        var home: HomeController? = null
         fun text(id: Int) = findViewById<EditText?>(id)?.text?.toString().orEmpty()
         fun click(id: Int, action: () -> Unit) { findViewById<View?>(id)?.setOnClickListener { action() } }
         fun label(id: Int, value: String) { findViewById<TextView?>(id)?.text = value }
@@ -35,7 +36,9 @@ class MainActivity : AppCompatActivity() {
         }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (displayed == AccountScreen.WELCOME) finish() else model.back()
+                if (model.state.value?.busy != true) {
+                    if (displayed == AccountScreen.WELCOME || displayed == AccountScreen.HOME) finish() else model.back()
+                }
             }
         })
         model.state.observe(this) { state ->
@@ -46,9 +49,11 @@ class MainActivity : AppCompatActivity() {
                     AccountScreen.LOGIN -> R.layout.activity_login
                     AccountScreen.REGISTER, AccountScreen.COMPLETE -> R.layout.activity_registro
                     AccountScreen.RECOVER -> R.layout.activity_recuperar
+                    AccountScreen.HOME -> R.layout.activity_inicio
                     AccountScreen.PROFILE -> R.layout.activity_perfil
                     AccountScreen.EDIT -> R.layout.activity_editar_perfil
                 })
+                home = if (state.screen == AccountScreen.HOME) HomeController(this, model) else null
                 click(R.id.btnIngresar) { model.navigate(AccountScreen.LOGIN) }
                 click(R.id.txtRegistro) { model.navigate(AccountScreen.REGISTER) }
                 click(R.id.txtIrLogin) { model.navigate(AccountScreen.LOGIN) }
@@ -117,6 +122,7 @@ class MainActivity : AppCompatActivity() {
             label(R.id.txtCorreoPerfil, state.email)
             label(R.id.txtTelefonoPerfil, state.phone.ifBlank { "Sin teléfono registrado" })
             label(R.id.txtVerificacion, if (state.verified) "Correo verificado" else "Correo sin verificar · toca para verificar")
+            home?.render(state)
             label(R.id.txtEstado, state.message)
             findViewById<View?>(R.id.progress)?.visibility = if (state.busy) View.VISIBLE else View.GONE
         }

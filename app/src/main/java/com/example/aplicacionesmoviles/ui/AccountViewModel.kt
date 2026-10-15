@@ -21,7 +21,7 @@ import com.google.firebase.auth.FirebaseAuthException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-enum class AccountScreen { WELCOME, LOGIN, REGISTER, RECOVER, COMPLETE, PROFILE, EDIT }
+enum class AccountScreen { WELCOME, LOGIN, REGISTER, RECOVER, COMPLETE, HOME, PROFILE, EDIT }
 data class AccountState(val screen: AccountScreen = AccountScreen.WELCOME, val busy: Boolean = false, val name: String = "", val email: String = "", val phone: String = "", val verified: Boolean = false, val avatar: Bitmap? = null, val message: String = "")
 
 class AccountViewModel : ViewModel() {
@@ -40,14 +40,15 @@ class AccountViewModel : ViewModel() {
 
     fun navigate(screen: AccountScreen) {
         if (current.busy) return
-        val target = if (repo.signedIn && screen in listOf(AccountScreen.LOGIN, AccountScreen.REGISTER)) { if (profileReady) AccountScreen.PROFILE else AccountScreen.COMPLETE } else screen
+        val target = if (repo.signedIn && screen in listOf(AccountScreen.LOGIN, AccountScreen.REGISTER)) { if (profileReady) AccountScreen.HOME else AccountScreen.COMPLETE } else screen
         mutable.value = current.copy(screen = target, message = "")
     }
     fun back() {
         navigate(when (current.screen) {
             AccountScreen.EDIT -> AccountScreen.PROFILE
-            AccountScreen.RECOVER -> if (repo.signedIn) AccountScreen.PROFILE else AccountScreen.LOGIN
-            else -> AccountScreen.WELCOME
+            AccountScreen.PROFILE -> AccountScreen.HOME
+            AccountScreen.RECOVER -> if (repo.signedIn && profileReady) AccountScreen.PROFILE else AccountScreen.LOGIN
+            else -> if (repo.signedIn && profileReady) AccountScreen.HOME else AccountScreen.WELCOME
         })
     }
     fun submit(name: String, email: String, password: String, phone: String = "", oldPassword: String = "", newPassword: String = "") {
@@ -103,8 +104,9 @@ class AccountViewModel : ViewModel() {
         repo.authorize()
         val stored = repo.profile() ?: newName?.let { repo.createProfile(it, phone) }
         profileReady = stored != null
+        val destination = if (stored == null) AccountScreen.COMPLETE else AccountScreen.HOME
         mutable.value = AccountState(
-            screen = if (stored == null) AccountScreen.COMPLETE else AccountScreen.PROFILE,
+            screen = destination,
             busy = true, name = stored?.name ?: repo.suggestedName, phone = stored?.phone ?: phone, email = repo.email, verified = repo.verified,
             message = if (stored == null) "Tu cuenta está creada. Guarda tu nombre para completar el perfil." else "",
         )
