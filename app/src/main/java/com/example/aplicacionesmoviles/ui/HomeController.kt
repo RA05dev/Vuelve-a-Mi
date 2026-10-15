@@ -42,6 +42,7 @@ class HomeController(private val activity: MainActivity, private val model: Acco
     private var syncingFavorite = false
 
     init {
+        activity.findViewById<View>(R.id.navHome).isSelected = true
         spinner.adapter = ArrayAdapter.createFromResource(activity, R.array.home_estaciones, R.layout.spinner_estacion_selected)
             .apply { setDropDownViewResource(R.layout.spinner_estacion_dropdown) }
         val initial = stations.indexOf(preferences.getString(favoriteKey, null)).coerceAtLeast(0)
@@ -93,7 +94,7 @@ class HomeController(private val activity: MainActivity, private val model: Acco
         bind(R.id.navPerfil) { model.navigate(AccountScreen.PROFILE) }
         bind(R.id.btnPerfil) { model.navigate(AccountScreen.PROFILE) }
         bind(R.id.navHome) { activity.findViewById<View>(R.id.mainScrollView).scrollTo(0, 0); feed.refresh() }
-        bind(R.id.navBuscar) { focusSearch() }
+        bind(R.id.navBuscar) { activity.openSearch(search.text.toString()) }
         bind(R.id.navMisReportes) { notice(R.string.home_reportes_pendiente) }
         bind(R.id.btnPerdi) { activity.openPublication("PERDIDO") }
         bind(R.id.btnEncontre) { activity.openPublication("ENCONTRADO") }
@@ -210,10 +211,6 @@ class HomeController(private val activity: MainActivity, private val model: Acco
         activity.findViewById<View>(R.id.homeRoot).requestFocus()
     }
 
-    private fun focusSearch() {
-        search.requestFocus()
-        (activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(search, InputMethodManager.SHOW_IMPLICIT)
-    }
     private fun bind(id: Int, action: () -> Unit) {
         activity.findViewById<View>(id).setOnClickListener { if (model.state.value?.busy != true) action() }
     }

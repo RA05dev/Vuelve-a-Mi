@@ -1,3 +1,6 @@
 sdk.dir=/ruta/al/Android/Sdk
 SUPABASE_URL=https://tu-proyecto.supabase.co
 SUPABASE_PUBLISHABLE_KEY=tu-clave-publicable
+
+# Clave Maps Android autorizada; no subir local.properties.
+MAPS_API_KEY=

@@ -7,11 +7,11 @@ Perfiles del Sprint 1 y publicaciones/catálogos del Sprint 2 creados en Supabas
 | USUARIOS | perfiles: firebase_uid text PK, nombre, telefono, created_at, updated_at; avatar privado en avatars/<UID>/avatar.jpg. Identidad y contraseña en Firebase Auth. | 1 |
 | PUBLICACIONES | publicaciones: UUID PK, autor_uid FK perfiles ON DELETE CASCADE, tipo, titulo, descripcion, categoria_id, estacion_id, fecha_suceso, estado, foto_path generado, created_at, updated_at. | 2 |
 | CATEGORIAS | categorias: id PK, nombre único, activo. Catálogo común para ambos tipos. | 2 |
-| ESTACIONES | estaciones: id PK, nombre único, latitud, longitud, orden. Validar catálogo completo antes del mapa. | 2–3 |
+| ESTACIONES | estaciones: id PK, nombre único, latitud, longitud, orden. 26 estaciones con coordenadas y fuente_coordenadas (OpenStreetMap); cargadas en Sprint 3. | 2–3 |
 | Imágenes | MVP: una foto por publicación, foto_path generado en publicaciones y bucket privado publicaciones. Tabla imagenes_publicacion reservada para una galería futura. | 2 |
-| MENSAJES | conversaciones vinculadas a publicación; participantes vinculados a perfiles; mensajes con conversación, emisor, tipo informativo y fecha. | 4 |
-| COINCIDENCIAS | coincidencias: par de publicaciones con unicidad, estado y fecha; cálculo desde servidor. | 5 |
-| Notificaciones | dispositivos para tokens FCM y notificaciones/entregas para evitar duplicados. | 5 |
+| MENSAJES | conversaciones vinculadas a publicación; participantes vinculados a perfiles; mensajes con conversación, emisor, tipo informativo y fecha. | 5 |
+| COINCIDENCIAS | coincidencias: par de publicaciones con unicidad, estado y fecha; cálculo desde servidor. | 6 |
+| Notificaciones | dispositivos para tokens FCM y notificaciones/entregas para evitar duplicados. | 6 |
 
 Relaciones: perfil 1:N publicaciones; categoría y estación 1:N publicaciones; publicación 1:N imágenes y conversaciones; conversación N:M perfiles mediante participantes; conversación 1:N mensajes. Coincidencias relaciona dos publicaciones.
 

@@ -1,21 +1,16 @@
 package com.example.aplicacionesmoviles.ui
 
 import android.graphics.Bitmap
-import android.util.LruCache
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.aplicacionesmoviles.data.PublicationImageProcessor
+import com.example.aplicacionesmoviles.data.PublicationThumbnails
 import com.example.aplicacionesmoviles.data.PublicationRepository
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
@@ -27,10 +22,7 @@ class PublicationsViewModel : ViewModel() {
     val state: LiveData<PublicationsState> = mutable
     private var job: Job? = null
     private var generation = 0
-    private val images = object : LruCache<String, Bitmap>(8 * 1024) {
-        override fun sizeOf(key: String, value: Bitmap) = (value.byteCount / 1024).coerceAtLeast(1)
-    }
-    private val downloads = Semaphore(3)
+    private val photos = PublicationThumbnails(repo)
     fun refresh() {
         if (job?.isActive == true) return
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
@@ -48,16 +40,7 @@ class PublicationsViewModel : ViewModel() {
         }
     }
     fun reset() {
-        generation++; job?.cancel(); job = null; images.evictAll(); mutable.value = PublicationsState()
+        generation++; job?.cancel(); job = null; photos.clear(); mutable.value = PublicationsState()
     }
-    suspend fun thumbnail(path: String): Bitmap? {
-        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return null
-        images.get(path)?.let { return it }
-        return downloads.withPermit {
-            val bytes = repo.photo(path)
-            val bitmap = withContext(Dispatchers.Default) { PublicationImageProcessor.thumbnail(bytes) }
-            if (uid == FirebaseAuth.getInstance().currentUser?.uid && bitmap != null) images.put(path, bitmap)
-            bitmap
-        }
-    }
+    suspend fun thumbnail(path: String): Bitmap? = photos.get(path)
 }

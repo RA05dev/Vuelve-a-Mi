@@ -16,9 +16,12 @@ android {
     defaultConfig {
         applicationId = "com.example.aplicacionesmoviles"
         minSdk = 24
+        val mapsKey = localConfig.getProperty("MAPS_API_KEY", "").trim()
+        manifestPlaceholders["MAPS_API_KEY"] = mapsKey
+        buildConfigField("boolean", "MAPS_CONFIGURED", mapsKey.isNotEmpty().toString())
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
         buildConfigField("String", "SUPABASE_URL", "\"${localConfig.getProperty("SUPABASE_URL", "")}\"")
         buildConfigField("String", "SUPABASE_KEY", "\"${localConfig.getProperty("SUPABASE_PUBLISHABLE_KEY", "")}\"")
     }
@@ -29,6 +32,8 @@ android {
     kotlinOptions { jvmTarget = "17" }
 }
 dependencies {
+    // Same SDK used by the original project, compatible with this SDK 34 base.
+    implementation("com.google.android.gms:play-services-maps:19.0.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-auth")
