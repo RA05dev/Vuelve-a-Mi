@@ -36,3 +36,5 @@ Aplicar en base de desarrollo vacía. Con dos tokens Firebase del proyecto corre
 - Reintentar alta mediante upsert conserva una sola fila.
 
 El SQL se ejecutó en Supabase el 15/10/2026 y se probaron los permisos con dos cuentas reales temporales. El avatar se añade junto con sus políticas Storage, no mediante una URL arbitraria.
+
+Actualización de UI: ver pantallas-restauradas.md. Diseños originales recuperados, teléfono añadido y pruebas manuales delegadas al usuario.

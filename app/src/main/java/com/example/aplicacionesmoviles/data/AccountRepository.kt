@@ -12,9 +12,12 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 
+data class AccountProfile(val name: String, val phone: String)
+
 class ProfileAccessException(val status: Int) : Exception()
 
 class AccountRepository(private val auth: FirebaseAuth = FirebaseAuth.getInstance()) {
+    val verified get() = auth.currentUser?.isEmailVerified == true
     val signedIn get() = auth.currentUser != null
     val email get() = auth.currentUser?.email.orEmpty()
     val suggestedName get() = auth.currentUser?.displayName.orEmpty()
@@ -26,7 +29,7 @@ class AccountRepository(private val auth: FirebaseAuth = FirebaseAuth.getInstanc
     suspend fun login(email: String, password: String) {
         auth.signInWithEmailAndPassword(email, password).await()
     }
-    suspend fun recover(email: String) { auth.sendPasswordResetEmail(email).await() }
+    suspend fun recover(email: String) { auth.setLanguageCode("es"); auth.sendPasswordResetEmail(email).await() }
     fun logout() { auth.signOut() }
 
     suspend fun authorize() {
@@ -40,24 +43,24 @@ class AccountRepository(private val auth: FirebaseAuth = FirebaseAuth.getInstanc
         val user = auth.currentUser ?: error("No session")
         return user.uid to (user.getIdToken(false).await().token ?: error("No token"))
     }
-    suspend fun profile(): String? {
+    suspend fun profile(): AccountProfile? {
         val (uid, token) = identity()
-        val rows = JSONArray(request("GET", "/rest/v1/perfiles?firebase_uid=eq.${URLEncoder.encode(uid, "UTF-8")}&select=nombre", token))
-        return if (rows.length() == 0) null else rows.getJSONObject(0).getString("nombre")
+        val rows = JSONArray(request("GET", "/rest/v1/perfiles?firebase_uid=eq.${URLEncoder.encode(uid, "UTF-8")}&select=nombre,telefono", token))
+        return if (rows.length() == 0) null else AccountProfile(rows.getJSONObject(0).getString("nombre"), rows.getJSONObject(0).optString("telefono", ""))
     }
-    suspend fun createProfile(name: String): String {
+    suspend fun createProfile(name: String, phone: String): AccountProfile {
         val (uid, token) = identity()
         try {
-            request("POST", "/rest/v1/perfiles", token, JSONObject().put("firebase_uid", uid).put("nombre", name))
+            request("POST", "/rest/v1/perfiles", token, JSONObject().put("firebase_uid", uid).put("nombre", name).put("telefono", phone))
         } catch (e: ProfileAccessException) {
             if (e.status != 409) throw e
             // A previous response may have been lost: read the existing profile.
         }
         return profile() ?: throw ProfileAccessException(503)
     }
-    suspend fun rename(name: String): String {
+    suspend fun rename(name: String, phone: String): AccountProfile {
         val (uid, token) = identity()
-        request("PATCH", "/rest/v1/perfiles?firebase_uid=eq.${URLEncoder.encode(uid, "UTF-8")}", token, JSONObject().put("nombre", name))
+        request("PATCH", "/rest/v1/perfiles?firebase_uid=eq.${URLEncoder.encode(uid, "UTF-8")}", token, JSONObject().put("nombre", name).put("telefono", phone))
         return profile() ?: throw ProfileAccessException(503)
     }
 
