@@ -11,6 +11,9 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.VuelveAMi">
+        <meta-data android:name="com.google.android.geo.API_KEY" android:value="${MAPS_API_KEY}" />
+        <activity android:name=".ui.BusquedaAvanzadaActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.PublicarActivity"
             android:exported="false"

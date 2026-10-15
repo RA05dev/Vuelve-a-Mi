@@ -150,4 +150,44 @@ Estación: %2$s</string>
     <string name="pub_retry">Reintentar</string>
     <string name="pub_empty_catalogs">Las categorías o estaciones no están configuradas.</string>
 
+
+    <!-- BUSCAR: filtros remotos, resultados y mapa -->
+    <string name="search_title">Búsqueda avanzada</string>
+    <string name="search_text_hint">Nombre o descripción del objeto</string>
+    <string name="search_hide_advanced">Ocultar filtros avanzados</string>
+    <string name="search_show_advanced">Mostrar filtros avanzados</string>
+    <string name="search_station">Estación</string>
+    <string name="search_type">Tipo</string>
+    <string name="search_lost">Perdido</string>
+    <string name="search_found">Encontrado</string>
+    <string name="search_date_from">Fecha del suceso desde</string>
+    <string name="search_any_date">Cualquier fecha</string>
+    <string name="search_clear_date">Quitar fecha desde</string>
+    <string name="search_apply">Buscar</string>
+    <string name="search_clear_filters">Limpiar filtros</string>
+    <string name="search_pending">Hay cambios sin aplicar. Pulsa Buscar para actualizar los resultados.</string>
+    <string name="search_results">Resultados</string>
+    <string name="search_count">%1$d resultados · %2$d cargados en lista</string>
+    <string name="search_list">Lista</string>
+    <string name="search_map">Mapa</string>
+    <string name="search_more">Cargar más resultados</string>
+    <string name="search_loading_more">Cargando más…</string>
+    <string name="search_empty">No hay publicaciones que coincidan con estos filtros.</string>
+    <string name="search_load_error">No se pudieron cargar los resultados. Revisa tu conexión y pulsa Reintentar.</string>
+    <string name="search_map_error">No se pudieron cargar las coincidencias del mapa. Pulsa Reintentar.</string>
+    <string name="search_map_key_missing">Falta configurar la clave de Maps para este proyecto. La búsqueda en lista sigue disponible.</string>
+    <string name="search_map_unavailable">No se pudo iniciar Google Maps. Comprueba Google Play Services, conexión y configuración de la clave.</string>
+    <string name="search_map_help">Los marcadores agrupan todas las coincidencias por estación, incluidas las que aún no cargaste en lista. Representan estaciones, no la ubicación del usuario.</string>
+    <string name="search_advanced_heading">Filtros avanzados</string>
+    <string name="search_legend_lost">Perdidos</string>
+    <string name="search_legend_found">Encontrados</string>
+    <string name="search_legend_both">Ambos</string>
+    <string name="search_osm_credit">Coordenadas: © OpenStreetMap contributors · https://www.openstreetmap.org/copyright</string>
+    <string name="search_all_categories">Todas las categorías</string>
+    <string name="search_all_stations">Todas las estaciones</string>
+    <string name="search_group_count">%1$d publicaciones: %2$d perdidas y %3$d encontradas</string>
+    <string name="search_group_list">Ver publicaciones de esta estación</string>
+    <string name="search_card_meta">%1$s · %2$s</string>
+    <string name="search_detail">%1$s\n\nCategoría: %2$s\nEstación: %3$s\nFecha del suceso: %4$s</string>
+    <string name="search_loading">Buscando publicaciones…</string>
 </resources>

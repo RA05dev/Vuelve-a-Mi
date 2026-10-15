@@ -1,0 +1,288 @@
+package com.example.aplicacionesmoviles.ui
+
+import android.app.DatePickerDialog
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.*
+import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import com.example.aplicacionesmoviles.BuildConfig
+import com.example.aplicacionesmoviles.R
+import com.example.aplicacionesmoviles.data.*
+import com.google.android.gms.maps.GoogleMap
+import com.google.android.gms.maps.MapView
+import com.google.android.gms.maps.MapsInitializer
+import com.google.android.gms.maps.CameraUpdateFactory
+import com.google.android.gms.maps.model.BitmapDescriptorFactory
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.LatLngBounds
+import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
+
+class BusquedaAvanzadaActivity : AppCompatActivity() {
+    private lateinit var model: SearchViewModel
+    private lateinit var query: EditText
+    private lateinit var category: Spinner
+    private lateinit var station: Spinner
+    private var syncing = false
+    private var boundCatalogs: SearchCatalogs? = null
+    private var renderedItems: List<SearchItem>? = null
+    private val imageJobs = mutableListOf<Job>()
+    private var mapView: MapView? = null
+    private var googleMap: GoogleMap? = null
+    private var mapSavedState: Bundle? = null
+    private var started = false
+    private var resumed = false
+    private var mapFailed = false
+    private var mapKey: Triple<SearchFilters, List<SearchMapGroup>, List<SearchStation>>? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (FirebaseAuth.getInstance().currentUser == null) { finish(); return }
+        setContentView(R.layout.activity_busqueda_avanzada)
+        mapSavedState = savedInstanceState?.getBundle("searchMap")
+        model = ViewModelProvider(this)[SearchViewModel::class.java]
+        query = findViewById(R.id.etBusquedaTitulo)
+        category = findViewById(R.id.spinnerCategoria)
+        station = findViewById(R.id.spinnerEstacionBusqueda)
+        findViewById<View>(R.id.navBuscar).isSelected = true
+        findViewById<View>(R.id.btnVolverBusqueda).setOnClickListener { finish() }
+        findViewById<View>(R.id.navHome).setOnClickListener { finish() }
+        findViewById<View>(R.id.navBuscar).setOnClickListener {
+            query.requestFocus()
+            (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(query, InputMethodManager.SHOW_IMPLICIT)
+        }
+        findViewById<View>(R.id.navMisReportes).setOnClickListener {
+            Snackbar.make(findViewById(android.R.id.content), R.string.home_reportes_pendiente, Snackbar.LENGTH_LONG).show()
+        }
+        findViewById<View>(R.id.navPerfil).setOnClickListener {
+            setResult(RESULT_OK, Intent().putExtra("destination", "profile")); finish()
+        }
+        query.doAfterTextChanged { if (!syncing) model.edit(model.state.value!!.filters.copy(text = it.toString())) }
+        query.setOnEditorActionListener { _, action, _ ->
+            if (action == EditorInfo.IME_ACTION_SEARCH) { hideKeyboard(); model.apply(); true } else false
+        }
+        findViewById<View>(R.id.searchClearText).setOnClickListener {
+            model.edit(model.state.value!!.filters.copy(text = "")); model.apply(); hideKeyboard()
+        }
+        findViewById<View>(R.id.btnBusquedaAvanzada).setOnClickListener { model.toggleAdvanced() }
+        findViewById<RadioGroup>(R.id.searchType).setOnCheckedChangeListener { _, id ->
+            if (!syncing) model.edit(model.state.value!!.filters.copy(type = when (id) {
+                R.id.rbPerdido -> "PERDIDO"
+                R.id.rbEncontrado -> "ENCONTRADO"
+                else -> ""
+            }))
+        }
+        findViewById<View>(R.id.etFechaBusqueda).setOnClickListener {
+            val calendar = Calendar.getInstance()
+            runCatching { SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(model.state.value!!.filters.fromDate) }.getOrNull()?.let { calendar.time = it }
+            DatePickerDialog(this, { _, year, month, day ->
+                model.edit(model.state.value!!.filters.copy(fromDate = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, day)))
+            }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).apply {
+                datePicker.maxDate = System.currentTimeMillis()
+            }.show()
+        }
+        findViewById<View>(R.id.searchClearDate).setOnClickListener { model.edit(model.state.value!!.filters.copy(fromDate = "")) }
+        findViewById<View>(R.id.btnAplicarFiltros).setOnClickListener { hideKeyboard(); model.apply() }
+        findViewById<View>(R.id.searchClearFilters).setOnClickListener { model.clear(); hideKeyboard() }
+        findViewById<View>(R.id.searchRetry).setOnClickListener { model.retry() }
+        findViewById<View>(R.id.searchLoadMore).setOnClickListener { model.loadMore() }
+        findViewById<RadioGroup>(R.id.searchView).setOnCheckedChangeListener { _, id ->
+            if (!syncing) { hideKeyboard(); model.setMap(id == R.id.searchMapMode) }
+        }
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() { finish() }
+        })
+        model.state.observe(this) { render(it) }
+    }
+
+    private fun bindOptions(view: Spinner, rows: List<PublicationOption>, selected: String, action: (String) -> Unit) {
+        view.onItemSelectedListener = null
+        view.adapter = ArrayAdapter(this, R.layout.spinner_estacion_selected, rows).apply { setDropDownViewResource(R.layout.spinner_estacion_dropdown) }
+        view.setSelection(rows.indexOfFirst { it.id == selected }.coerceAtLeast(0))
+        view.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+            override fun onItemSelected(parent: AdapterView<*>?, item: View?, position: Int, id: Long) {
+                if (!syncing) action(rows[position].id)
+            }
+        }
+    }
+    private fun selectOption(view: Spinner, id: String) {
+        val index = (0 until view.count).firstOrNull { (view.getItemAtPosition(it) as PublicationOption).id == id } ?: 0
+        if (view.selectedItemPosition != index) view.setSelection(index)
+    }
+    private fun render(state: SearchState) {
+        syncing = true
+        try {
+            if (query.text.toString() != state.filters.text) { query.setText(state.filters.text); query.setSelection(query.length()) }
+            if (boundCatalogs != state.catalogs) {
+                boundCatalogs = state.catalogs
+                bindOptions(category, listOf(PublicationOption("", getString(R.string.search_all_categories))) + state.catalogs.categories, state.filters.category) {
+                    if (it != model.state.value!!.filters.category) model.edit(model.state.value!!.filters.copy(category = it))
+                }
+                bindOptions(station, listOf(PublicationOption("", getString(R.string.search_all_stations))) + state.catalogs.stations.map { PublicationOption(it.id, it.name) }, state.filters.station) {
+                    if (it != model.state.value!!.filters.station) model.edit(model.state.value!!.filters.copy(station = it))
+                }
+            }
+            selectOption(category, state.filters.category); selectOption(station, state.filters.station)
+            findViewById<RadioGroup>(R.id.searchType).check(when (state.filters.type) { "PERDIDO" -> R.id.rbPerdido; "ENCONTRADO" -> R.id.rbEncontrado; else -> R.id.rbTodos })
+            findViewById<RadioGroup>(R.id.searchView).check(if (state.mapView) R.id.searchMapMode else R.id.searchListMode)
+            findViewById<TextView>(R.id.etFechaBusqueda).text = state.filters.fromDate.takeIf { it.isNotEmpty() }?.split('-')?.reversed()?.joinToString("/").orEmpty()
+        } finally { syncing = false }
+        findViewById<View>(R.id.searchClearText).visibility = if (state.filters.text.isNotEmpty()) View.VISIBLE else View.INVISIBLE
+        findViewById<View>(R.id.searchClearDate).visibility = if (state.filters.fromDate.isNotEmpty()) View.VISIBLE else View.INVISIBLE
+        findViewById<View>(R.id.searchAdvanced).visibility = if (state.expanded) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.btnBusquedaAvanzada).setText(if (state.expanded) R.string.search_hide_advanced else R.string.search_show_advanced)
+        findViewById<View>(R.id.searchPending).visibility = if (state.filters != state.applied) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.searchResultCount).text = if (state.catalogLoading || state.loading)
+            getString(R.string.search_loading) else getString(R.string.search_count, state.total, state.items.size)
+        findViewById<View>(R.id.searchProgress).visibility = if (state.catalogLoading || state.loading || (state.mapView && state.mapLoading)) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.btnAplicarFiltros).isEnabled = !state.catalogLoading && state.catalogs.stations.isNotEmpty()
+        findViewById<TextView>(R.id.searchStatus).apply {
+            val error = state.error || state.moreError
+            visibility = if (error || (!state.catalogLoading && !state.loading && state.items.isEmpty())) View.VISIBLE else View.GONE
+            setText(if (error) R.string.search_load_error else R.string.search_empty)
+        }
+        findViewById<View>(R.id.searchRetry).visibility = if (state.error || state.moreError || state.mapError) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.searchListPanel).visibility = if (state.mapView) View.GONE else View.VISIBLE
+        findViewById<View>(R.id.searchMapPanel).visibility = if (state.mapView) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.searchMapLegend).visibility = if (state.mapView) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.searchLoadMore).apply {
+            visibility = if (state.items.size.toLong() < state.total && !state.error) View.VISIBLE else View.GONE
+            isEnabled = !state.loadingMore && !state.loading
+            setText(if (state.loadingMore) R.string.search_loading_more else R.string.search_more)
+        }
+        if (state.mapView) { ensureMap(); renderMap(state) } else renderCards(state.items)
+    }
+
+    private fun renderCards(items: List<SearchItem>) {
+        if (renderedItems == items) return
+        renderedItems = items
+        imageJobs.forEach { it.cancel() }; imageJobs.clear()
+        val container = findViewById<LinearLayout>(R.id.containerResultadosBusqueda)
+        container.removeAllViews()
+        for (item in items) {
+            val card = layoutInflater.inflate(R.layout.item_resultado_busqueda, container, false)
+            card.findViewById<TextView>(R.id.txtNombreObjeto).text = item.title
+            card.findViewById<TextView>(R.id.txtDescripcion).text = item.description
+            card.findViewById<TextView>(R.id.txtEstacion).text = item.station
+            card.findViewById<TextView>(R.id.txtTipo).apply {
+                setText(if (item.type == "PERDIDO") R.string.search_lost else R.string.search_found)
+                setBackgroundResource(if (item.type == "PERDIDO") R.drawable.bg_pill_red else R.drawable.bg_pill_green)
+            }
+            val date = item.date.split('-').reversed().joinToString("/")
+            card.findViewById<TextView>(R.id.txtFechaCategoria).text = getString(R.string.search_card_meta, item.category, date)
+            val image = card.findViewById<ImageView>(R.id.imgObjeto)
+            imageJobs += lifecycleScope.launch {
+                try { model.thumbnail(item.photoPath)?.let { image.setImageBitmap(it) } }
+                catch (e: CancellationException) { throw e }
+                catch (_: Exception) { /* Retain the XML placeholder on image errors. */ }
+            }
+            card.setOnClickListener {
+                MaterialAlertDialogBuilder(this).setTitle(item.title)
+                    .setMessage(getString(R.string.search_detail, item.description, item.category, item.station, date))
+                    .setPositiveButton(R.string.cerrar, null).show()
+            }
+            container.addView(card)
+        }
+    }
+
+    private fun ensureMap() {
+        if (mapView != null || mapFailed || !BuildConfig.MAPS_CONFIGURED) return
+        try {
+            check(MapsInitializer.initialize(this) == 0)
+            val view = findViewById<MapView>(R.id.searchMapView)
+            view.onCreate(mapSavedState)
+            mapView = view
+            if (started) view.onStart()
+            if (resumed) view.onResume()
+            view.getMapAsync { map ->
+                if (isDestroyed || isFinishing) return@getMapAsync
+                googleMap = map
+                map.uiSettings.isZoomControlsEnabled = true
+                map.uiSettings.isMapToolbarEnabled = false
+                map.uiSettings.isMyLocationButtonEnabled = false
+                map.setOnInfoWindowClickListener { marker ->
+                    val group = marker.tag as? SearchMapGroup ?: return@setOnInfoWindowClickListener
+                    MaterialAlertDialogBuilder(this).setTitle(group.station)
+                        .setMessage(getString(R.string.search_group_count, group.total, group.lost, group.found))
+                        .setPositiveButton(R.string.search_group_list) { _, _ ->
+                            model.edit(model.state.value!!.filters.copy(station = group.stationId))
+                            model.setMap(false); model.apply()
+                        }.setNegativeButton(R.string.cerrar, null).show()
+                }
+                renderMap(model.state.value!!)
+            }
+        } catch (_: Exception) { mapFailed = true }
+    }
+    private fun renderMap(state: SearchState) {
+        val status = when {
+            !BuildConfig.MAPS_CONFIGURED -> R.string.search_map_key_missing
+            mapFailed -> R.string.search_map_unavailable
+            state.mapError -> R.string.search_map_error
+            else -> null
+        }
+        findViewById<TextView>(R.id.searchMapStatus).apply { visibility = if (status == null) View.GONE else View.VISIBLE; text = status?.let { getString(it) }.orEmpty() }
+        findViewById<View>(R.id.searchMapHost).visibility =
+            if (BuildConfig.MAPS_CONFIGURED && !mapFailed) View.VISIBLE else View.GONE
+        val map = googleMap ?: return
+        val key = Triple(state.applied, state.groups, state.catalogs.stations)
+        if (mapKey == key) return
+        mapKey = key
+        map.clear()
+        val points = mutableListOf<LatLng>()
+        for (group in state.groups) {
+            val lat = group.latitude ?: continue; val lon = group.longitude ?: continue
+            val point = LatLng(lat, lon); points += point
+            val hue = when { group.lost > 0 && group.found > 0 -> BitmapDescriptorFactory.HUE_AZURE; group.lost > 0 -> BitmapDescriptorFactory.HUE_RED; else -> BitmapDescriptorFactory.HUE_GREEN }
+            map.addMarker(MarkerOptions().position(point).title(group.station)
+                .snippet(getString(R.string.search_group_count, group.total, group.lost, group.found))
+                .icon(BitmapDescriptorFactory.defaultMarker(hue)))?.tag = group
+        }
+        if (points.isEmpty()) {
+            val selected = state.catalogs.stations.filter { state.applied.station.isEmpty() || it.id == state.applied.station }
+            points += selected.mapNotNull { station -> val lat = station.latitude; val lon = station.longitude; if (lat != null && lon != null) LatLng(lat, lon) else null }
+        }
+        val view = mapView ?: return
+        view.post {
+            if (isDestroyed || view.width == 0 || view.height == 0 || mapKey != key) return@post
+            when (points.size) {
+                0 -> map.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(-12.08, -77.0), 10f))
+                1 -> map.moveCamera(CameraUpdateFactory.newLatLngZoom(points[0], 14f))
+                else -> {
+                    val bounds = LatLngBounds.builder(); points.forEach { bounds.include(it) }
+                    map.moveCamera(CameraUpdateFactory.newLatLngBounds(bounds.build(), (32 * resources.displayMetrics.density).toInt()))
+                }
+            }
+        }
+    }
+    private fun hideKeyboard() {
+        (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(query.windowToken, 0)
+        query.clearFocus(); findViewById<View>(R.id.searchRoot).requestFocus()
+    }
+    override fun onStart() { super.onStart(); started = true; mapView?.onStart() }
+    override fun onResume() { super.onResume(); resumed = true; mapView?.onResume() }
+    override fun onPause() { mapView?.onPause(); resumed = false; super.onPause() }
+    override fun onStop() { mapView?.onStop(); started = false; super.onStop() }
+    override fun onSaveInstanceState(outState: Bundle) {
+        val bundle = Bundle(); mapView?.onSaveInstanceState(bundle); outState.putBundle("searchMap", bundle)
+        super.onSaveInstanceState(outState)
+    }
+    override fun onLowMemory() { super.onLowMemory(); mapView?.onLowMemory() }
+    override fun onDestroy() { imageJobs.forEach { it.cancel() }; mapView?.onDestroy(); super.onDestroy() }
+}

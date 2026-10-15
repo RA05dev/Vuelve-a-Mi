@@ -21,6 +21,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var accountModel: AccountViewModel
     private lateinit var publications: PublicationsViewModel
     private var homeController: HomeController? = null
+    private var pendingSearchProfile = false
+    private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK && result.data?.getStringExtra("destination") == "profile") {
+            if (accountModel.state.value?.busy == true) pendingSearchProfile = true
+            else accountModel.navigate(AccountScreen.PROFILE)
+        }
+    }
+    fun openSearch(text: String) {
+        searchLauncher.launch(Intent(this, BusquedaAvanzadaActivity::class.java).putExtra("textoInicial", text))
+    }
     private val publicationLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) publications.refresh()
     }
@@ -51,6 +61,11 @@ class MainActivity : AppCompatActivity() {
             }
         })
         model.state.observe(this) { state ->
+            if (pendingSearchProfile && !state.busy && state.screen == AccountScreen.HOME) {
+                pendingSearchProfile = false
+                model.navigate(AccountScreen.PROFILE)
+                return@observe
+            }
             if (displayed != state.screen) {
                 displayed = state.screen
                 setContentView(when (state.screen) {
