@@ -25,21 +25,22 @@
     <string name="home_linea_uno">Información de Línea 1</string>
     <string name="home_web_oficial">Web oficial</string>
     <string name="home_web_url" translatable="false">https://www.lineauno.pe/estaciones/</string>
-    <string name="home_selecciona_estacion">Selecciona una estación</string>
-    <string name="home_estacion">Estación para filtrar publicaciones</string>
-    <string name="home_usar_estacion">Usar la selección como mi estación</string>
+    <string name="home_selecciona_estacion">Estación de referencia</string>
+    <string name="home_estacion_ayuda">Solo se aplica a «Cerca de mi estación». Todos, Perdidos y Encontrados muestran toda la línea.</string>
+    <string name="home_estacion">Estación de referencia para Cerca de mi estación</string>
+    <string name="home_usar_estacion">Guardar como mi estación</string>
     <string name="home_estacion_guardada">Estación guardada en este teléfono.</string>
-    <string name="home_elegir_estacion">Selecciona una estación para usar este acceso.</string>
+    <string name="home_elegir_estacion">Selecciona primero una estación de referencia.</string>
     <string name="home_cerca">Cerca de mi estación</string>
-    <string name="home_cerca_detalle">Se mostrarán objetos de la estación seleccionada; no se utiliza GPS.</string>
+    <string name="home_cerca_detalle">Incluye la estación elegida y sus vecinas inmediatas, cuando existan.</string>
     <string name="home_accesos">Filtros rápidos</string>
+    <string name="home_limpiar_busqueda">Limpiar búsqueda y ocultar teclado</string>
     <string name="home_resultados">Resultados de búsqueda</string>
     <string name="home_recientes">Publicaciones recientes</string>
     <string name="home_sin_publicaciones">Aún no hay publicaciones para mostrar.</string>
     <string name="home_sin_coincidencias">No hay publicaciones que coincidan con estos filtros.</string>
     <string name="home_sin_notificaciones">Aún no tienes notificaciones.</string>
     <string name="home_foto_objeto">Foto del objeto reportado</string>
-    <string name="home_formulario_pendiente">El formulario para publicar se habilitará en la siguiente entrega de este sprint.</string>
     <string name="home_reportes_pendiente">La sección de reportes se habilitará en la siguiente entrega. Puedes usar los filtros rápidos de Inicio.</string>
     <string name="home_detalle_objeto">%1$s
 
@@ -101,19 +102,52 @@ Estación: %2$s</string>
     <string name="lo_encontre">Lo encontré</string>
     <string name="notificaciones">Notificaciones</string>
 
-    <string name="servicio">Servicio</string>
-
     <!-- SPINNER -->
     <string name="espaniol">Español</string>
     <string name="ingles">Inglés</string>
     <string name="cerrar">Cerrar</string>
     <string name="estaciones">Estaciones</string>
     <string name="todos">Todos</string>
-    <string name="publicacion_prueba">Publicación de prueba</string>
 
 
     <string name="op_busqueda_avanzada">Busqueda Avanzada</string>
     <string name="accesibilidad">Accesibilidad</string>
 
+
+
+    <!-- PUBLICACIONES: formularios Perdí/Encontré, validación y guardado -->
+    <string name="pub_lost_title">Reportar pérdida</string>
+    <string name="pub_found_title">Reportar hallazgo</string>
+    <string name="pub_back_home">Volver a Inicio</string>
+    <string name="pub_title_hint">Nombre del objeto (3 a 100 caracteres)</string>
+    <string name="pub_description_hint">Descripción: color, marca y características (10 a 1500 caracteres)</string>
+    <string name="pub_category">Categoría</string>
+    <string name="pub_station">Estación del suceso</string>
+    <string name="pub_date_hint">Fecha del suceso</string>
+    <string name="pub_choose_photo">Adjuntar fotografía</string>
+    <string name="pub_publish">Publicar reporte</string>
+    <string name="pub_photo_preview">Vista previa de la fotografía del objeto</string>
+    <string name="pub_photo_help">Adjunta una fotografía del objeto. Evita mostrar documentos legibles o datos personales.</string>
+    <string name="pub_safety_agreement">Entiendo que la recuperación se realiza presencialmente con personal autorizado en la estación, sin entregas entre usuarios.</string>
+    <string name="pub_select_option">Selecciona una opción</string>
+    <string name="pub_retry_catalogs">Reintentar carga de categorías y estaciones</string>
+    <string name="pub_loading_catalogs">Cargando categorías y estaciones…</string>
+    <string name="pub_processing_photo">Preparando fotografía…</string>
+    <string name="pub_saving">Guardando reporte y fotografía…</string>
+    <string name="pub_saved_title">Reporte publicado</string>
+    <string name="pub_saved_message">Tu reporte ya está disponible en Inicio. La recuperación se realiza en la estación con personal autorizado; no se coordinan entregas entre usuarios.</string>
+    <string name="pub_error_title">Escribe un nombre de entre 3 y 100 caracteres.</string>
+    <string name="pub_error_description">La descripción debe tener entre 10 y 1500 caracteres.</string>
+    <string name="pub_error_options">Selecciona una categoría y una estación.</string>
+    <string name="pub_error_photo">Adjunta una fotografía válida antes de publicar.</string>
+    <string name="pub_error_protocol">Acepta el protocolo de recuperación para continuar.</string>
+    <string name="pub_error_save">No se confirmó la publicación. Revisa los datos y vuelve a intentar; el reintento conserva el mismo reporte.</string>
+    <string name="pub_error_access">No tienes acceso a esta operación. Cierra sesión y vuelve a ingresar; si persiste, revisa los permisos de publicaciones.</string>
+    <string name="pub_error_setup">No se pudo cargar la configuración de publicaciones. Revisa las tablas y el bucket en Supabase.</string>
+    <string name="pub_error_connection">No se pudo conectar. Revisa internet y vuelve a intentar.</string>
+    <string name="pub_photo_retry">No se pudo preparar la imagen. Selecciona otra fotografía.</string>
+    <string name="pub_feed_error">No pudimos cargar las publicaciones. Pulsa Reintentar.</string>
+    <string name="pub_retry">Reintentar</string>
+    <string name="pub_empty_catalogs">Las categorías o estaciones no están configuradas.</string>
 
 </resources>

@@ -8,7 +8,7 @@ data class HomePublication(
     val station: String,
     val type: Type,
     val createdAt: Long,
-    val imageUri: String? = null,
+    val photoPath: String,
 ) {
     enum class Type { PERDIDO, ENCONTRADO }
 }

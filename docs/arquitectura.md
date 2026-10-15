@@ -1,6 +1,6 @@
 # Arquitectura acordada
 
-Estado: arquitectura aplicada en la rama Sprint 1 para autenticación y perfiles. Otros módulos siguen como diseño objetivo.
+Estado: autenticación/perfiles del Sprint 1 y base de publicaciones del Sprint 2 implementados. El usuario aprobó el cierre funcional del Sprint 2; las pruebas de permisos entre cuentas y fallos de red siguen pendientes.
 
 Android Kotlin con vistas XML y un módulo app. Incorporación progresiva de MVVM: UI/Activities y ViewModels exponen estado; repositorios encapsulan los servicios. Las Activities no ejecutarán consultas ni persistirán contraseñas. Se crearán capas y archivos cuando tengan una responsabilidad real.
 
@@ -14,11 +14,14 @@ No se implementan Spring Boot ni Azure MySQL en la arquitectura elegida. Room po
 
 ## Sprints
 
-1. HU01, HU02, HU08: autenticación y perfil.
-2. HU03, HU04, HU09: publicaciones, imágenes y estados.
-3. HU05, HU06: filtros y mapa de reportes por estación.
-4. HU07: chat informativo, permisos por participante y recuperación en estación.
-5. HU10: coincidencias, avisos e integración final.
+1. Usuarios y perfil: correo/contraseña, recuperación, perfil, foto y eliminación de cuenta. Login con Google sigue pendiente explícito.
+2. Inicio y publicación: Perdí/Encontré, fotografías privadas, Supabase, publicaciones recientes y filtros rápidos; borrador/activa.
+3. Búsqueda avanzada: sección Buscar, categoría, estación, tipo, fecha desde, resultados, limpiar filtros y lista/mapa.
+4. Reportes y gestión: todos/perdidos/encontrados, Mis publicaciones, editar y retirar publicaciones propias. Reutilizar el mapa del Sprint 3 si corresponde.
+5. Comunicación y experiencia: mensajería informativa, Ayuda, accesibilidad y consistencia visual. Drawer eliminado como trabajo adelantado.
+6. Recuperación e integración: coincidencias, FCM, marcar Recuperado, listado Recuperados y pruebas integrales.
+
+Se conservan los identificadores HU01–HU10 del informe; cambiar la distribución de sprints no renumera las historias. Ver planificacion-sprints.md.
 
 Cada sprint requiere validación propia. Para el chat se prefieren mensajes estructurados; un chat libre no permite garantizar que nadie proponga una entrega directa.
 
@@ -30,3 +33,7 @@ Cada sprint requiere validación propia. Para el chat se prefieren mensajes estr
 ## Autorización en Spark
 
 La función `firebase-access` se implementa en Supabase Edge Functions para habilitar el rol desde una sesión Firebase verificada. Ver [contrato y despliegue](autorizacion-firebase-supabase.md). Función desplegada; autorización y perfiles verificados con cuentas de prueba reales.
+
+## Publicaciones del Sprint 2
+
+Los formularios Perdí/Encontré comparten XML, PublicarActivity y PublicationFormViewModel. PublicationRepository organiza el flujo borrador → foto privada → activación, con UUID estable para reintentar. SupabaseClient encapsula el transporte autenticado. PublicationsViewModel alimenta Inicio y limita las descargas de miniaturas. No se copia Room ni MockAPI del proyecto original. Ver publicaciones-sprint-2.md para contrato, RLS y configuración aplicada.

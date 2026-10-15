@@ -1,23 +1,29 @@
-# Sprint 2 — Inicio y base de publicaciones
+# Sprint 2 — Inicio y publicaciones (cerrado)
 
-Se conserva activity_inicio.xml y la organización por secciones de strings.xml. Se reutiliza la tarjeta item_reporte_principal.xml de LineaUno como item_publicacion_inicio.xml, junto con su presentación de listas, búsqueda y filtros, adaptada a un modelo independiente de Room. No se copian contraseñas, MockAPI ni la base local anterior.
+Cierre aprobado por el usuario el 15/10/2026 tras probar publicaciones Perdí/Encontré, persistencia y visualización en Inicio. Las comprobaciones de permisos entre cuentas y fallos de red siguen pendientes; no se presentan como aprobadas.
 
-MainActivity mantiene un único AccountViewModel para autenticación, Inicio y Perfil. InicioActivity conserva una entrada compatible y delega en el mismo controlador. Se elimina el extra openProfile y los saltos entre Activities que perdían la navegación. Sesión válida → Inicio; Perfil → atrás → Inicio; editar → atrás → Perfil; salir de Inicio cierra la pantalla sin cerrar sesión. Cerrar sesión/eliminar cuenta devuelve a bienvenida.
+Inicio está conectado a publicaciones y fotografías privadas de Supabase mediante PublicationsViewModel. Los botones Perdí y Encontré abren formularios adaptados del original con una base XML compartida. El buscador y los filtros actúan sobre las publicaciones recientes cargadas.
 
-Inicio: nombre y foto comparten el estado de perfil; icono de tren abre información y web oficial; notificaciones muestra estado vacío; búsqueda, selector de estaciones, accesos Todos/Perdidos/Encontrados/Cerca y preferencia local por UID preparados. Cerca significa la estación elegida, no proximidad GPS. Cambiar nombre/foto en Perfil se refleja al volver a Inicio.
+La navegación entre Inicio y Perfil comparte AccountViewModel. Se conserva el diseño XML y los textos organizados en strings.xml. El menú lateral se eliminó; la información del tren se muestra desde linea1.xml en un flotante con Cerrar y Web oficial. La estación preferida se guarda por cuenta en el teléfono y el acceso Cerca incluye esa estación y sus vecinas inmediatas, sin GPS.
 
-Se copia la tarjeta y el modelo de presentación de reportes; HomeController.submitPublications es el punto de entrada pendiente para el repositorio remoto. No hay publicaciones de ejemplo ni consultas falsas a Supabase. Formularios Perdí/Encontré, carga real, pantalla Reportes y notificaciones FCM siguen pendientes. Sus controles informan de ese estado.
+Contrato, migración aplicada, arquitectura, permisos y pruebas pendientes: [Publicaciones Sprint 2](publicaciones-sprint-2.md). La búsqueda avanzada y el mapa quedan en Sprint 3; Reportes, edición y retirada de publicaciones propias quedan en Sprint 4. No se compila ni se genera APK en esta entrega.
 
-Catálogo de estaciones: https://www.lineauno.pe/estaciones/ y guía oficial https://www.lineauno.pe/wp-content/uploads/2024/08/guia_espanol.pdf . Se incluye San Juan, omitida en el catálogo antiguo.
+## Alcance de los filtros de Inicio
 
-A petición del usuario no se compila, no se crea ni instala APK y no se ejecuta la aplicación. Prueba manual: iniciar sesión → Inicio; Perfil → atrás → Inicio; modificar nombre/foto y volver; cerrar/reabrir con sesión; elegir/guardar estación y filtrar; abrir información y notificaciones. No se creó commit ni se publicó esta entrega.
+Todos, Perdidos y Encontrados abarcan todas las estaciones dentro de las publicaciones recientes cargadas. La estación de referencia solo afecta a Cerca de mi estación, que incluye la estación elegida y la anterior/siguiente según el catálogo; en los extremos usa solo la vecina existente. El texto de búsqueda se combina con el filtro rápido activo. Elegir o guardar una estación no filtra los otros accesos ni cambia el título a resultados por sí solo. Cada entrada nueva a Inicio selecciona Todos.
 
-## Información del tren y navegación sin menú lateral
+Guardar como mi estación conserva la selección por cuenta en este teléfono. Cambiar temporalmente la selección no sobrescribe la preferencia; marcar la casilla guarda la nueva estación y desmarcar la estación guardada la elimina. La preferencia se restaura al entrar a Inicio. Sin referencia válida, Cerca vuelve a Todos y solicita elegir una estación. Etiquetas y ayuda se mantienen en XML/strings. No se compila ni se genera APK en esta actualización.
 
-El contenido de activity_servicio.xml del prototipo se adapta a res/layout/linea1.xml y se muestra en el flotante del icono del tren, conservando Cerrar y Web oficial. El icono lleva la etiqueta Información del tren. Se retiran el botón de menú, el panel lateral, su fondo oscuro y sus manejadores; el acceso principal queda en la barra inferior. Cerrar sesión sigue disponible en Perfil.
+## Limpieza de Inicio y formularios
 
-Se corrige el horario dominical antiguo de 6:00 a 5:30 según la guía oficial y se remiten los intervalos variables a la programación del operador. Fuentes: https://www.lineauno.pe/wp-content/uploads/2024/08/guia_espanol.pdf y https://www.lineauno.pe/horarios/ . No se ejecutan pruebas ni se genera APK en esta entrega.
+Se retira el alias InicioActivity sin llamadas y su declaración del manifiesto. MainActivity continúa mostrando activity_inicio.xml bajo un único AccountViewModel; la navegación no cambia. HomeController toma las publicaciones directamente del estado del feed y calcula la carga sin duplicar esas variables. Se centralizan los indicadores de carga/reintento.
 
-## Orden y limpieza de Inicio
+La ruta de foto es obligatoria, como exige el contrato de publicación activa; se retira la rama opcional que nunca se utilizaba. El método de publicación deja de devolver un UUID que ningún llamante consumía, conservando el UUID del formulario y los reintentos idempotentes. Se retiran textos y gráficos antiguos sin referencias y se ordenan los dos XML de entrada; los campos siguen compartidos en form_publicacion.xml.
 
-Cabecera → Perdí/Encontré → Buscar objeto → Estación → Filtros rápidos → Publicaciones. El título cambia a Resultados de búsqueda con texto, estación específica o tipo activo, y vuelve a Publicaciones recientes sin esos filtros. El estado vacío también distingue búsqueda sin coincidencias de una lista vacía. Se elimina el contenedor exterior sobrante, el icono/fondo del antiguo menú y los textos sin referencias asociados a él. El XML queda organizado por secciones. Se conserva submitPublications como punto de conexión del repositorio remoto pendiente. No se genera APK ni se ejecutan pruebas.
+No cambia el alcance de filtros: guardar estación no los activa; Cerca limita a la referencia y sus vecinas. El buscador compara nombre y descripción de las últimas 100 publicaciones cargadas y mantiene el filtro rápido activo. La búsqueda completa por otros campos sigue pendiente para la sección Buscar. No se compila ni se ejecutan pruebas.
+
+## Hito de cierre
+
+Commit de logro de publicaciones y tag sprint-2-completo en la rama sprint-2-home-publicaciones. Integración en main con commit de merge y tag v0.2.0. La rama sprint-3-busqueda-avanzada parte de main actualizado. Se conserva el historial de commits y no se modifica el tag del Sprint 1.
+
+Alcance entregado: Inicio, crear Perdí/Encontré, una fotografía por reporte, persistencia Supabase, estados borrador/activa, publicaciones recientes, filtros rápidos y acceso mediante navegación inferior. Edición/retirada se planifican en Sprint 4 y Recuperado en Sprint 6. Google Login no se da por implementado. Véase planificacion-sprints.md.

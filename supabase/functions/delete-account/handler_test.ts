@@ -22,7 +22,7 @@ Deno.test("deletes only verified caller, locks before cleanup and deletes Fireba
  globalThis.fetch = ((url: string | URL | Request, init?: RequestInit) => {
    calls.push(String(url));
    assert(!String(url).includes("victim") && !String(init?.body).includes("victim"));
-   return Promise.resolve(new Response("{}", {status:200}));
+   return Promise.resolve(new Response(String(url).includes("/rest/v1/publicaciones?") ? "[]" : "{}", {status:200}));
  }) as typeof fetch;
  try {
  const response = await createHandler(() => ({
@@ -30,7 +30,7 @@ Deno.test("deletes only verified caller, locks before cleanup and deletes Fireba
  deleteUser: (uid: string) => {assert(uid === "owner"); calls.push("firebase"); return Promise.resolve();},
  }) as unknown as Auth)(request());
  assert(response.status === 200);
- assert(calls.length === 4 && calls[0].endsWith("account_deletions") && calls[1].includes("storage") && calls[2].includes("perfiles") && calls[3] === "firebase");
+ assert(calls.length === 5 && calls[0].endsWith("account_deletions") && calls[1].includes("publicaciones?") && calls[2].includes("storage") && calls[3].includes("perfiles") && calls[4] === "firebase");
  } finally {globalThis.fetch = savedFetch;}
 });
 Deno.test("failed cleanup retains marker and Firebase account for retry", async () => {

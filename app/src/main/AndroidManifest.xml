@@ -12,8 +12,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VuelveAMi">
         <activity
-            android:name=".ui.InicioActivity"
-            android:exported="false" />
+            android:name=".ui.PublicarActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.MainActivity"
             android:exported="true"

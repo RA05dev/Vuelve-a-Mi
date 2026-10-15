@@ -3,39 +3,40 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/homeRoot"
+    android:focusableInTouchMode="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/homeRoot"
     android:background="#121212"
-    tools:context=".ui.InicioActivity">
+    tools:context=".ui.MainActivity">
     <ScrollView
         android:id="@+id/mainScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/navBarInferior"
-        android:fillViewport="true"
-        android:background="@android:color/transparent">
+        android:background="@android:color/transparent"
+        android:fillViewport="true">
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/main"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-            <!-- Cabecera: bienvenida, foto e información -->
+            <!-- Cabecera -->
             <View
                 android:id="@+id/headerBg"
                 android:layout_width="0dp"
-                android:layout_height="180dp"
+                android:layout_height="140dp"
                 android:background="@drawable/bg_header_gradient"
-                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                app:layout_constraintTop_toTopOf="parent" />
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/btnPerfil"
-                android:contentDescription="@string/home_abrir_perfil"
-                android:clickable="true"
-                android:focusable="true"
                 android:layout_width="55dp"
                 android:layout_height="55dp"
                 android:layout_margin="16dp"
+                android:clickable="true"
+                android:contentDescription="@string/home_abrir_perfil"
+                android:focusable="true"
                 android:padding="2dp"
                 android:src="@drawable/foto_perfil"
                 app:cornerSize="27.5dp"
@@ -49,13 +50,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                tools:text="Hola, Grabiel"
                 android:textColor="#FFFFFF"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="@id/btnPerfil"
                 app:layout_constraintStart_toEndOf="@id/btnPerfil"
-                app:layout_constraintTop_toTopOf="@id/btnPerfil" />
+                app:layout_constraintTop_toTopOf="@id/btnPerfil"
+                tools:text="Hola, Grabiel" />
             <ImageView
                 android:id="@+id/logo"
                 android:layout_width="140dp"
@@ -66,11 +67,11 @@
                 app:layout_constraintTop_toTopOf="parent" />
             <ImageButton
                 android:id="@+id/btnServicio"
-                android:contentDescription="@string/linea1_info_tren"
                 android:layout_width="45dp"
                 android:layout_height="45dp"
                 android:layout_marginTop="8dp"
                 android:background="@android:color/transparent"
+                android:contentDescription="@string/linea1_info_tren"
                 android:scaleType="fitCenter"
                 android:src="@drawable/servicio"
                 app:layout_constraintStart_toStartOf="@id/btnPerfil"
@@ -81,24 +82,24 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:maxLines="2"
                 android:text="@string/linea1_info_tren"
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
-                android:maxLines="2"
-                android:clickable="true"
-                android:focusable="true"
-                app:layout_constraintStart_toEndOf="@id/btnServicio"
+                app:layout_constraintBottom_toBottomOf="@id/btnServicio"
                 app:layout_constraintEnd_toStartOf="@id/imgNoti"
-                app:layout_constraintTop_toTopOf="@id/btnServicio"
-                app:layout_constraintBottom_toBottomOf="@id/btnServicio" />
+                app:layout_constraintStart_toEndOf="@id/btnServicio"
+                app:layout_constraintTop_toTopOf="@id/btnServicio" />
             <ImageView
                 android:id="@+id/imgNoti"
-                android:contentDescription="@string/notificaciones"
-                android:clickable="true"
-                android:focusable="true"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:contentDescription="@string/notificaciones"
+                android:focusable="true"
                 android:src="@drawable/notificaciones"
                 app:layout_constraintBottom_toBottomOf="@id/btnServicio"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -149,9 +150,6 @@
                 app:layout_constraintTop_toBottomOf="@id/btnPerdi" />
             <EditText
                 android:id="@+id/etBuscar"
-                android:inputType="text"
-                android:imeOptions="actionSearch"
-                android:singleLine="true"
                 android:layout_width="0dp"
                 android:layout_height="50dp"
                 android:layout_marginHorizontal="20dp"
@@ -161,27 +159,59 @@
                 android:drawablePadding="12dp"
                 android:drawableTint="#FFFFFF"
                 android:hint="@string/buscar_objeto"
-                android:paddingHorizontal="20dp"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:paddingStart="20dp"
+                android:paddingEnd="64dp"
+                android:singleLine="true"
                 android:textColor="#FFFFFF"
                 android:textColorHint="#AAAAAA"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtBuscarLabel" />
-            <!-- Estación y preferencia local -->
+            <ImageButton
+                android:id="@+id/btnLimpiarBusqueda"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="2dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/home_limpiar_busqueda"
+                android:padding="12dp"
+                android:src="@drawable/ic_clear_search"
+                android:tint="#FFFFFF"
+                android:visibility="invisible"
+                app:layout_constraintEnd_toEndOf="@id/etBuscar"
+                app:layout_constraintTop_toTopOf="@id/etBuscar"
+                app:layout_constraintBottom_toBottomOf="@id/etBuscar" />
+
+            <!-- Estación favorita -->
             <TextView
                 android:id="@+id/txtSeleccionEstacion"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="24dp"
                 android:layout_marginTop="16dp"
+                android:labelFor="@id/spinnerEstaciones"
                 android:text="@string/home_selecciona_estacion"
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:labelFor="@id/spinnerEstaciones"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/etBuscar" />
+            <TextView
+                android:id="@+id/txtAyudaEstacion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="24dp"
+                android:layout_marginTop="6dp"
+                android:text="@string/home_estacion_ayuda"
+                android:textColor="#CCCCCC"
+                android:textSize="13sp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/etBuscar" />
+                app:layout_constraintTop_toBottomOf="@id/txtSeleccionEstacion" />
+
             <FrameLayout
                 android:id="@+id/spinnerContainer"
                 android:layout_width="0dp"
@@ -191,14 +221,14 @@
                 android:background="@drawable/bg_capsule_input"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtSeleccionEstacion">
+                app:layout_constraintTop_toBottomOf="@id/txtAyudaEstacion">
                 <Spinner
                     android:id="@+id/spinnerEstaciones"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:contentDescription="@string/home_estacion"
                     android:entries="@array/home_estaciones"
-                    android:popupBackground="#FFFFFF"
-                    android:contentDescription="@string/home_estacion" />
+                    android:popupBackground="#FFFFFF" />
             </FrameLayout>
             <com.google.android.material.checkbox.MaterialCheckBox
                 android:id="@+id/checkMiEstacion"
@@ -208,8 +238,8 @@
                 android:text="@string/home_usar_estacion"
                 android:textColor="#FFFFFF"
                 app:buttonTint="#81C784"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/spinnerContainer" />
             <!-- Filtros rápidos -->
             <TextView
@@ -222,8 +252,8 @@
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/checkMiEstacion" />
             <HorizontalScrollView
                 android:id="@+id/scrollChips"
@@ -240,48 +270,48 @@
                     android:layout_height="wrap_content"
                     android:paddingHorizontal="24dp"
                     android:paddingBottom="8dp"
+                    app:selectionRequired="true"
                     app:singleLine="true"
-                    app:singleSelection="true"
-                    app:selectionRequired="true">
+                    app:singleSelection="true">
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipTodos"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/todos"
-                        android:textColor="#FFFFFF"
                         android:checkable="true"
                         android:checked="true"
+                        android:text="@string/todos"
+                        android:textColor="#FFFFFF"
                         app:chipBackgroundColor="@color/home_chip_background" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipPerdidos"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/perdidos"
-                        android:textColor="#FFFFFF"
                         android:checkable="true"
                         android:checked="false"
+                        android:text="@string/perdidos"
+                        android:textColor="#FFFFFF"
                         app:chipBackgroundColor="@color/home_chip_background" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipEncontrados"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/encontrados"
-                        android:textColor="#FFFFFF"
                         android:checkable="true"
                         android:checked="false"
+                        android:text="@string/encontrados"
+                        android:textColor="#FFFFFF"
                         app:chipBackgroundColor="@color/home_chip_background" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipCerca"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/home_cerca"
-                        android:textColor="#FFFFFF"
                         android:checkable="true"
                         android:checked="false"
+                        android:text="@string/home_cerca"
+                        android:textColor="#FFFFFF"
                         app:chipBackgroundColor="@color/home_chip_background" />
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
-            <!-- Publicaciones y estados de carga -->
+            <!-- Publicaciones remotas -->
             <TextView
                 android:id="@+id/txtRecientesInicio"
                 android:layout_width="0dp"
@@ -292,8 +322,8 @@
                 android:textColor="#FFFFFF"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/scrollChips" />
             <LinearLayout
                 android:id="@+id/containerObjetos"
@@ -302,10 +332,10 @@
                 android:orientation="vertical"
                 android:padding="16dp"
                 android:paddingBottom="32dp"
-                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtRecientesInicio"
-                app:layout_constraintBottom_toBottomOf="parent">
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtRecientesInicio">
                 <ProgressBar
                     android:id="@+id/homeProgress"
                     android:layout_width="32dp"
@@ -316,12 +346,19 @@
                     android:id="@+id/homeEmpty"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="96dp"
+                    android:accessibilityLiveRegion="polite"
                     android:gravity="center"
+                    android:minHeight="96dp"
                     android:padding="16dp"
                     android:text="@string/home_sin_publicaciones"
-                    android:textColor="#CCCCCC"
-                    android:accessibilityLiveRegion="polite" />
+                    android:textColor="#CCCCCC" />
+                <Button
+                    android:id="@+id/homeRetry"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:text="@string/pub_retry"
+                    android:visibility="gone" />
                 <LinearLayout
                     android:id="@+id/homePublicationCards"
                     android:layout_width="match_parent"
@@ -330,7 +367,6 @@
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
-    <!-- Navegación inferior -->
     <LinearLayout
         android:id="@+id/navBarInferior"
         android:layout_width="match_parent"
@@ -347,10 +383,10 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
             android:orientation="vertical">
             <ImageView
                 android:layout_width="24dp"
@@ -370,10 +406,10 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
             android:orientation="vertical">
             <ImageView
                 android:layout_width="24dp"
@@ -392,10 +428,10 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
             android:orientation="vertical">
             <ImageView
                 android:layout_width="24dp"
@@ -414,10 +450,10 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:gravity="center"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
+            android:gravity="center"
             android:orientation="vertical">
             <ImageView
                 android:layout_width="24dp"

@@ -31,6 +31,13 @@ export function createHandler(auth: () => Auth) {
       if (!Number.isFinite(authTime) || Date.now()/1000-authTime > 300 || authTime > Date.now()/1000+60) return reply(401, "recent_login_required");
       // Lock writes first. Failures retain the marker so cleanup can be retried.
       await api("/rest/v1/account_deletions", "POST", {firebase_uid: uid});
+      let offset = 0;
+      while (true) {
+        const rows: {foto_path: string}[] = await (await api(`/rest/v1/publicaciones?autor_uid=eq.${uid}&select=foto_path&order=id&limit=500&offset=${offset}`)).json();
+        if (rows.length > 0) await api("/storage/v1/object/publicaciones", "DELETE", {prefixes: rows.map(row => row.foto_path)});
+        if (rows.length < 500) break;
+        offset += rows.length;
+      }
       await api("/storage/v1/object/avatars", "DELETE", {prefixes: [`${uid}/avatar.jpg`]});
       await api(`/rest/v1/perfiles?firebase_uid=eq.${uid}`, "DELETE");
       await auth().deleteUser(uid);
