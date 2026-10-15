@@ -1,9 +1,19 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:gravity="center" android:padding="32dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/app_name" android:textAppearance="?attr/textAppearanceHeadline4" android:gravity="center" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="24dp" android:text="@string/welcome"
-        android:textAppearance="?attr/textAppearanceBody1" android:gravity="center" />
-</LinearLayout>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+        <ImageView android:layout_width="96dp" android:layout_height="96dp" android:src="@drawable/logo" android:contentDescription="@string/app_name" />
+        <TextView android:id="@+id/txtTitulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textAppearance="?attr/textAppearanceHeadline5" android:layout_marginBottom="16dp" />
+        <TextView android:id="@+id/txtIdentidad" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:textAppearance="?attr/textAppearanceBody1" />
+        <EditText android:id="@+id/etNombre" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:hint="@string/nombre" android:inputType="textPersonName" android:autofillHints="name" android:maxLength="100" />
+        <EditText android:id="@+id/etCorreo" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:hint="@string/correo" android:inputType="textEmailAddress" android:autofillHints="emailAddress" />
+        <EditText android:id="@+id/etPassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:hint="@string/contrasena" android:inputType="textPassword" android:autofillHints="password" android:saveEnabled="false" />
+        <ProgressBar android:id="@+id/progress" android:layout_width="40dp" android:layout_height="40dp" android:visibility="gone" />
+        <TextView android:id="@+id/txtEstado" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:accessibilityLiveRegion="polite" android:textAppearance="?attr/textAppearanceBody1" />
+        <Button android:id="@+id/btnPrimary" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" />
+        <Button android:id="@+id/btnSwitch" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" />
+        <Button android:id="@+id/btnRecover" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/recuperar" />
+        <Button android:id="@+id/btnLogout" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/cerrar_sesion" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/welcome" android:textAppearance="?attr/textAppearanceBody2" />
+    </LinearLayout>
+</ScrollView>

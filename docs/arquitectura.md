@@ -1,6 +1,6 @@
 # Arquitectura acordada
 
-Estado: diseño objetivo. La base implementa únicamente UI de bienvenida.
+Estado: arquitectura aplicada en la rama Sprint 1 para autenticación y perfiles. Otros módulos siguen como diseño objetivo.
 
 Android Kotlin con vistas XML y un módulo app. Incorporación progresiva de MVVM: UI/Activities y ViewModels exponen estado; repositorios encapsulan los servicios. Las Activities no ejecutarán consultas ni persistirán contraseñas. Se crearán capas y archivos cuando tengan una responsabilidad real.
 
@@ -29,4 +29,4 @@ Cada sprint requiere validación propia. Para el chat se prefieren mensajes estr
 
 ## Autorización en Spark
 
-La función `firebase-access` se implementa en Supabase Edge Functions para habilitar el rol desde una sesión Firebase verificada. Ver [contrato y despliegue](autorizacion-firebase-supabase.md). Despliegue y pruebas reales pendientes.
+La función `firebase-access` se implementa en Supabase Edge Functions para habilitar el rol desde una sesión Firebase verificada. Ver [contrato y despliegue](autorizacion-firebase-supabase.md). Función desplegada; autorización y perfiles verificados con cuentas de prueba reales.

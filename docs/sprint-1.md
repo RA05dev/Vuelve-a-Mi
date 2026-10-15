@@ -1,6 +1,6 @@
 # Sprint 1 — Autenticación y perfil
 
-Estado: migración local propuesta y función firebase-access implementada/probada localmente. Despliegue, integración Android y pruebas remotas pendientes.
+Estado: función desplegada, perfiles creados, integración Android implementada y recorrido remoto validado. Prueba visual y avatar pendientes; ver recorrido-sprint-1.md.
 
 ## Historias y aceptación
 
@@ -35,4 +35,4 @@ Aplicar en base de desarrollo vacía. Con dos tokens Firebase del proyecto corre
 - Nombre vacío o mayor de 100 caracteres se rechaza.
 - Reintentar alta mediante upsert conserva una sola fila.
 
-El SQL está versionado para revisión, no se ha ejecutado en Supabase. El avatar se añade junto con sus políticas Storage, no mediante una URL arbitraria.
+El SQL se ejecutó en Supabase el 15/10/2026 y se probaron los permisos con dos cuentas reales temporales. El avatar se añade junto con sus políticas Storage, no mediante una URL arbitraria.

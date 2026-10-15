@@ -34,7 +34,7 @@ La cuenta de servicio se guarda como secret `FIREBASE_SERVICE_ACCOUNT_B64` en Su
 
 13 pruebas del handler aprobadas, comprobación de tipos de index.ts aprobada. Inicio HTTP real local con SDK cargado: GET 405 y POST sin sesión 401. Las pruebas del handler usan un servicio simulado; no acreditan por sí solas verificación con tokens reales, compatibilidad del runtime desplegado ni políticas RLS remotas.
 
-Pendiente: login CLI, guardar secret, desplegar y probar tokens reales. Credencial comprobada por formato/proyecto, no mediante llamada administrativa remota. No se ha alterado la facturación ni los usuarios de Firebase.
+Actualización 15/10/2026: login, secreto y despliegue comprobados. El recorrido con tokens reales y perfiles pasó con dos cuentas temporales, eliminadas al finalizar. No se alteró la facturación. Ver recorrido-sprint-1.md.
 
 ## Fuentes
 

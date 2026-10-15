@@ -1,6 +1,6 @@
 # Modelo lógico de datos
 
-Diseño propuesto; aún no hay migraciones ejecutadas ni tablas remotas verificadas. Se conserva el dominio de la matriz HU01–HU10 del informe y se adapta la persistencia a PostgreSQL.
+Perfiles implementado y validado en Supabase el 15/10/2026; las demás entidades continúan como diseño propuesto. Se conserva el dominio de la matriz HU01–HU10 del informe y se adapta la persistencia a PostgreSQL.
 
 | Entidad del informe | Diseño propuesto | Sprint |
 |---|---|---|
