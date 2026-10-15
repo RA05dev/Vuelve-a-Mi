@@ -41,4 +41,6 @@
   <string name="btn_guardar">GUARDAR CAMBIOS</string>
   <string name="hint_correo">Correo electrónico</string>
   <string name="btn_editar_perfil">Editar Perfil</string>
+    <string name="mostrar_contrasena">Mostrar contraseña</string>
+    <string name="ocultar_contrasena">Ocultar contraseña</string>
 </resources>

@@ -6,7 +6,7 @@
 - Firebase Android Auth con BoM 33.7.0, compatible con la base Kotlin 1.9.24/SDK 34. Google Services procesa el JSON local ignorado.
 - AccountViewModel conserva el estado durante recreación y coordina acciones sin consultas en la Activity. AccountRepository encapsula Firebase y HTTP a Supabase. No se guardan contraseñas ni tokens manualmente.
 - La identidad Firebase persiste por el SDK; al abrir se autoriza y se consulta el perfil remoto. No se crea otra cuenta si falla después del alta; la pantalla Completar perfil permite reintentar.
-- Alta, acceso, cierre de sesión, recuperación por email, lectura y edición del nombre. El saludo y el formulario observan el nombre persistido. El avatar sigue pendiente.
+- Alta, acceso, cierre de sesión, recuperación por email, lectura y edición del nombre. El saludo y el formulario observan el nombre persistido. Avatar privado implementado; ver cierre-sprint-1.md.
 - La autorización llama a firebase-access, renueva el ID token y consulta PostgREST con clave publicable. La clave administrativa solo está en Secrets de Supabase.
 
 ## Base de datos
@@ -37,4 +37,4 @@ Con la CLI autenticada y configuración local: `python3 scripts/probar-recorrido
 5. Solicitar recuperación a correo propio y comprobar el enlace recibido.
 6. Acceder desde otra instalación y verificar el mismo nombre.
 
-No cerrar el Sprint 1 todavía: faltan avatar, pruebas visuales finales y recuperación efectiva de contraseña.
+Actualización de cierre: el usuario confirmó el recorrido y aprobó finalizar el Sprint 1. Ver cierre-sprint-1.md para las funciones finales y su validación.

@@ -1,6 +1,7 @@
 package com.example.aplicacionesmoviles.data
 
 import com.example.aplicacionesmoviles.BuildConfig
+import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.UserProfileChangeRequest
 import kotlinx.coroutines.Dispatchers
@@ -13,6 +14,8 @@ import java.net.URL
 import java.net.URLEncoder
 
 data class AccountProfile(val name: String, val phone: String)
+
+class DeletionPendingException : Exception()
 
 class ProfileAccessException(val status: Int) : Exception()
 
@@ -29,6 +32,18 @@ class AccountRepository(private val auth: FirebaseAuth = FirebaseAuth.getInstanc
     suspend fun login(email: String, password: String) {
         auth.signInWithEmailAndPassword(email, password).await()
     }
+    suspend fun sendVerification() {
+        val user = auth.currentUser ?: error("No session")
+        auth.setLanguageCode("es")
+        user.sendEmailVerification().await()
+    }
+    suspend fun refreshVerified(): Boolean {
+        val user = auth.currentUser ?: error("No session")
+        user.reload().await()
+        user.getIdToken(true).await()
+        check(auth.currentUser?.uid == user.uid)
+        return auth.currentUser?.isEmailVerified == true
+    }
     suspend fun recover(email: String) { auth.setLanguageCode("es"); auth.sendPasswordResetEmail(email).await() }
     fun logout() { auth.signOut() }
 
@@ -37,6 +52,47 @@ class AccountRepository(private val auth: FirebaseAuth = FirebaseAuth.getInstanc
         val token = user.getIdToken(false).await().token ?: error("No token")
         request("POST", "/functions/v1/firebase-access", token, JSONObject())
         user.getIdToken(true).await()
+        val fresh = user.getIdToken(false).await().token!!
+        if (JSONObject(request("GET", "/functions/v1/delete-account", fresh)).optBoolean("pending")) throw DeletionPendingException()
+    }
+
+    suspend fun changePassword(current: String, replacement: String) {
+        val user = auth.currentUser ?: error("No session")
+        user.reauthenticate(EmailAuthProvider.getCredential(email, current)).await()
+        user.updatePassword(replacement).await()
+    }
+    suspend fun deleteAccount(password: String) {
+        val user = auth.currentUser ?: error("No session")
+        user.reauthenticate(EmailAuthProvider.getCredential(email, password)).await()
+        val token = user.getIdToken(true).await().token!!
+        request("POST", "/functions/v1/delete-account", token, JSONObject())
+        auth.signOut()
+    }
+    suspend fun avatar(bytes: ByteArray? = null): ByteArray? {
+        val (uid, token) = identity()
+        return withContext(Dispatchers.IO) {
+            val conn = URL(BuildConfig.SUPABASE_URL + "/storage/v1/object/" +
+                (if (bytes == null) "authenticated/" else "") + "avatars/$uid/avatar.jpg").openConnection() as HttpURLConnection
+            try {
+                conn.connectTimeout = 15000; conn.readTimeout = 15000; conn.instanceFollowRedirects = false
+                conn.setRequestProperty("Authorization", "Bearer $token")
+                conn.setRequestProperty("apikey", BuildConfig.SUPABASE_KEY)
+                if (bytes != null) {
+                    require(bytes.size <= 1048576)
+                    conn.requestMethod = "POST"; conn.doOutput = true
+                    conn.setRequestProperty("Content-Type", "image/jpeg")
+                    conn.setRequestProperty("x-upsert", "true")
+                    conn.outputStream.use { it.write(bytes) }
+                }
+                val status = conn.responseCode
+                if (status !in 200..299) {
+                    val body = conn.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
+                    if (bytes == null && (status == 404 || (status == 400 && runCatching { JSONObject(body).optString("statusCode") == "404" }.getOrDefault(false)))) return@withContext null
+                    throw ProfileAccessException(status)
+                }
+                if (bytes != null) bytes else conn.inputStream.use { it.readBytes() }
+            } finally { conn.disconnect() }
+        }
     }
 
     private suspend fun identity(): Pair<String, String> {

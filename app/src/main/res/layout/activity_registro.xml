@@ -102,17 +102,32 @@
                     android:textColor="#000000"
                     android:textColorHint="#888888" />
 
-                <EditText
+                <FrameLayout
+                    android:id="@+id/passwordContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+                    <EditText
                     android:id="@+id/etPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:hint="@string/contrasena"
                     android:inputType="textPassword"
                     android:minHeight="48dp"
                     android:saveEnabled="false"
                     android:textColor="#000000"
-                    android:textColorHint="#888888" />
+                    android:textColorHint="#888888" android:paddingEnd="64dp" />
+                    <ImageButton
+                        android:id="@+id/btnVerPassword"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/mostrar_contrasena"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_visibility"
+                        android:tint="#555555" />
+                </FrameLayout>
 
                 <Button
                     android:id="@+id/btnRegister"

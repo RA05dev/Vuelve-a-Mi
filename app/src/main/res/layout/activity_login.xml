@@ -30,7 +30,23 @@
         <TextView android:id="@+id/txtTitulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/login_titulo" android:textSize="18sp" android:textStyle="bold" android:textColor="#000000" android:layout_marginBottom="20dp" />
         <EditText
             android:id="@+id/etCorreo" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/correo" android:textColor="#000000" android:textColorHint="#666666" android:inputType="textEmailAddress" android:minHeight="48dp" />
-        <EditText android:id="@+id/etPassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:hint="@string/contrasena" android:inputType="textPassword" android:textColor="#000000" android:textColorHint="#666666" android:minHeight="48dp" android:saveEnabled="false" />
+        <FrameLayout
+                    android:id="@+id/passwordContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+                    <EditText android:id="@+id/etPassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/contrasena" android:inputType="textPassword" android:textColor="#000000" android:textColorHint="#666666" android:minHeight="48dp" android:saveEnabled="false" android:paddingEnd="64dp" />
+                    <ImageButton
+                        android:id="@+id/btnVerPassword"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/mostrar_contrasena"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_visibility"
+                        android:tint="#555555" />
+                </FrameLayout>
 
           <TextView
               android:id="@+id/txtRecuperar"

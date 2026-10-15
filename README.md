@@ -20,6 +20,5 @@ Firebase JSON y propiedades locales están ignorados. Esta rama requiere app/goo
 
 - [Arquitectura](docs/arquitectura.md)
 - [Modelo de datos](docs/modelo-datos.md)
-- [Cambios que requiere el informe](docs/actualizacion-informe.md)
 
 `main` conserva hitos verificados. Cada sprint se desarrolla en su rama con varios commits pequeños y verificables. Publicar en GitHub es un paso separado.

@@ -132,18 +132,33 @@
                 android:textColor="@color/cardview_dark_background"
                 android:textSize="14sp" />
 
-            <EditText
+            <FrameLayout
+                    android:id="@+id/currentPasswordContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="5dp">
+                    <EditText
                 android:id="@+id/editContraseña"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
-                android:layout_marginTop="5dp"
                 android:background="@drawable/bg_capsule_input"
                 android:hint="Contraseña actual"
-                android:inputType="text|textVisiblePassword"
+                android:inputType="textPassword"
                 android:minHeight="48dp"
                 android:paddingHorizontal="20dp"
                 android:textColor="#FFFFFF"
-                android:textColorHint="#555555" />
+                android:textColorHint="#555555" android:saveEnabled="false" android:paddingEnd="64dp" />
+                    <ImageButton
+                        android:id="@+id/btnVerPasswordActual"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/mostrar_contrasena"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_visibility"
+                        android:tint="#555555" />
+                </FrameLayout>
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -153,18 +168,33 @@
                 android:textColor="@color/cardview_dark_background"
                 android:textSize="14sp" />
 
-            <EditText
+            <FrameLayout
+                    android:id="@+id/newPasswordContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:layout_marginTop="5dp">
+                    <EditText
                 android:id="@+id/editContraseñaNueva"
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
-                android:layout_marginTop="5dp"
                 android:background="@drawable/bg_capsule_input"
                 android:hint="Nueva Contraseña"
-                android:inputType="text|textWebPassword"
+                android:inputType="textPassword"
                 android:minHeight="48dp"
                 android:paddingHorizontal="20dp"
                 android:textColor="#FFFFFF"
-                android:textColorHint="#555555" />
+                android:textColorHint="#555555" android:saveEnabled="false" android:paddingEnd="64dp" />
+                    <ImageButton
+                        android:id="@+id/btnVerPasswordNueva"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/mostrar_contrasena"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_visibility"
+                        android:tint="#555555" />
+                </FrameLayout>
 
             <Button
                 android:id="@+id/btnGuardarPerfil"

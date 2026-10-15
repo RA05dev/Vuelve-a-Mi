@@ -1,6 +1,12 @@
 package com.example.aplicacionesmoviles.ui
 
 import android.os.Bundle
+import android.text.method.PasswordTransformationMethod
+import android.widget.ImageButton
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
@@ -11,9 +17,14 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 
 class MainActivity : AppCompatActivity() {
+    private lateinit var accountModel: AccountViewModel
+    private val photoPicker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) accountModel.uploadAvatar(contentResolver, uri)
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val model = ViewModelProvider(this)[AccountViewModel::class.java]
+        accountModel = model
         var displayed: AccountScreen? = null
         fun text(id: Int) = findViewById<EditText?>(id)?.text?.toString().orEmpty()
         fun click(id: Int, action: () -> Unit) { findViewById<View?>(id)?.setOnClickListener { action() } }
@@ -48,7 +59,40 @@ class MainActivity : AppCompatActivity() {
                 click(R.id.btnRecuperar) { model.recover(text(R.id.etCorreoRecuperar)) }
                 click(R.id.btnEditarPerfil) { model.navigate(AccountScreen.EDIT) }
                 click(R.id.btnLogout) { model.logout() }
-                click(R.id.btnGuardarPerfil) { model.submit(text(R.id.editNombre), state.email, "", text(R.id.editTelefono)) }
+                click(R.id.txtVerificacion) {
+                    MaterialAlertDialogBuilder(this).setTitle("Verificar correo")
+                        .setMessage("Abre el enlace enviado a tu correo para verificarlo. Puedes actualizar el estado o solicitar otro enlace.")
+                        .setPositiveButton("Actualizar estado") { _, _ -> model.checkVerification() }
+                        .setNeutralButton("Reenviar enlace") { _, _ -> model.sendVerification() }
+                        .setNegativeButton("Cancelar", null).show()
+                }
+                click(R.id.btnGuardarPerfil) {
+                    val old = text(R.id.editContraseña); val new = text(R.id.editContraseñaNueva)
+                    model.submit(text(R.id.editNombre), state.email, "", text(R.id.editTelefono), old, new)
+                    label(R.id.editContraseña, ""); label(R.id.editContraseñaNueva, "")
+                }
+                click(R.id.imgEditarFoto) { photoPicker.launch("image/*") }
+                findViewById<View?>(R.id.imgEditarFoto)?.contentDescription = "Cambiar foto de perfil"
+                click(R.id.btnEliminar) {
+                    val passwordContainer = layoutInflater.inflate(R.layout.dialog_eliminar_cuenta, null)
+                    val password = passwordContainer.findViewById<EditText>(R.id.deletePassword)
+                    passwordToggle(password, passwordContainer.findViewById(R.id.btnVerDeletePassword))
+                    MaterialAlertDialogBuilder(this).setTitle("Eliminar cuenta")
+                        .setMessage("Se eliminarán tu acceso, perfil y foto. Esta acción no se puede deshacer. Confirma tu contraseña.")
+                        .setView(passwordContainer).setNegativeButton("Cancelar", null)
+                        .setPositiveButton("Eliminar cuenta") { _, _ ->
+                            val value = password.text.toString(); password.text.clear(); model.deleteAccount(value)
+                        }.show()
+                }
+                for ((fieldId, buttonId) in listOf(
+                    R.id.etPassword to R.id.btnVerPassword,
+                    R.id.editContraseña to R.id.btnVerPasswordActual,
+                    R.id.editContraseñaNueva to R.id.btnVerPasswordNueva,
+                )) {
+                    val field = findViewById<EditText?>(fieldId)
+                    val button = findViewById<ImageButton?>(buttonId)
+                    if (field != null && button != null) passwordToggle(field, button)
+                }
                 if (state.screen == AccountScreen.EDIT) {
                     label(R.id.editNombre, state.name); label(R.id.editCorreo, state.email); label(R.id.editTelefono, state.phone)
                 }
@@ -56,7 +100,7 @@ class MainActivity : AppCompatActivity() {
                 if (state.screen == AccountScreen.COMPLETE) {
                     label(R.id.etNombre, state.name); label(R.id.etTelefono, state.phone)
                     findViewById<View>(R.id.etCorreo).visibility = View.GONE
-                    findViewById<View>(R.id.etPassword).visibility = View.GONE
+                    findViewById<View>(R.id.passwordContainer).visibility = View.GONE
                     label(R.id.txtTituloRegistro, "Completa tu perfil")
                     label(R.id.btnRegister, "Guardar perfil")
                     label(R.id.txtIrLogin, "Cerrar sesión")
@@ -66,12 +110,42 @@ class MainActivity : AppCompatActivity() {
             enable(findViewById(android.R.id.content), !state.busy)
             findViewById<View?>(R.id.editCorreo)?.isEnabled = false
             findViewById<View?>(R.id.switchAlertas)?.isEnabled = false
+            for (id in listOf(R.id.imgPerfilGrande, R.id.imgEditarFoto)) {
+                findViewById<ImageView?>(id)?.let { if (state.avatar != null) it.setImageBitmap(state.avatar) else it.setImageResource(R.drawable.foto_perfil) }
+            }
             label(R.id.txtNombrePerfil, state.name)
             label(R.id.txtCorreoPerfil, state.email)
             label(R.id.txtTelefonoPerfil, state.phone.ifBlank { "Sin teléfono registrado" })
-            label(R.id.txtVerificacion, if (state.verified) "Correo verificado" else "Correo sin verificar")
+            label(R.id.txtVerificacion, if (state.verified) "Correo verificado" else "Correo sin verificar · toca para verificar")
             label(R.id.txtEstado, state.message)
             findViewById<View?>(R.id.progress)?.visibility = if (state.busy) View.VISIBLE else View.GONE
+        }
+        model.notice.observe(this) { text ->
+            if (text != null) {
+                model.noticeShown()
+                Snackbar.make(findViewById(android.R.id.content), text, Snackbar.LENGTH_INDEFINITE)
+                    .setAction("Entendido") { }.show()
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::accountModel.isInitialized) accountModel.refreshVerification()
+    }
+
+    private fun passwordToggle(field: EditText, button: ImageButton) {
+        field.isSaveEnabled = false
+        field.transformationMethod = PasswordTransformationMethod.getInstance()
+        var visible = false
+        button.setOnClickListener {
+            val start = field.selectionStart
+            val end = field.selectionEnd
+            visible = !visible
+            field.transformationMethod = if (visible) null else PasswordTransformationMethod.getInstance()
+            if (start >= 0 && end >= 0) field.setSelection(start, end)
+            button.setImageResource(if (visible) R.drawable.ic_visibility_off else R.drawable.ic_visibility)
+            button.contentDescription = getString(if (visible) R.string.ocultar_contrasena else R.string.mostrar_contrasena)
         }
     }
 }

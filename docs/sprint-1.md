@@ -1,6 +1,6 @@
 # Sprint 1 — Autenticación y perfil
 
-Estado: función desplegada, perfiles creados, integración Android implementada y recorrido remoto validado. Prueba visual y avatar pendientes; ver recorrido-sprint-1.md.
+Estado: cerrado por aprobación del usuario el 15/10/2026. Registro, sesión, recuperación, perfil, foto, teléfono, contraseña, eliminación, visibilidad de contraseña, verificación y avisos entregados. Ver cierre-sprint-1.md.
 
 ## Historias y aceptación
 
@@ -21,7 +21,7 @@ Estado: función desplegada, perfiles creados, integración Android implementada
 ## Configuración conocida
 
 - applicationId: `com.example.aplicacionesmoviles`.
-- Firebase: `vuelve-a-mi`; JSON local presente. Proveedor email/contraseña habilitado según usuario, aún no probado por esta base.
+- Firebase: `vuelve-a-mi`; JSON local presente. Proveedor email/contraseña habilitado según usuario, validado mediante cuentas temporales.
 - Supabase: `https://obqvmdvrxhgdijktvfqz.supabase.co`; clave publicable ya recibida. No hacen falta nuevas claves de cliente.
 - Las credenciales de servidor no se guardan en Android ni en el repositorio. Se mantiene Firebase Spark y se usan Edge Functions de Supabase dentro del plan gratuito. No activar facturación.
 
@@ -33,7 +33,7 @@ Aplicar en base de desarrollo vacía. Con dos tokens Firebase del proyecto corre
 - A no ve ni actualiza el perfil B.
 - Anónimo y emisor/audiencia ajenos no obtienen datos.
 - Nombre vacío o mayor de 100 caracteres se rechaza.
-- Reintentar alta mediante upsert conserva una sola fila.
+- Reintentar alta mediante inserción y lectura tras conflicto conserva una sola fila.
 
 El SQL se ejecutó en Supabase el 15/10/2026 y se probaron los permisos con dos cuentas reales temporales. El avatar se añade junto con sus políticas Storage, no mediante una URL arbitraria.
 

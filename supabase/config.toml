@@ -4,3 +4,6 @@ project_id = "vuelve-a-mi"
 # Firebase tokens are verified by Firebase Admin inside the handler.
 # The gateway's legacy Supabase JWT check cannot authorize this bootstrap flow.
 verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = false

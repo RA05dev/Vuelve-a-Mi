@@ -195,8 +195,8 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
                     android:layout_marginStart="15dp"
+                    android:layout_marginTop="0dp"
                     android:layout_weight="1"
                     android:text="@string/op_alertas"
                     android:textColor="#FFFFFF" />
@@ -209,14 +209,36 @@
                     android:enabled="true"/>
             </LinearLayout>
 
+
             <Button
-                android:id="@+id/btnLogout"
+                android:id="@+id/btnAccesibilidad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:backgroundTint="#32CD32"
                 android:minHeight="48dp"
+                android:text="accesibilidad"
+                android:textColor="#153015"
+                android:layout_margin="8dp"/>
+
+
+            <Button
+                android:id="@+id/btnAyuda"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#32CD32"
+                android:minHeight="48dp"
+                android:text="Ayuda y Protocolos"
+                android:textColor="#153015"
+                android:layout_margin="8dp"/>
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#009688"
+                android:minHeight="48dp"
                 android:text="@string/cerrar_sesion"
-                android:textColor="#153015" />
+                android:textColor="#153015"
+                android:layout_margin="10dp"/>
 
             <Button
                 android:id="@+id/btnEliminar"
