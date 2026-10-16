@@ -24,15 +24,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="96dp"
                 android:background="@drawable/bg_header_gradient"
-                android:gravity="center_vertical"
+                android:gravity="center"
                 android:paddingHorizontal="16dp">
-                <ImageButton
-                    android:id="@+id/btnVolverBusqueda"
+                <ImageView
+                    android:id="@+id/imgTituloBusqueda"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:src="@android:drawable/ic_menu_revert"
-                    android:contentDescription="@string/pub_back_home" />
+                    android:importantForAccessibility="no"
+                    android:src="@android:drawable/ic_search_category_default" />
                 <TextView
                     android:id="@+id/txtTituloBusqueda"
                     android:layout_width="0dp"
@@ -254,6 +253,22 @@
                     android:textStyle="bold"
                     android:textColor="@color/app_text_primary"
                     android:accessibilityLiveRegion="polite" />
+                <!-- Selector de presentación destacado; conserva los mismos controles e IDs. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_search_view_selector">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/search_view_heading"
+                        android:textColor="@color/app_accent_text"
+                        android:textSize="@dimen/text_body"
+                        android:textStyle="bold" />
                 <RadioGroup
                     android:id="@+id/searchView"
                     android:layout_width="match_parent"
@@ -269,6 +284,7 @@
                         app:buttonTint="@color/app_accent_text"
                         android:minHeight="48dp"
                         android:layout_weight="1"
+                        android:textStyle="bold"
                         android:textSize="@dimen/text_body" />
                     <RadioButton
                         android:id="@+id/searchMapMode"
@@ -279,8 +295,10 @@
                         app:buttonTint="@color/app_accent_text"
                         android:minHeight="48dp"
                         android:layout_weight="1"
+                        android:textStyle="bold"
                         android:textSize="@dimen/text_body" />
                 </RadioGroup>
+                </LinearLayout>
                 <!-- Leyenda junto al selector de vista; iconos con los colores del mapa. -->
                 <LinearLayout
                     android:id="@+id/searchMapLegend"

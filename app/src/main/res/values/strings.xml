@@ -116,9 +116,11 @@
     <string name="pub_found_title">Reportar hallazgo</string>
     <string name="pub_back_home">Volver a Inicio</string>
     <string name="pub_title_hint">Nombre del objeto (3 a 100 caracteres)</string>
+    <string name="pub_descripcion">Descripcion</string>
     <string name="pub_description_hint">Descripción: color, marca y características (10 a 1500 caracteres)</string>
     <string name="pub_category">Categoría</string>
     <string name="pub_station">Estación del suceso</string>
+    <string name="pub_rango_fecha">Rango de fecha - hasta hoy</string>
     <string name="pub_date_hint">Fecha del suceso</string>
     <string name="pub_choose_photo">Adjuntar fotografía</string>
     <string name="pub_publish">Publicar reporte</string>
@@ -186,6 +188,17 @@
     <string name="search_card_meta">%1$s · %2$s</string>
     <string name="search_loading">Buscando publicaciones…</string>
     <!-- SPRINT 4: reportes, detalle y gestión de publicaciones propias -->
+    <!-- Reportes: comunidad y gestión personal. -->
+    <string name="reports_community">Todos los reportes</string>
+    <string name="reports_community_help">Publicaciones de toda la comunidad, incluidas las tuyas. Elige estado y tipo.</string>
+    <string name="reports_mine_help">Solo publicaciones creadas por ti. Las retiradas son privadas.</string>
+    <string name="reports_status_filter">Estado</string>
+    <string name="reports_type_filter">Tipo</string>
+    <string name="reports_active_filter">Activos</string>
+    <string name="reports_active_mine_filter">Activas</string>
+    <string name="reports_withdrawn_mine_filter">Retiradas</string>
+    <string name="reports_recovered_mine_filter">Recuperadas</string>
+
     <string name="reports_title">Reportes</string>
     <string name="reports_mine">Mis publicaciones</string>
     <string name="reports_recovered">Recuperados</string>
@@ -280,4 +293,6 @@
     <string name="chat_reason_data">Solicita o comparte datos personales</string>
     <string name="chat_reason_spam">Acoso, insultos o spam</string>
     <string name="chat_reason_other">Otro problema</string>
+    <!-- Selector de presentación de resultados en Buscar. -->
+    <string name="search_view_heading">Ver resultados como</string>
 </resources>

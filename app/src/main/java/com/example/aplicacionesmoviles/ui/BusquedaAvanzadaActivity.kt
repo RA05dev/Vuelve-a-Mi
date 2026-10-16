@@ -63,7 +63,6 @@ class BusquedaAvanzadaActivity : BaseActivity() {
         category = findViewById(R.id.spinnerCategoria)
         station = findViewById(R.id.spinnerEstacionBusqueda)
         findViewById<View>(R.id.navBuscar).isSelected = true
-        findViewById<View>(R.id.btnVolverBusqueda).setOnClickListener { finish() }
         findViewById<View>(R.id.navHome).setOnClickListener { finish() }
         findViewById<View>(R.id.navBuscar).setOnClickListener {
             query.requestFocus()
@@ -245,10 +244,11 @@ class BusquedaAvanzadaActivity : BaseActivity() {
         if (mapKey == key) return
         mapKey = key
         map.clear()
-        val points = mutableListOf<LatLng>()
+        val points: MutableList<LatLng> = mutableListOf<LatLng>()
         for (group in state.groups) {
             val lat = group.latitude ?: continue; val lon = group.longitude ?: continue
-            val point = LatLng(lat, lon); points += point
+            val point = LatLng(lat, lon)
+            points.add(point)
             val hue = when { group.lost > 0 && group.found > 0 -> BitmapDescriptorFactory.HUE_AZURE; group.lost > 0 -> BitmapDescriptorFactory.HUE_RED; else -> BitmapDescriptorFactory.HUE_GREEN }
             map.addMarker(MarkerOptions().position(point).title(group.station)
                 .snippet(getString(R.string.search_group_count, group.total, group.lost, group.found))
@@ -256,7 +256,11 @@ class BusquedaAvanzadaActivity : BaseActivity() {
         }
         if (points.isEmpty()) {
             val selected = state.catalogs.stations.filter { state.applied.station.isEmpty() || it.id == state.applied.station }
-            points += selected.mapNotNull { station -> val lat = station.latitude; val lon = station.longitude; if (lat != null && lon != null) LatLng(lat, lon) else null }
+            for (station in selected) {
+                val latitude = station.latitude ?: continue
+                val longitude = station.longitude ?: continue
+                points.add(LatLng(latitude, longitude))
+            }
         }
         val view = mapView ?: return
         view.post {

@@ -115,7 +115,7 @@
                     android:layout_marginLeft="100dp"
                     android:layout_marginBottom="20dp"
                     android:text="@string/recuperar_texto"
-                    android:textColor="@color/app_text_secondary"
+                    android:textColor="@color/app_info_text"
                     android:textSize="@dimen/text_body" />
                 <Button
                     android:id="@+id/btnLogin"
@@ -128,11 +128,13 @@
                     android:id="@+id/progress"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
+                    android:layout_gravity="center"
                     android:visibility="gone" />
                 <TextView
                     android:id="@+id/txtEstado"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center"
                     android:layout_marginTop="12dp"
                     android:textColor="@color/app_text_primary"
                     android:accessibilityLiveRegion="polite" />
