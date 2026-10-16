@@ -6,6 +6,11 @@ import android.widget.*
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collect
 import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.InformativeMessage
 import com.google.android.material.snackbar.Snackbar
@@ -15,11 +20,18 @@ class ChatInformativoActivity : BaseActivity() {
     private lateinit var model: ChatViewModel
     private var rendered: List<InformativeMessage> = emptyList()
     private var syncing = false
+    private lateinit var incomingSound: ChatIncomingSound
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (FirebaseAuth.getInstance().currentUser == null) { finish(); return }
         setContentView(R.layout.activity_chat_informativo)
         model = ViewModelProvider(this)[ChatViewModel::class.java]
+        incomingSound = ChatIncomingSound(this)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                model.incomingSound.collect { incomingSound.play() }
+            }
+        }
         val input = findViewById<EditText>(R.id.chatInput)
         input.doAfterTextChanged { if (!syncing) model.edit(it.toString()) }
         findViewById<View>(R.id.chatBlock).setOnClickListener {
@@ -99,5 +111,6 @@ class ChatInformativoActivity : BaseActivity() {
         scroll.post { if (prepending) scroll.scrollTo(0,oldY + container.height - oldHeight) else if (atBottom) scroll.fullScroll(View.FOCUS_DOWN) }
     }
     override fun onStart() { super.onStart(); if (::model.isInitialized) model.start() }
+    override fun onPause() { if (::incomingSound.isInitialized) incomingSound.stop(); super.onPause() }
     override fun onStop() { if (::model.isInitialized) model.stop(); super.onStop() }
 }

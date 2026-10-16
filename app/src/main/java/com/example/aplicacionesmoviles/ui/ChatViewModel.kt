@@ -5,6 +5,8 @@ import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.*
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import java.util.UUID
 
 data class ChatState(val loading: Boolean = false,val refreshing: Boolean = false,val sending: Boolean = false,val olderLoading: Boolean = false,val moderating: Boolean = false,
@@ -16,9 +18,18 @@ class ChatViewModel(private val saved: SavedStateHandle) : ViewModel() {
     val state: LiveData<ChatState> = mutable
     private val current get() = mutable.value!!
     private var polling: Job? = null
+    private var visible = false
+    private var soundReady = false
+    private val incoming = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val incomingSound = incoming.asSharedFlow()
     private val busy get() = current.loading || current.refreshing || current.sending || current.olderLoading || current.moderating
-    fun start() { if (polling?.isActive != true) polling = viewModelScope.launch { while (isActive) { refresh(); delay(8000) } } }
-    fun stop() { polling?.cancel(); polling = null }
+    fun start() {
+        if (polling?.isActive == true) return
+        visible = true
+        soundReady = false // First successful refresh establishes a silent baseline after entry/resume.
+        polling = viewModelScope.launch { while (isActive) { refresh(); delay(8000) } }
+    }
+    fun stop() { visible = false; soundReady = false; polling?.cancel(); polling = null }
     fun retry() { if (!busy) { stop(); start() } }
     fun edit(text: String) {
         if (current.sending) return
@@ -55,8 +66,13 @@ class ChatViewModel(private val saved: SavedStateHandle) : ViewModel() {
             val conversation = repo.header(id)
             val rows = repo.messages(id,after = current.messages.lastOrNull())
             if (FirebaseAuth.getInstance().currentUser?.uid != uid) return
+            val known = current.messages.mapTo(hashSetOf()) { it.id }
+            val shouldSound = visible && soundReady && conversation.status == "ACTIVA" && !conversation.blocked &&
+                rows.any { it.sender != uid && it.id !in known }
+            soundReady = visible
             mutable.value = current.copy(conversation = conversation,
                 messages = (current.messages + rows).distinctBy { it.id },more = if (current.messages.isEmpty()) rows.size == 50 else current.more,error = false)
+            if (shouldSound) incoming.tryEmit(Unit)
         } catch (e: CancellationException) { throw e }
         catch (_: Exception) { mutable.value = current.copy(error = true) }
         finally { mutable.value = current.copy(loading = false,refreshing = false) }
