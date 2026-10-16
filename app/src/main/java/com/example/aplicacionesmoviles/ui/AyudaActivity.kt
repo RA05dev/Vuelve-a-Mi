@@ -6,12 +6,11 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ExpandableListView
-import androidx.appcompat.app.AppCompatActivity
 import com.example.aplicacionesmoviles.R
 import com.google.android.material.snackbar.Snackbar
 
 /** Offline help content is kept in XML, based on the original project's accordion. */
-class AyudaActivity : AppCompatActivity() {
+class AyudaActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ayuda)

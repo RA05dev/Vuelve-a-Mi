@@ -18,11 +18,10 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
     private lateinit var accountModel: AccountViewModel
     private lateinit var publications: PublicationsViewModel
     private var homeController: HomeController? = null
@@ -133,6 +132,7 @@ class MainActivity : AppCompatActivity() {
                 click(R.id.btnLogin) { model.submit("", text(R.id.etCorreo), text(R.id.etPassword)) }
                 click(R.id.btnRegister) { model.submit(text(R.id.etNombre), text(R.id.etCorreo), text(R.id.etPassword), text(R.id.etTelefono)) }
                 click(R.id.btnRecuperar) { model.recover(text(R.id.etCorreoRecuperar)) }
+                click(R.id.btnAccesibilidad) { startActivity(Intent(this, AccesibilidadActivity::class.java)) }
                 click(R.id.btnAyuda) { startActivity(Intent(this, AyudaActivity::class.java)) }
                 click(R.id.btnEditarPerfil) { model.navigate(AccountScreen.EDIT) }
                 click(R.id.btnLogout) { model.logout() }

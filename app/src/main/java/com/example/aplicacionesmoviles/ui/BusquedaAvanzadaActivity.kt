@@ -10,7 +10,6 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.*
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -34,7 +33,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-class BusquedaAvanzadaActivity : AppCompatActivity() {
+class BusquedaAvanzadaActivity : BaseActivity() {
     private lateinit var model: SearchViewModel
     private val detailLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         model.refreshResults()

@@ -7,7 +7,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -15,7 +14,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
 
 /** One live detail screen for Inicio, Buscar and Reportes. */
-class ReporteDetalleActivity : AppCompatActivity() {
+class ReporteDetalleActivity : BaseActivity() {
     private lateinit var model: ReportDetailViewModel
     private val editor = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) model.edited()

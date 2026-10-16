@@ -5,13 +5,12 @@ import android.os.Bundle
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.Conversation
 import com.google.firebase.auth.FirebaseAuth
 
-class MensajesActivity : AppCompatActivity() {
+class MensajesActivity : BaseActivity() {
     private lateinit var model: InboxViewModel
     private var rendered: List<Conversation>? = null
     override fun onCreate(savedInstanceState: Bundle?) {

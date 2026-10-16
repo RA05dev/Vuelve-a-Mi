@@ -3,7 +3,6 @@ package com.example.aplicacionesmoviles.ui
 import android.os.Bundle
 import android.view.View
 import android.widget.*
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.lifecycle.ViewModelProvider
@@ -12,7 +11,7 @@ import com.example.aplicacionesmoviles.data.InformativeMessage
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
 
-class ChatInformativoActivity : AppCompatActivity() {
+class ChatInformativoActivity : BaseActivity() {
     private lateinit var model: ChatViewModel
     private var rendered: List<InformativeMessage> = emptyList()
     private var syncing = false
