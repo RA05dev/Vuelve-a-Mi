@@ -82,6 +82,7 @@ class HomeController(private val activity: MainActivity, private val model: Acco
         bind(R.id.navMisReportes) { activity.openReports() }
         bind(R.id.btnPerdi) { activity.openPublication("PERDIDO") }
         bind(R.id.btnEncontre) { activity.openPublication("ENCONTRADO") }
+        bind(R.id.btnMensajes) { activity.openMessages() }
         bind(R.id.imgNoti) {
             MaterialAlertDialogBuilder(activity).setTitle(R.string.notificaciones)
                 .setView(R.layout.dialog_notificaciones).setPositiveButton(R.string.cerrar, null).show()

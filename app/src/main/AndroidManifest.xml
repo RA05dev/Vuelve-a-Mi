@@ -4,6 +4,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".VuelveAMiApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
@@ -12,6 +13,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VuelveAMi">
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="${MAPS_API_KEY}" />
+        <activity android:name=".ui.AccesibilidadActivity" android:exported="false" />
+        <activity android:name=".ui.AyudaActivity" android:exported="false" />
+        <activity android:name=".ui.MensajesActivity" android:exported="false" />
+        <activity android:name=".ui.ChatInformativoActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.ReportesActivity" android:exported="false" />
         <activity android:name=".ui.ReporteDetalleActivity" android:exported="false" />
         <activity android:name=".ui.EditarPublicacionActivity" android:exported="false"

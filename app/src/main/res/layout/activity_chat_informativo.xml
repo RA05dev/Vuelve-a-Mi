@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:orientation="vertical"
+    android:padding="12dp">
+    <!-- Cabecera y protocolo permanente -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/chatBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/messages_back"
+            style="@style/Widget.VuelveAMi.Button.Text"
+            android:minHeight="48dp" />
+        <TextView
+            android:id="@+id/chatTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="@string/chat_title"
+            android:textColor="@color/app_text_primary"
+            android:textSize="@dimen/text_title_small"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:ellipsize="end" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/chatSafety"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_search_filters"
+        android:padding="8dp"
+        android:text="@string/chat_safety"
+        android:textColor="@color/app_text_primary"
+        android:textSize="@dimen/text_body" />
+    <!-- Acciones de seguridad disponibles también en conversaciones de solo lectura -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/chatRefresh"
+            style="@style/Widget.VuelveAMi.Button.Text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_weight="1"
+            android:text="@string/messages_refresh" />
+        <Button
+            android:id="@+id/chatBlock"
+            style="@style/Widget.VuelveAMi.Button.Text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_weight="1"
+            android:text="@string/chat_block"
+            android:enabled="false"
+            android:textColor="@color/app_warning_text" />
+        <Button
+            android:id="@+id/chatReport"
+            style="@style/Widget.VuelveAMi.Button.Text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_weight="1"
+            android:text="@string/chat_report"
+            android:enabled="false"
+            android:textColor="@color/app_error_text" />
+    </LinearLayout>
+    <ProgressBar
+        android:id="@+id/chatProgress"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="center_horizontal"
+        android:visibility="gone" />
+    <TextView
+        android:id="@+id/chatStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/app_warning_text"
+        android:accessibilityLiveRegion="polite" />
+    <!-- Historial de mensajes -->
+    <ScrollView
+        android:id="@+id/chatScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <Button
+                android:id="@+id/chatOlder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/chat_older"
+                android:visibility="gone"
+                style="@style/Widget.VuelveAMi.Button.Primary"
+                android:minHeight="48dp" />
+            <TextView
+                android:id="@+id/chatEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/chat_empty"
+                android:textColor="@color/app_text_secondary"
+                android:visibility="gone" />
+            <LinearLayout
+                android:id="@+id/chatItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+    <!-- Escritura libre, contador y envío. -->
+    <LinearLayout
+        android:id="@+id/chatComposer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <EditText
+            android:id="@+id/chatInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_capsule_input"
+            android:hint="@string/chat_write_hint"
+            android:textColor="@color/app_text_primary"
+            android:textColorHint="@color/app_text_hint"
+            android:inputType="textCapSentences|textMultiLine"
+            android:maxLength="500"
+            android:gravity="top|start"
+            android:scrollbars="vertical"
+            android:imeOptions="flagNoExtractUi"
+            style="@style/Widget.VuelveAMi.Input"
+            android:textSize="@dimen/text_body_large"
+            android:minHeight="64dp"
+            android:maxLines="3" />
+        <TextView
+            android:id="@+id/chatCounter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textColor="@color/app_text_secondary"
+            android:textSize="@dimen/text_caption" />
+        <Button
+            android:id="@+id/chatSend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/chat_send"
+            style="@style/Widget.VuelveAMi.Button.Primary"
+            android:minHeight="48dp" />
+    </LinearLayout>
+</LinearLayout>

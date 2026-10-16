@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.*
 import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
@@ -18,7 +17,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
-class EditarPublicacionActivity : AppCompatActivity() {
+class EditarPublicacionActivity : BaseActivity() {
     private lateinit var model: EditPublicationViewModel
     private var bound = false
     private var announced = false

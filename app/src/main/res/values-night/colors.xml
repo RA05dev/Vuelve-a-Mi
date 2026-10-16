@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores por función. Las pantallas referencian estos nombres, no tonos literales. -->
+    <color name="app_background">#121212</color>
+    <color name="app_surface">#1E1E1E</color>
+    <color name="app_surface_variant">#333333</color>
+    <color name="app_input_background">#3D3D3D</color>
+    <color name="app_text_primary">#FFFFFF</color>
+    <color name="app_text_secondary">#CCCCCC</color>
+    <color name="app_text_hint">#AAAAAA</color>
+    <color name="app_primary">#32CD32</color>
+    <color name="app_on_primary">#153015</color>
+    <color name="app_primary_variant">#4CAF50</color>
+    <color name="app_accent_text">#32CD32</color>
+    <color name="app_outline">#555555</color>
+    <color name="app_error_text">#FFB4AB</color>
+    <color name="app_warning_text">#F4D275</color>
+    <color name="app_info_text">#B2CEFF</color>
+    <color name="app_warning_container">#3B321A</color>
+    <color name="app_error_container">#442724</color>
+    <color name="app_info_container">#21344D</color>
+    <color name="app_emphasis_surface">#202820</color>
+    <color name="app_chip_selected">#32CD32</color>
+    <color name="app_text_disabled">#A0B1A5</color>
+    <color name="app_map_lost">#FF867C</color>
+    <color name="app_map_found">#80D68C</color>
+    <color name="app_map_both">#AAC7FF</color>
+</resources>

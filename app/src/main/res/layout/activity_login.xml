@@ -1,41 +1,101 @@
-<?xml version='1.0' encoding='utf-8'?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
-  <ImageView
-      android:layout_width="match_parent"
-      android:layout_height="match_parent"
-      android:src="@drawable/fondo_inicio"
-      android:scaleType="centerCrop" />
-  <View
-      android:layout_width="match_parent"
-      android:layout_height="match_parent"
-      android:background="#80000000" />
-
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background">
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/fondo_inicio"
+        android:scaleType="centerCrop" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/app_hero_scrim" />
     <!-- TEXTO REGISTRO -->
     <TextView
         android:id="@+id/txtRegistro"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/ir_registro"
-        android:textColor="#FFFFFF"
-        android:textSize="15sp"
+        android:textColor="@color/app_on_hero"
+        android:textSize="@dimen/text_body_large"
         android:textStyle="normal"
         android:layout_centerHorizontal="true"
         android:layout_alignParentBottom="true"
         android:layout_marginBottom="30dp"
-        android:minHeight="48dp" />
-  <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="80dp" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="bottom" android:paddingTop="24dp">
-      <LinearLayout android:id="@+id/cardLogin" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="24dp" android:layout_marginEnd="24dp" android:layout_marginBottom="16dp" android:background="@drawable/bg_card" android:elevation="10dp" android:orientation="vertical" android:padding="24dp">
-        <ImageView android:layout_width="110dp" android:layout_height="110dp" android:layout_gravity="center" android:layout_marginBottom="10dp" android:src="@drawable/logo" />
-        <TextView android:id="@+id/txtTitulo" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/login_titulo" android:textSize="18sp" android:textStyle="bold" android:textColor="#000000" android:layout_marginBottom="20dp" />
-        <EditText
-            android:id="@+id/etCorreo" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/correo" android:textColor="#000000" android:textColorHint="#666666" android:inputType="textEmailAddress" android:minHeight="48dp" />
-        <FrameLayout
+        android:minHeight="48dp"
+        android:layout_marginHorizontal="24dp"
+        android:gravity="center" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="16dp"
+        android:fillViewport="true"
+        android:layout_above="@id/txtRegistro">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="bottom"
+            android:paddingTop="24dp">
+            <LinearLayout
+                android:id="@+id/cardLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_card"
+                android:elevation="10dp"
+                android:orientation="vertical"
+                android:padding="24dp">
+                <ImageView
+                    android:layout_width="110dp"
+                    android:layout_height="110dp"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="10dp"
+                    android:src="@drawable/logo" />
+                <TextView
+                    android:id="@+id/txtTitulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/login_titulo"
+                    android:textSize="@dimen/text_title_small"
+                    android:textStyle="bold"
+                    android:textColor="@color/app_text_primary"
+                    android:layout_marginBottom="20dp" />
+                <EditText
+                    android:id="@+id/etCorreo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/correo"
+                    android:textColor="@color/app_text_primary"
+                    android:textColorHint="@color/app_text_hint"
+                    android:inputType="textEmailAddress"
+                    android:minHeight="48dp"
+                    style="@style/Widget.VuelveAMi.Input"
+                    android:textSize="@dimen/text_body_large" />
+                <FrameLayout
                     android:id="@+id/passwordContainer"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp">
-                    <EditText android:id="@+id/etPassword" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/contrasena" android:inputType="textPassword" android:textColor="#000000" android:textColorHint="#666666" android:minHeight="48dp" android:saveEnabled="false" android:paddingEnd="64dp" />
+                    <EditText
+                        android:id="@+id/etPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/contrasena"
+                        android:inputType="textPassword"
+                        android:textColor="@color/app_text_primary"
+                        android:textColorHint="@color/app_text_hint"
+                        android:minHeight="48dp"
+                        android:saveEnabled="false"
+                        style="@style/Widget.VuelveAMi.Input"
+                        android:textSize="@dimen/text_body_large"
+                        android:paddingEnd="64dp" />
                     <ImageButton
                         android:id="@+id/btnVerPassword"
                         android:layout_width="48dp"
@@ -45,44 +105,38 @@
                         android:contentDescription="@string/mostrar_contrasena"
                         android:padding="12dp"
                         android:src="@drawable/ic_visibility"
-                        android:tint="#555555" />
+                        android:tint="@color/app_text_secondary" />
                 </FrameLayout>
-
-          <TextView
-              android:id="@+id/txtRecuperar"
-              android:layout_width="wrap_content"
-              android:layout_height="wrap_content"
-              android:layout_marginTop="10dp"
-              android:layout_marginLeft="100dp"
-              android:layout_marginBottom="20dp"
-              android:text="@string/recuperar_texto"
-              android:textColor="#3F51B5"
-              android:textSize="14sp" />
-
-          <Button
-              android:id="@+id/btnLogin"
-              android:layout_width="match_parent"
-              android:layout_height="50dp"
-              android:background="@drawable/bg_card"
-              android:backgroundTint="#32CD32"
-              android:text="@string/ingresar"
-              android:textAllCaps="false"
-              android:textColor="#153015"
-              android:textSize="16sp" />
-
-        <ProgressBar
-            android:id="@+id/progress"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:visibility="gone" />
-        <TextView
-            android:id="@+id/txtEstado"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textColor="#202020"
-            android:accessibilityLiveRegion="polite" />
-      </LinearLayout>
-    </LinearLayout>
-  </ScrollView>
+                <TextView
+                    android:id="@+id/txtRecuperar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginLeft="100dp"
+                    android:layout_marginBottom="20dp"
+                    android:text="@string/recuperar_texto"
+                    android:textColor="@color/app_text_secondary"
+                    android:textSize="@dimen/text_body" />
+                <Button
+                    android:id="@+id/btnLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ingresar"
+                    style="@style/Widget.VuelveAMi.Button.Primary"
+                    android:minHeight="50dp" />
+                <ProgressBar
+                    android:id="@+id/progress"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/txtEstado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:textColor="@color/app_text_primary"
+                    android:accessibilityLiveRegion="polite" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
 </RelativeLayout>

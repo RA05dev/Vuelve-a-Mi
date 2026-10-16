@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Preferencias locales del Sprint 5. -->
+    <string name="acc_title">Accesibilidad</string>
+    <string name="acc_back">Volver a Perfil</string>
+    <string name="acc_theme_title">Apariencia</string>
+    <string name="acc_theme_help">Elige el tema de la aplicación. Según el sistema sigue el modo claro u oscuro del teléfono.</string>
+    <string name="acc_theme_system">Según el sistema</string>
+    <string name="acc_theme_light">Claro</string>
+    <string name="acc_theme_dark">Oscuro</string>
+    <string name="acc_text_title">Tamaño de letra</string>
+    <string name="acc_text_help">Se respeta el tamaño configurado en tu teléfono. Puedes aumentarlo un poco más en esta aplicación; los títulos y el contenido mantienen sus proporciones.</string>
+    <string name="acc_text_system">Tamaño del teléfono</string>
+    <string name="acc_text_large">Grande · aumento del 15 %</string>
+    <string name="acc_text_larger">Muy grande · aumento del 30 %</string>
+    <string name="acc_preview_title">Ejemplo de lectura</string>
+    <string name="acc_preview_body">Busca tus objetos, consulta reportes y conversa de forma informativa. Este ejemplo utiliza el tamaño actualmente aplicado.</string>
+    <string name="acc_save">Guardar preferencias</string>
+    <string name="acc_reset">Restablecer preferencias</string>
+    <string name="acc_reset_title">¿Restablecer preferencias?</string>
+    <string name="acc_reset_body">Se usará el tema y el tamaño de letra del teléfono. Tus datos y sesión se conservarán.</string>
+    <string name="acc_saved">Preferencias guardadas.</string>
+    <string name="acc_pending">Tienes cambios sin guardar.</string>
+    <string name="acc_apply_help">Pulsa Guardar preferencias para aplicar los cambios. Se guardan en este dispositivo y se mantienen al cerrar la aplicación.</string>
+    <string name="acc_system_title">Herramientas del teléfono</string>
+    <string name="acc_system_help">TalkBack, ampliación y otras herramientas se activan desde los ajustes de accesibilidad de Android. Abrir esos ajustes no activa ninguna función por ti.</string>
+    <string name="acc_system_button">Abrir accesibilidad de Android</string>
+    <string name="acc_system_unavailable">No se pudieron abrir los ajustes. Busca Accesibilidad en los ajustes del teléfono.</string>
+</resources>

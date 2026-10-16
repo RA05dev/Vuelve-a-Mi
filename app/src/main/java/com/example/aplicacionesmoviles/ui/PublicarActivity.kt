@@ -12,7 +12,6 @@ import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.PublicationOption
@@ -24,7 +23,7 @@ import java.util.Calendar
 import java.util.Locale
 
 /** Both XML entry screens share a form and one publication workflow. */
-class PublicarActivity : AppCompatActivity() {
+class PublicarActivity : BaseActivity() {
     private lateinit var model: PublicationFormViewModel
     private var confirmationShown = false
     private val picker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->

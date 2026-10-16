@@ -1,10 +1,10 @@
-<?xml version='1.0' encoding='utf-8'?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A1A">
-
+    android:background="@color/app_background">
     <!-- Perfil usa el mismo menú inferior que Inicio, Buscar y Reportes. -->
     <ScrollView
         android:id="@+id/profileScroll"
@@ -12,14 +12,12 @@
         android:layout_height="match_parent"
         android:layout_above="@id/navBarInferior"
         android:fillViewport="true">
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:padding="20dp">
-
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/imgPerfilGrande"
                 android:layout_width="120dp"
@@ -28,32 +26,24 @@
                 android:src="@drawable/foto_perfil"
                 app:cornerSize="60dp"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.LargeComponent"
-                app:strokeColor="#000000"
+                app:strokeColor="@color/app_outline"
                 app:strokeWidth="3dp" />
-
             <TextView
                 android:id="@+id/txtNombrePerfil"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="Usuario"
-                android:textColor="#FFFFFF"
-                android:textSize="24sp"
+                android:textColor="@color/app_text_primary"
+                android:textSize="@dimen/text_display"
                 android:textStyle="bold" />
-
             <Button
                 android:id="@+id/btnEditarPerfil"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/Widget.VuelveAMi.Button.Outlined"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="@string/btn_editar_perfil"
-                android:textColor="#4CAF50"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:cornerRadius="20dp"
-                app:strokeColor="#4CAF50" />
-
+                android:text="@string/btn_editar_perfil" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -62,31 +52,26 @@
                 android:orientation="horizontal"
                 android:padding="15dp"
                 android:weightSum="3">
-
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/reportes"
-                        android:textColor="#FFFFFF"
-                        android:textSize="10sp" />
+                        android:textColor="@color/app_text_primary"
+                        android:textSize="@dimen/text_caption" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="—"
-                        android:textColor="#4CAF50"
-                        android:textSize="18sp"
+                        android:textColor="@color/app_accent_text"
+                        android:textSize="@dimen/text_title_small"
                         android:textStyle="bold" />
-
-
                 </LinearLayout>
-
                 <!--Recuperados-->
                 <LinearLayout
                     android:layout_width="0dp"
@@ -94,95 +79,83 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/recuperados"
-                        android:textColor="#FFFFFF"
-                        android:textSize="10sp" />
+                        android:textColor="@color/app_text_primary"
+                        android:textSize="@dimen/text_caption" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="-"
-                        android:textColor="#2196F3"
-                        android:textSize="18sp"
+                        android:textColor="@color/app_info_text"
+                        android:textSize="@dimen/text_title_small"
                         android:textStyle="bold" />
-
-
                 </LinearLayout>
-
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
-
-
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/estado"
-                        android:textColor="#FFFFFF"
-                        android:textSize="10sp" />
+                        android:textColor="@color/app_text_primary"
+                        android:textSize="@dimen/text_caption" />
                     <TextView
                         android:id="@+id/txtVerificacion"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/verificado"
-                        android:textColor="#FFC107"
-                        android:textSize="12sp"
+                        android:textColor="@color/app_warning_text"
+                        android:textSize="@dimen/text_caption"
                         android:textStyle="bold" />
-
                 </LinearLayout>
             </LinearLayout>
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="30dp"
                 android:layout_marginBottom="15dp"
                 android:text="@string/seccion_ajustes"
-                android:textColor="#4CAF50"
+                android:textColor="@color/app_accent_text"
                 android:textStyle="bold" />
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_marginTop="15dp"
                 android:text="@string/hint_correo"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
+                android:textColor="@color/app_text_primary"
+                android:textSize="@dimen/text_caption" />
             <TextView
                 android:id="@+id/txtCorreoPerfil"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/app_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:text="correo@gmail.com"
-                android:textSize="14sp" />
-
+                android:textSize="@dimen/text_body" />
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_marginTop="15dp"
                 android:text="@string/hint_telefono"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp" />
+                android:textColor="@color/app_text_primary"
+                android:textSize="@dimen/text_caption" />
             <TextView
                 android:id="@+id/txtTelefonoPerfil"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/app_text_primary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="20dp"
                 android:text="999999999"
-                android:textSize="14sp" />
-
-
+                android:textSize="@dimen/text_body" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
@@ -190,13 +163,11 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingHorizontal="20dp">
-
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@android:drawable/ic_popup_reminder"
-                    app:tint="#FFFFFF" />
-
+                    app:tint="@color/app_text_primary" />
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -204,70 +175,59 @@
                     android:layout_marginTop="0dp"
                     android:layout_weight="1"
                     android:text="@string/op_alertas"
-                    android:textColor="#FFFFFF" />
-
+                    android:textColor="@color/app_text_primary" />
                 <Switch
                     android:id="@+id/switchAlertas"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="true"
-                    android:enabled="true"/>
+                    android:enabled="true" />
             </LinearLayout>
-
-
             <Button
                 android:id="@+id/btnAccesibilidad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#32CD32"
                 android:minHeight="48dp"
-                android:text="accesibilidad"
-                android:textColor="#153015"
-                android:layout_margin="8dp"/>
-
-
+                android:text="@string/acc_title"
+                android:layout_margin="8dp"
+                style="@style/Widget.VuelveAMi.Button.Primary" />
             <Button
                 android:id="@+id/btnAyuda"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#32CD32"
                 android:minHeight="48dp"
-                android:text="Ayuda y Protocolos"
-                android:textColor="#153015"
-                android:layout_margin="8dp"/>
+                android:text="@string/help_title"
+                android:layout_margin="8dp"
+                style="@style/Widget.VuelveAMi.Button.Primary" />
             <Button
                 android:id="@+id/btnLogout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#009688"
                 android:minHeight="48dp"
                 android:text="@string/cerrar_sesion"
-                android:textColor="#153015"
-                android:layout_margin="10dp"/>
-
+                android:layout_margin="10dp"
+                style="@style/Widget.VuelveAMi.Button.Primary" />
             <Button
                 android:id="@+id/btnEliminar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="#ED4E42"
                 android:minHeight="48dp"
                 android:text="Eliminar Cuenta"
-                android:textColor="#153015" />
-
+                style="@style/Widget.VuelveAMi.Button.Danger" />
             <ProgressBar
                 android:id="@+id/progress"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:visibility="gone" />
-
             <TextView
                 android:id="@+id/txtEstado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:accessibilityLiveRegion="polite"
-                android:textColor="#FFFFFF" />
+                android:textColor="@color/app_text_primary" />
         </LinearLayout>
     </ScrollView>
-    <include layout="@layout/view_bottom_navigation" />
+    <include
+        layout="@layout/view_bottom_navigation" />
 </RelativeLayout>

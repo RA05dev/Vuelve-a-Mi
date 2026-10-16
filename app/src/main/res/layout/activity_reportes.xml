@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cabecera adaptada de LineaUno/activity_reportes.xml. Controles definidos en XML. -->
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A1A">
+    android:background="@color/app_background">
     <ScrollView
         android:id="@+id/reportsScroll"
         android:layout_width="match_parent"
@@ -28,7 +27,7 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:src="@android:drawable/ic_menu_revert"
-                    android:tint="#FFFFFF"
+                    android:tint="@color/app_on_header"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/reports_back" />
                 <TextView
@@ -36,9 +35,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/reports_title"
-                    android:textSize="24sp"
+                    android:textSize="@dimen/text_display"
                     android:textStyle="bold"
-                    android:textColor="#FFFFFF" />
+                    android:textColor="@color/app_on_header" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"
@@ -55,53 +54,41 @@
                     app:checkedChip="@id/reportsAll">
                     <com.google.android.material.chip.Chip
                         android:id="@+id/reportsAll"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        style="@style/Widget.VuelveAMi.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/todos"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/reports_chip_background" />
+                        android:text="@string/todos" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/reportsLost"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        style="@style/Widget.VuelveAMi.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/perdidos"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/reports_chip_background" />
+                        android:text="@string/perdidos" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/reportsFound"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        style="@style/Widget.VuelveAMi.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/encontrados"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/reports_chip_background" />
+                        android:text="@string/encontrados" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/reportsMine"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        style="@style/Widget.VuelveAMi.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/reports_mine"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/reports_chip_background" />
+                        android:text="@string/reports_mine" />
                     <!-- Retirados corresponde únicamente a publicaciones de la cuenta actual. -->
                     <com.google.android.material.chip.Chip
                         android:id="@+id/reportsWithdrawn"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        style="@style/Widget.VuelveAMi.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/reports_withdrawn_tab"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/reports_chip_background" />
+                        android:text="@string/reports_withdrawn_tab" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/reportsRecovered"
-                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        style="@style/Widget.VuelveAMi.Chip"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/reports_recovered"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/reports_chip_background" />
+                        android:text="@string/reports_recovered" />
                 </com.google.android.material.chip.ChipGroup>
                 <TextView
                     android:id="@+id/reportsWithdrawnHelp"
@@ -109,15 +96,15 @@
                     android:layout_height="wrap_content"
                     android:paddingVertical="8dp"
                     android:text="@string/reports_withdrawn_help"
-                    android:textColor="#CCCCCC"
+                    android:textColor="@color/app_text_secondary"
                     android:visibility="gone" />
                 <Button
                     android:id="@+id/reportsRefresh"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.VuelveAMi.Button.Text"
                     android:layout_width="wrap_content"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:text="@string/reports_refresh"
-                    android:textColor="#81C784" />
+                    android:minHeight="48dp" />
                 <ProgressBar
                     android:id="@+id/reportsProgress"
                     android:layout_width="32dp"
@@ -129,23 +116,23 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingVertical="12dp"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/app_text_primary"
                     android:accessibilityLiveRegion="polite"
                     tools:text="10 reportes" />
                 <TextView
                     android:id="@+id/txtSinReportes"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#CCCCCC"
+                    android:textColor="@color/app_text_secondary"
                     android:visibility="gone" />
                 <Button
                     android:id="@+id/reportsRetry"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.VuelveAMi.Button.Text"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:text="@string/pub_retry"
-                    android:textColor="#81C784"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    android:minHeight="48dp" />
                 <!-- Tarjetas adaptadas del diseño del proyecto original -->
                 <LinearLayout
                     android:id="@+id/reportsResults"
@@ -155,9 +142,11 @@
                 <Button
                     android:id="@+id/reportsMore"
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
+                    android:layout_height="wrap_content"
                     android:text="@string/search_more"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    style="@style/Widget.VuelveAMi.Button.Primary"
+                    android:minHeight="50dp" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

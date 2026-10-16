@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Preferencias de aspecto y texto. La distribución y los controles se definen en XML. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_background"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <Button
+            android:id="@+id/btnVolverAccesibilidad"
+            style="@style/Widget.VuelveAMi.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/acc_back" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/acc_title"
+            android:textSize="@dimen/text_display"
+            android:textStyle="bold"
+            android:textColor="@color/app_text_primary"
+            android:accessibilityHeading="true" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/acc_theme_title"
+                android:textSize="@dimen/text_title_small"
+                android:textColor="@color/app_text_primary"
+                android:textStyle="bold"
+                android:accessibilityHeading="true" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/acc_theme_help"
+                android:textSize="@dimen/text_body"
+                android:textColor="@color/app_text_secondary" />
+            <RadioGroup
+                android:id="@+id/accTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <RadioButton
+                    android:id="@+id/accThemeSystem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:paddingVertical="8dp"
+                    android:text="@string/acc_theme_system"
+                    android:textSize="@dimen/text_body_large"
+                    android:textColor="@color/app_text_primary"
+                    app:buttonTint="@color/app_accent_text" />
+                <RadioButton
+                    android:id="@+id/accThemeLight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:paddingVertical="8dp"
+                    android:text="@string/acc_theme_light"
+                    android:textSize="@dimen/text_body_large"
+                    android:textColor="@color/app_text_primary"
+                    app:buttonTint="@color/app_accent_text" />
+                <RadioButton
+                    android:id="@+id/accThemeDark"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:paddingVertical="8dp"
+                    android:text="@string/acc_theme_dark"
+                    android:textSize="@dimen/text_body_large"
+                    android:textColor="@color/app_text_primary"
+                    app:buttonTint="@color/app_accent_text" />
+            </RadioGroup>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card"
+            android:padding="16dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/acc_text_title"
+                android:textSize="@dimen/text_title_small"
+                android:textColor="@color/app_text_primary"
+                android:textStyle="bold"
+                android:accessibilityHeading="true" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/acc_text_help"
+                android:textSize="@dimen/text_body"
+                android:textColor="@color/app_text_secondary" />
+            <RadioGroup
+                android:id="@+id/accText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <RadioButton
+                    android:id="@+id/accTextSystem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:paddingVertical="8dp"
+                    android:text="@string/acc_text_system"
+                    android:textSize="@dimen/text_body_large"
+                    android:textColor="@color/app_text_primary"
+                    app:buttonTint="@color/app_accent_text" />
+                <RadioButton
+                    android:id="@+id/accTextLarge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:paddingVertical="8dp"
+                    android:text="@string/acc_text_large"
+                    android:textSize="@dimen/text_body_large"
+                    android:textColor="@color/app_text_primary"
+                    app:buttonTint="@color/app_accent_text" />
+                <RadioButton
+                    android:id="@+id/accTextLarger"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/touch_target"
+                    android:paddingVertical="8dp"
+                    android:text="@string/acc_text_larger"
+                    android:textSize="@dimen/text_body_large"
+                    android:textColor="@color/app_text_primary"
+                    app:buttonTint="@color/app_accent_text" />
+            </RadioGroup>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_search_filters"
+            android:padding="16dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/acc_preview_title"
+                android:textSize="@dimen/text_title"
+                android:textColor="@color/app_text_primary"
+                android:textStyle="bold" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/acc_preview_body"
+                android:textSize="@dimen/text_body_large"
+                android:textColor="@color/app_text_primary" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/acc_apply_help"
+            android:textSize="@dimen/text_body"
+            android:textColor="@color/app_text_secondary" />
+        <TextView
+            android:id="@+id/accStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/app_accent_text"
+            android:textSize="@dimen/text_body"
+            android:accessibilityLiveRegion="polite" />
+        <Button
+            android:id="@+id/btnGuardarAccesibilidad"
+            style="@style/Widget.VuelveAMi.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/acc_save" />
+        <Button
+            android:id="@+id/accReset"
+            style="@style/Widget.VuelveAMi.Button.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/acc_reset" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/acc_system_title"
+            android:textSize="@dimen/text_title_small"
+            android:textColor="@color/app_text_primary"
+            android:textStyle="bold"
+            android:accessibilityHeading="true" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/acc_system_help"
+            android:textSize="@dimen/text_body"
+            android:textColor="@color/app_text_secondary" />
+        <Button
+            android:id="@+id/accSystemSettings"
+            style="@style/Widget.VuelveAMi.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/acc_system_button" />
+    </LinearLayout>
+</ScrollView>

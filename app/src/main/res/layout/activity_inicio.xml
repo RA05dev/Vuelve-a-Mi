@@ -7,7 +7,7 @@
     android:focusableInTouchMode="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#121212"
+    android:background="@color/app_background"
     tools:context=".ui.MainActivity">
     <ScrollView
         android:id="@+id/mainScrollView"
@@ -24,7 +24,8 @@
             <View
                 android:id="@+id/headerBg"
                 android:layout_width="0dp"
-                android:layout_height="140dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="@id/homeHeaderBottom"
                 android:background="@drawable/bg_header_gradient"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -43,20 +44,24 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.LargeComponent"
-                app:strokeColor="#000000"
+                app:strokeColor="@color/app_outline"
                 app:strokeWidth="2dp" />
             <TextView
                 android:id="@+id/tvSaludo"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
+                android:textColor="@color/app_on_header"
+                android:textSize="@dimen/text_body_large"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="@id/btnPerfil"
                 app:layout_constraintStart_toEndOf="@id/btnPerfil"
                 app:layout_constraintTop_toTopOf="@id/btnPerfil"
-                tools:text="Hola, Grabiel" />
+                tools:text="Hola, Grabiel"
+                app:layout_constraintEnd_toStartOf="@id/logo"
+                android:layout_marginEnd="8dp"
+                android:maxLines="2"
+                android:ellipsize="end" />
             <ImageView
                 android:id="@+id/logo"
                 android:layout_width="140dp"
@@ -67,15 +72,15 @@
                 app:layout_constraintTop_toTopOf="parent" />
             <ImageButton
                 android:id="@+id/btnServicio"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
+                android:layout_width="@dimen/touch_target"
+                android:layout_height="@dimen/touch_target"
                 android:layout_marginTop="8dp"
                 android:background="@android:color/transparent"
                 android:contentDescription="@string/linea1_info_tren"
                 android:scaleType="fitCenter"
                 android:src="@drawable/servicio"
                 app:layout_constraintStart_toStartOf="@id/btnPerfil"
-                app:layout_constraintTop_toBottomOf="@id/btnPerfil" />
+                app:layout_constraintTop_toBottomOf="@id/homeIdentityBottom" />
             <TextView
                 android:id="@+id/txtInfoTren"
                 android:layout_width="0dp"
@@ -86,16 +91,29 @@
                 android:focusable="true"
                 android:maxLines="2"
                 android:text="@string/linea1_info_tren"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
+                android:textColor="@color/app_on_header"
+                android:textSize="@dimen/text_body"
                 app:layout_constraintBottom_toBottomOf="@id/btnServicio"
-                app:layout_constraintEnd_toStartOf="@id/imgNoti"
+                app:layout_constraintEnd_toStartOf="@id/btnMensajes"
                 app:layout_constraintStart_toEndOf="@id/btnServicio"
                 app:layout_constraintTop_toTopOf="@id/btnServicio" />
+            <!-- Bandeja de conversaciones; independiente de las notificaciones del Sprint 6. -->
+            <ImageButton
+                android:id="@+id/btnMensajes"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/ic_messages"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/messages_title"
+                app:layout_constraintEnd_toStartOf="@id/imgNoti"
+                app:layout_constraintTop_toTopOf="@id/btnServicio"
+                app:layout_constraintBottom_toBottomOf="@id/btnServicio" />
             <ImageView
                 android:id="@+id/imgNoti"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/touch_target"
+                android:layout_height="@dimen/touch_target"
                 android:layout_marginEnd="8dp"
                 android:clickable="true"
                 android:contentDescription="@string/notificaciones"
@@ -104,37 +122,45 @@
                 app:layout_constraintBottom_toBottomOf="@id/btnServicio"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/btnServicio" />
+            <!-- Barreras de contenido: la cabecera crece con el nombre y la letra del teléfono. -->
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/homeIdentityBottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:constraint_referenced_ids="btnPerfil,tvSaludo,logo" />
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/homeHeaderBottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="bottom"
+                app:barrierMargin="16dp"
+                app:constraint_referenced_ids="btnServicio,txtInfoTren,btnMensajes,imgNoti" />
             <!-- Acciones de publicación -->
             <Button
                 android:id="@+id/btnPerdi"
                 android:layout_width="0dp"
-                android:layout_height="80dp"
+                android:layout_height="wrap_content"
                 android:layout_margin="16dp"
-                android:background="@drawable/bg_pill_red"
                 android:text="@string/lo_perdi"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                app:backgroundTint="@null"
                 app:layout_constraintEnd_toStartOf="@id/btnEncontre"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/headerBg" />
+                app:layout_constraintTop_toBottomOf="@id/headerBg"
+                style="@style/Widget.VuelveAMi.Button.Lost"
+                android:textSize="@dimen/text_title_small"
+                android:minHeight="80dp" />
             <Button
                 android:id="@+id/btnEncontre"
                 android:layout_width="0dp"
-                android:layout_height="80dp"
+                android:layout_height="wrap_content"
                 android:layout_margin="16dp"
-                android:background="@drawable/bg_pill_green"
                 android:text="@string/lo_encontre"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                app:backgroundTint="@null"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/btnPerdi"
-                app:layout_constraintTop_toBottomOf="@id/headerBg" />
+                app:layout_constraintTop_toBottomOf="@id/headerBg"
+                style="@style/Widget.VuelveAMi.Button.Found"
+                android:textSize="@dimen/text_title_small"
+                android:minHeight="80dp" />
             <!-- Estación favorita -->
             <TextView
                 android:id="@+id/txtSeleccionEstacion"
@@ -144,8 +170,8 @@
                 android:layout_marginTop="16dp"
                 android:labelFor="@id/spinnerEstaciones"
                 android:text="@string/home_selecciona_estacion"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:textColor="@color/app_text_primary"
+                android:textSize="@dimen/text_title_small"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -157,28 +183,30 @@
                 android:layout_marginHorizontal="24dp"
                 android:layout_marginTop="6dp"
                 android:text="@string/home_estacion_ayuda"
-                android:textColor="#CCCCCC"
-                android:textSize="13sp"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="@dimen/text_body"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/txtSeleccionEstacion" />
             <FrameLayout
                 android:id="@+id/spinnerContainer"
                 android:layout_width="0dp"
-                android:layout_height="50dp"
+                android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="10dp"
                 android:background="@drawable/bg_capsule_input"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtAyudaEstacion">
+                app:layout_constraintTop_toBottomOf="@id/txtAyudaEstacion"
+                android:minHeight="50dp">
                 <Spinner
                     android:id="@+id/spinnerEstaciones"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:contentDescription="@string/home_estacion"
                     android:entries="@array/home_estaciones"
-                    android:popupBackground="#FFFFFF" />
+                    android:popupBackground="@color/app_surface"
+                    android:minHeight="50dp" />
             </FrameLayout>
             <com.google.android.material.checkbox.MaterialCheckBox
                 android:id="@+id/checkMiEstacion"
@@ -186,8 +214,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:text="@string/home_usar_estacion"
-                android:textColor="#FFFFFF"
-                app:buttonTint="#81C784"
+                android:textColor="@color/app_text_primary"
+                app:buttonTint="@color/app_accent_text"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/spinnerContainer" />
@@ -199,8 +227,8 @@
                 android:layout_marginHorizontal="24dp"
                 android:layout_marginTop="12dp"
                 android:text="@string/home_accesos"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:textColor="@color/app_text_primary"
+                android:textSize="@dimen/text_title_small"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -230,8 +258,7 @@
                         android:checkable="true"
                         android:checked="true"
                         android:text="@string/todos"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/home_chip_background" />
+                        style="@style/Widget.VuelveAMi.Chip" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipPerdidos"
                         android:layout_width="wrap_content"
@@ -239,8 +266,7 @@
                         android:checkable="true"
                         android:checked="false"
                         android:text="@string/perdidos"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/home_chip_background" />
+                        style="@style/Widget.VuelveAMi.Chip" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipEncontrados"
                         android:layout_width="wrap_content"
@@ -248,8 +274,7 @@
                         android:checkable="true"
                         android:checked="false"
                         android:text="@string/encontrados"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/home_chip_background" />
+                        style="@style/Widget.VuelveAMi.Chip" />
                     <com.google.android.material.chip.Chip
                         android:id="@+id/chipCerca"
                         android:layout_width="wrap_content"
@@ -257,8 +282,7 @@
                         android:checkable="true"
                         android:checked="false"
                         android:text="@string/home_cerca"
-                        android:textColor="#FFFFFF"
-                        app:chipBackgroundColor="@color/home_chip_background" />
+                        style="@style/Widget.VuelveAMi.Chip" />
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
             <!-- Publicaciones remotas -->
@@ -269,8 +293,8 @@
                 android:layout_marginHorizontal="24dp"
                 android:layout_marginTop="12dp"
                 android:text="@string/home_recientes"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
+                android:textColor="@color/app_text_primary"
+                android:textSize="@dimen/text_title_small"
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -301,14 +325,15 @@
                     android:minHeight="96dp"
                     android:padding="16dp"
                     android:text="@string/home_sin_publicaciones"
-                    android:textColor="#CCCCCC" />
+                    android:textColor="@color/app_text_secondary" />
                 <Button
                     android:id="@+id/homeRetry"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:text="@string/pub_retry"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    style="@style/Widget.VuelveAMi.Button.Primary" />
                 <LinearLayout
                     android:id="@+id/homePublicationCards"
                     android:layout_width="match_parent"

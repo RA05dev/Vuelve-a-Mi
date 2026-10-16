@@ -65,13 +65,13 @@
     <string name="registro_accion">Crear cuenta</string>
     <string name="guardar">Guardar nombre</string>
     <string name="completar">Guardar perfil y continuar</string>
-    <string name="ir_registro">¿No tienes cuenta? <font color="#81C784"><b><u>Regístrate</u></b></font></string>
+    <string name="ir_registro">¿No tienes cuenta? <annotation key="role" value="action"><b><u>Regístrate</u></b></annotation></string>
     <string name="ir_login">Ya tengo cuenta</string>
     <string name="saludo">Hola, %1$s</string>
-    <string name="ya_cuenta_texto">¿Ya tienes cuenta? <font color="#81C784"><b><u>Inicia sesión</u></b></font></string>
+    <string name="ya_cuenta_texto">¿Ya tienes cuenta? <annotation key="role" value="action"><b><u>Inicia sesión</u></b></annotation></string>
     <string name="op_seguridad">Cambiar Contraseña</string>
     <string name="hint_telefono">Teléfono</string>
-    <string name="volver_login">Volver a <font color="#81C784"><b><u>inicio de sesión</u></b></font></string>
+    <string name="volver_login">Volver a <annotation key="role" value="action"><b><u>inicio de sesión</u></b></annotation></string>
     <string name="recuperados">Recuperados</string>
     <string name="titulo_editar_perfil">Editar Perfil</string>
     <string name="enviar_codigo">Enviar enlace</string>
@@ -232,5 +232,53 @@
     <string name="reports_withdrawn_tab">Retirados</string>
     <string name="reports_withdrawn_help">Aquí solo aparecen tus publicaciones retiradas.</string>
     <!-- Enlace sobre el fondo claro de bienvenida; las pantallas de acceso usan ir_registro. -->
-    <string name="welcome_registration_link">¿No tienes cuenta? <font color="#1B5E20"><b><u>Regístrate</u></b></font></string>
+    <string name="welcome_registration_link">¿No tienes cuenta? <annotation key="role" value="action"><b><u>Regístrate</u></b></annotation></string>
+    <!-- SPRINT 5: bandeja y consultas informativas -->
+    <string name="messages_title">Mensajes</string>
+    <string name="messages_consult">Consultar sobre este objeto</string>
+    <string name="messages_view">Ver mensajes</string>
+    <string name="messages_empty">Aún no tienes conversaciones. Para iniciar una, abre una publicación de otra persona y pulsa Consultar sobre este objeto.</string>
+    <string name="messages_error">No pudimos cargar los mensajes. Revisa tu conexión y vuelve a intentar.</string>
+    <string name="messages_loading">Cargando conversaciones…</string>
+    <string name="messages_more">Cargar más conversaciones</string>
+    <string name="messages_new">Aún no hay mensajes.</string>
+    <string name="messages_author">Autor de la publicación</string>
+    <string name="messages_consultant">Persona consultante</string>
+    <string name="messages_you">Tú</string>
+    <string name="messages_conversation_meta">Conversación con: %1$s · %2$s</string>
+    <string name="messages_refresh">Actualizar mensajes</string>
+    <string name="messages_back">Volver</string>
+    <string name="chat_title">Consulta informativa</string>
+    <string name="chat_safety">Chat informativo. Entrega los objetos al personal de la estación y recupéralos allí. No coordines entregas directas ni compartas datos personales.</string>
+    <string name="chat_readonly">Esta publicación ya no está activa. Puedes leer el historial, pero no enviar mensajes.</string>
+    <string name="chat_send">Enviar mensaje</string>
+    <string name="chat_sending">Enviando…</string>
+    <string name="chat_sent">Mensaje enviado.</string>
+    <string name="chat_send_error">No pudimos confirmar el envío. Actualiza y reintenta el mismo mensaje si aún no aparece.</string>
+    <string name="chat_load_error">No se pudo actualizar la conversación. Revisa tu conexión o vuelve a abrirla desde Mensajes.</string>
+    <string name="chat_loading">Cargando conversación…</string>
+    <string name="chat_empty">Todavía no hay mensajes en esta conversación.</string>
+    <string name="chat_older">Cargar mensajes anteriores</string>
+    <string name="chat_message_meta">%1$s · %2$s</string>
+    <string name="chat_unavailable">No se pudo abrir la conversación. Revisa que la publicación siga activa y que tengas acceso.</string>
+    <!-- Chat: escritura libre, bloqueo y reporte -->
+    <string name="chat_write_hint">Escribe tu mensaje…</string>
+    <string name="chat_counter">%1$d/500</string>
+    <string name="chat_text_invalid">Escribe un mensaje de entre 1 y 500 caracteres.</string>
+    <string name="chat_block">Bloquear</string>
+    <string name="chat_unblock">Quitar mi bloqueo</string>
+    <string name="chat_report">Reportar</string>
+    <string name="chat_confirm">Confirmar</string>
+    <string name="chat_block_confirm">Se impedirán nuevos envíos para ambos en esta conversación. El historial se conserva. Puedes quitar tu propio bloqueo más adelante.</string>
+    <string name="chat_unblock_confirm">Quitarás tu bloqueo. Solo se podrá enviar si la otra persona no mantiene un bloqueo y la publicación sigue activa.</string>
+    <string name="chat_blocked">Conversación bloqueada: no se pueden enviar mensajes. El historial sigue disponible.</string>
+    <string name="chat_blocked_short">Bloqueada</string>
+    <string name="chat_block_saved">Bloqueo actualizado.</string>
+    <string name="chat_report_saved">Reporte registrado. Su revisión no es inmediata. Puedes bloquear la conversación si lo necesitas.</string>
+    <string name="chat_action_error">No pudimos confirmar la acción. Actualiza la conversación y vuelve a intentar.</string>
+    <string name="chat_report_info">Selecciona el motivo. Se registrará para revisión del administrador. Reportar no bloquea la conversación ni garantiza atención inmediata.</string>
+    <string name="chat_reason_handover">Propone entrega directa fuera de la estación</string>
+    <string name="chat_reason_data">Solicita o comparte datos personales</string>
+    <string name="chat_reason_spam">Acoso, insultos o spam</string>
+    <string name="chat_reason_other">Otro problema</string>
 </resources>

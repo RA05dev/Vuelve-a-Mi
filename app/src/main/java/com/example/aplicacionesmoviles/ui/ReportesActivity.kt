@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.*
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.aplicacionesmoviles.R
@@ -16,7 +15,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-class ReportesActivity : AppCompatActivity() {
+class ReportesActivity : BaseActivity() {
     private lateinit var model: ReportsViewModel
     private var syncing = false
     private var rendered: List<ReportItem>? = null

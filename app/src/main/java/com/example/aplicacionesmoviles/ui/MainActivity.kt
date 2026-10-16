@@ -1,5 +1,10 @@
 package com.example.aplicacionesmoviles.ui
 
+import android.text.Annotation
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import androidx.core.content.ContextCompat
 import android.content.Intent
 import android.os.Bundle
 import android.text.method.PasswordTransformationMethod
@@ -13,11 +18,10 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
     private lateinit var accountModel: AccountViewModel
     private lateinit var publications: PublicationsViewModel
     private var homeController: HomeController? = null
@@ -40,6 +44,9 @@ class MainActivity : AppCompatActivity() {
     fun openSearch(text: String) {
         if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
         sectionLauncher.launch(Intent(this, BusquedaAvanzadaActivity::class.java).putExtra("textoInicial", text))
+    }
+    fun openMessages() {
+        startActivity(Intent(this, MensajesActivity::class.java))
     }
     fun openReports() {
         if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
@@ -110,6 +117,13 @@ class MainActivity : AppCompatActivity() {
                     click(R.id.navMisReportes) { openReports() }
                     click(R.id.navPerfil) { findViewById<android.widget.ScrollView>(R.id.profileScroll).smoothScrollTo(0, 0) }
                 }
+                when (state.screen) {
+                    AccountScreen.WELCOME -> accessLink(R.id.txtRegistro, R.string.welcome_registration_link)
+                    AccountScreen.LOGIN -> accessLink(R.id.txtRegistro, R.string.ir_registro)
+                    AccountScreen.REGISTER -> accessLink(R.id.txtIrLogin, R.string.ya_cuenta_texto)
+                    AccountScreen.RECOVER -> accessLink(R.id.txtVolverLogin, R.string.volver_login)
+                    else -> Unit
+                }
                 click(R.id.btnIngresar) { model.navigate(AccountScreen.LOGIN) }
                 click(R.id.txtRegistro) { model.navigate(AccountScreen.REGISTER) }
                 click(R.id.txtIrLogin) { model.navigate(AccountScreen.LOGIN) }
@@ -118,6 +132,8 @@ class MainActivity : AppCompatActivity() {
                 click(R.id.btnLogin) { model.submit("", text(R.id.etCorreo), text(R.id.etPassword)) }
                 click(R.id.btnRegister) { model.submit(text(R.id.etNombre), text(R.id.etCorreo), text(R.id.etPassword), text(R.id.etTelefono)) }
                 click(R.id.btnRecuperar) { model.recover(text(R.id.etCorreoRecuperar)) }
+                click(R.id.btnAccesibilidad) { startActivity(Intent(this, AccesibilidadActivity::class.java)) }
+                click(R.id.btnAyuda) { startActivity(Intent(this, AyudaActivity::class.java)) }
                 click(R.id.btnEditarPerfil) { model.navigate(AccountScreen.EDIT) }
                 click(R.id.btnLogout) { model.logout() }
                 click(R.id.txtVerificacion) {
@@ -204,6 +220,17 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         homeController?.dispose()
         super.onDestroy()
+    }
+
+    /** XML marks the action; its color follows the shared hero palette. */
+    private fun accessLink(id: Int, resource: Int) {
+        val label = findViewById<TextView>(id)
+        val text = SpannableString(getText(resource))
+        text.getSpans(0, text.length, Annotation::class.java).filter { it.key == "role" && it.value == "action" }.forEach {
+            text.setSpan(ForegroundColorSpan(ContextCompat.getColor(this, R.color.app_hero_link)),
+                text.getSpanStart(it), text.getSpanEnd(it), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        label.text = text
     }
 
     private fun passwordToggle(field: EditText, button: ImageButton) {

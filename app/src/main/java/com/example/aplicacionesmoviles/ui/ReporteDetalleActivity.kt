@@ -7,7 +7,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -15,7 +14,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
 
 /** One live detail screen for Inicio, Buscar and Reportes. */
-class ReporteDetalleActivity : AppCompatActivity() {
+class ReporteDetalleActivity : BaseActivity() {
     private lateinit var model: ReportDetailViewModel
     private val editor = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) model.edited()
@@ -28,6 +27,15 @@ class ReporteDetalleActivity : AppCompatActivity() {
         model = ViewModelProvider(this)[ReportDetailViewModel::class.java]
         findViewById<View>(R.id.detailBack).setOnClickListener { close() }
         findViewById<View>(R.id.detailRetry).setOnClickListener { model.load() }
+        findViewById<View>(R.id.btnConsultarReporte).setOnClickListener {
+            model.state.value?.item?.let { item ->
+                if (item.status == "ACTIVA" && item.author != FirebaseAuth.getInstance().currentUser?.uid)
+                    startActivity(Intent(this,ChatInformativoActivity::class.java).putExtra("publicationId",item.id))
+            }
+        }
+        findViewById<View>(R.id.btnVerMensajesReporte).setOnClickListener {
+            startActivity(Intent(this,MensajesActivity::class.java))
+        }
         findViewById<View>(R.id.btnEditarReporte).setOnClickListener {
             if (model.ownsActive && model.state.value?.saving != true)
                 editor.launch(Intent(this,EditarPublicacionActivity::class.java).putExtra("publicationId",model.state.value!!.item!!.id))
@@ -56,6 +64,12 @@ class ReporteDetalleActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.detalleEstacion).text = getString(R.string.detail_station,item.station)
                 findViewById<TextView>(R.id.detalleCategoria).text = getString(R.string.detail_category,item.category)
                 findViewById<TextView>(R.id.detalleEstado).text = getString(R.string.detail_state,getString(if (item.type == "PERDIDO") R.string.perdidos else R.string.encontrados),getString(reportStatusLabel(item.status)))
+                val owner = item.author == FirebaseAuth.getInstance().currentUser?.uid
+                findViewById<View>(R.id.btnConsultarReporte).apply {
+                    visibility = if (!owner && item.status == "ACTIVA") View.VISIBLE else View.GONE
+                    isEnabled = !state.saving
+                }
+                findViewById<View>(R.id.btnVerMensajesReporte).visibility = if (owner) View.VISIBLE else View.GONE
                 findViewById<View>(R.id.detalleAcciones).visibility = if (model.ownsActive) View.VISIBLE else View.GONE
                 findViewById<View>(R.id.detalleSoloLectura).visibility = if (item.status != "ACTIVA") View.VISIBLE else View.GONE
                 findViewById<View>(R.id.btnEditarReporte).isEnabled = !state.saving

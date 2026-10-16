@@ -3,13 +3,15 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A1A"
+    android:background="@color/app_background"
     android:orientation="vertical">
     <Button
         android:id="@+id/detailBack"
         android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:text="@string/reports_close" />
+        android:layout_height="wrap_content"
+        android:text="@string/reports_close"
+        style="@style/Widget.VuelveAMi.Button.Text"
+        android:minHeight="48dp" />
     <ProgressBar
         android:id="@+id/detailProgress"
         android:layout_width="32dp"
@@ -21,13 +23,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingHorizontal="24dp"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/app_text_primary"
         android:accessibilityLiveRegion="polite" />
     <Button
         android:id="@+id/detailRetry"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:text="@string/reports_refresh" />
+        android:layout_height="wrap_content"
+        android:text="@string/reports_refresh"
+        style="@style/Widget.VuelveAMi.Button.Primary"
+        android:minHeight="48dp" />
     <ScrollView
         android:id="@+id/detailContent"
         android:layout_width="match_parent"

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ayuda: contenido adaptado del proyecto LineaUno a las funciones actuales. -->
+    <string name="help_title">Ayuda y protocolos</string>
+    <string name="help_subtitle">Guía de uso de Vuelve a Mí</string>
+    <string name="help_intro_title">Información para usar la app</string>
+    <string name="help_intro">Consulta cómo publicar, buscar y comunicarte con seguridad. La recuperación de objetos se gestiona presencialmente en la estación.</string>
+    <string name="help_back">Volver a Perfil</string>
+    <string name="help_official_web">Web de Línea 1</string>
+    <string name="help_web_unavailable">No se pudo abrir el navegador. Consulta www.lineauno.pe desde tu navegador.</string>
+    <string name="help_how_title">Cómo funciona Vuelve a Mí</string>
+    <string name="help_how_body">Vuelve a Mí permite publicar y consultar reportes de objetos perdidos o encontrados. Es una aplicación informativa: no verifica la propiedad del objeto ni confirma que una estación lo tenga bajo custodia.\n\nInicio muestra publicaciones recientes y filtros rápidos. Buscar permite combinar texto, categoría, estación, tipo y fecha, con vista de lista o mapa. Reportes reúne las publicaciones y su gestión. Perfil contiene tus datos y opciones de cuenta.</string>
+    <string name="help_lost_title">¿Qué hago si perdí un objeto?</string>
+    <string name="help_lost_body">1. En Inicio, pulsa Perdí. Indica nombre, descripción, categoría, estación aproximada, fecha y una fotografía referencial. La foto es obligatoria en la versión actual.\n\n2. Busca posibles coincidencias en Buscar. No publiques documentos completos ni detalles privados que puedan servir para suplantarte.\n\n3. Si un reporte parece corresponder a tu objeto, abre el detalle y usa Consultar sobre este objeto para aclarar información.\n\n4. Acércate al personal de la estación para consultar el procedimiento de recuperación. Una publicación o un mensaje no garantiza que el objeto esté allí.</string>
+    <string name="help_found_title">¿Qué hago si encontré un objeto?</string>
+    <string name="help_found_body">1. Si parece un paquete sospechoso, no lo manipules: aléjate y avisa al personal de seguridad.\n\n2. Para otros objetos, informa y entrégalos al personal autorizado de la estación, siguiendo sus indicaciones. No acuerdes entregas directas con desconocidos.\n\n3. En Inicio, pulsa Encontré y describe el hallazgo con estación, fecha, categoría y foto. Evita mostrar datos personales.\n\n4. Si ya lo entregaste, puedes aclarar en el reporte o en el chat a qué estación lo entregaste. La app no registra ni certifica la recepción por el personal.</string>
+    <string name="help_protocol_title">Protocolo de recuperación</string>
+    <string name="help_protocol_body">La entrega de objetos encontrados y la recuperación se gestionan presencialmente con el personal autorizado de la estación. No coordines encuentros privados ni entregas entre usuarios.\n\nConsulta qué comprobaciones o documentos requiere el personal para acreditar que el objeto es tuyo. Reserva las características únicas y pruebas de pertenencia para esa validación presencial.\n\nVuelve a Mí no cobra por recuperar objetos, no gestiona recompensas y no sustituye el procedimiento que indique el operador.</string>
+    <string name="help_security_title">Seguridad y privacidad</string>
+    <string name="help_security_body">No compartas contraseñas, códigos de acceso, datos bancarios, dirección de tu domicilio ni fotos completas de documentos en publicaciones o mensajes. No envíes dinero a otros usuarios para recibir un objeto.\n\nEl chat sirve para aclarar información del reporte. Bloquear impide nuevos envíos en esa conversación y conserva el historial; solo puedes quitar tu propio bloqueo.\n\nReportar registra un motivo para revisión del administrador. No bloquea automáticamente ni garantiza atención inmediata. Puedes bloquear por separado si lo necesitas.\n\nSi observas un riesgo o un objeto sospechoso en una estación, avisa directamente al personal de seguridad.</string>
+    <string name="help_search_title">Búsqueda, estaciones y mapa</string>
+    <string name="help_search_body">Buscar consulta publicaciones activas de toda la línea. Los filtros se combinan: si no encuentras resultados, revisa la fecha, categoría, tipo y estación o pulsa Limpiar filtros. Buscar aplica los cambios; Cargar más trae otra página de resultados.\n\nEl mapa agrupa coincidencias por estación. Sus marcadores representan estaciones de referencia, no la posición exacta del objeto ni la ubicación del teléfono.\n\nEn Inicio, la estación de referencia se usa únicamente con Cerca de mi estación: incluye la seleccionada y sus estaciones vecinas. Todos, Perdidos y Encontrados no se restringen por esa selección.</string>
+    <string name="help_reports_title">Editar y retirar mis publicaciones</string>
+    <string name="help_reports_body">En Reportes → Mis publicaciones, abre una publicación propia activa para editar título, descripción, categoría, estación o fecha. La foto original y el tipo se conservan.\n\nRetirar oculta la publicación en Inicio, Buscar y los listados públicos. Sigue visible para ti en Mis publicaciones y Retirados, sin permitir edición. Su conversación conserva el historial y deja de admitir envíos.\n\nRetirar no significa que el objeto fue recuperado. La opción Recuperados y la confirmación de recuperación aún no están habilitadas.</string>
+    <string name="help_chat_title">Mensajería informativa</string>
+    <string name="help_chat_body">Abre una publicación activa de otra persona y pulsa Consultar sobre este objeto. Escribe hasta 500 caracteres y pulsa Enviar. Puedes consultar características o aclarar a qué estación se entregó, manteniendo el protocolo de seguridad.\n\nDesde el icono Mensajes de Inicio puedes abrir tus conversaciones y responder. Solo participan el autor de la publicación y quien inició esa consulta; los perfiles ajenos no exponen teléfono ni correo en el chat.\n\nLa conversación se actualiza periódicamente mientras está abierta. También puedes pulsar Actualizar mensajes. Al retirarse la publicación o existir un bloqueo, solo se permite leer el historial. Por ahora no hay avisos push de mensajes.</string>
+    <string name="help_account_title">Cuenta y problemas frecuentes</string>
+    <string name="help_account_body">Si olvidaste tu contraseña, usa la recuperación desde Iniciar sesión y revisa tu bandeja de entrada y correo no deseado. La recuperación de contraseña y la verificación del correo son procesos distintos. Puedes consultar el estado de verificación desde Perfil.\n\nSi una lista no carga, comprueba tu conexión y pulsa Actualizar o Reintentar. Si aparecen cero resultados en Buscar, limpia los filtros. Si el mapa no carga, la vista Lista sigue disponible.\n\nLa foto, el teléfono y la contraseña se gestionan en Editar perfil. Eliminar cuenta borra la cuenta y sus datos vinculados; no equivale a cerrar sesión.</string>
+    <string name="help_operator_title">Horarios, estaciones y canales oficiales</string>
+    <string name="help_operator_body">Consulta los horarios, las estaciones y los canales de atención vigentes directamente con Línea 1 o con el personal de la estación. La disponibilidad de atención para objetos perdidos puede diferir del horario de circulación del tren.\n\nUsa el botón Web de Línea 1 para acceder al sitio del operador. Para consultar por un objeto, confirma con el personal de la estación dónde y cuándo pueden atenderte. Esta guía es informativa y no sustituye la atención del operador.</string>
+    <string-array name="help_section_titles">
+        <item>@string/help_how_title</item>
+        <item>@string/help_lost_title</item>
+        <item>@string/help_found_title</item>
+        <item>@string/help_protocol_title</item>
+        <item>@string/help_security_title</item>
+        <item>@string/help_search_title</item>
+        <item>@string/help_reports_title</item>
+        <item>@string/help_chat_title</item>
+        <item>@string/help_account_title</item>
+        <item>@string/help_operator_title</item>
+    </string-array>
+    <string-array name="help_section_bodies">
+        <item>@string/help_how_body</item>
+        <item>@string/help_lost_body</item>
+        <item>@string/help_found_body</item>
+        <item>@string/help_protocol_body</item>
+        <item>@string/help_security_body</item>
+        <item>@string/help_search_body</item>
+        <item>@string/help_reports_body</item>
+        <item>@string/help_chat_body</item>
+        <item>@string/help_account_body</item>
+        <item>@string/help_operator_body</item>
+    </string-array>
+</resources>
