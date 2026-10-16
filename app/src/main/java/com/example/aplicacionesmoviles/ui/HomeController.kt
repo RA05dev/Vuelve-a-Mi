@@ -4,11 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.view.View
-import android.view.inputmethod.InputMethodManager
-import android.view.inputmethod.EditorInfo
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Spinner
@@ -17,7 +14,6 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import androidx.core.widget.doAfterTextChanged
 import com.example.aplicacionesmoviles.R
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.chip.ChipGroup
@@ -33,7 +29,6 @@ class HomeController(private val activity: MainActivity, private val model: Acco
     private val spinner = activity.findViewById<Spinner>(R.id.spinnerEstaciones)
     private val favorite = activity.findViewById<MaterialCheckBox>(R.id.checkMiEstacion)
     private val filters = activity.findViewById<ChipGroup>(R.id.homeFilterGroup)
-    private val search = activity.findViewById<EditText>(R.id.etBuscar)
     private val cards = activity.findViewById<LinearLayout>(R.id.homePublicationCards)
     private val loading get() = accountLoading || feedState.loading
     private var accountLoading = true
@@ -80,21 +75,10 @@ class HomeController(private val activity: MainActivity, private val model: Acco
             }
             renderPublications()
         }
-        search.doAfterTextChanged { renderPublications() }
-        bind(R.id.btnLimpiarBusqueda) {
-            search.text.clear()
-            hideSearchKeyboard()
-        }
-        search.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                hideSearchKeyboard()
-                true
-            } else false
-        }
         bind(R.id.navPerfil) { model.navigate(AccountScreen.PROFILE) }
         bind(R.id.btnPerfil) { model.navigate(AccountScreen.PROFILE) }
         bind(R.id.navHome) { activity.findViewById<View>(R.id.mainScrollView).scrollTo(0, 0); feed.refresh() }
-        bind(R.id.navBuscar) { activity.openSearch(search.text.toString()) }
+        bind(R.id.navBuscar) { activity.openSearch("") }
         bind(R.id.navMisReportes) { activity.openReports() }
         bind(R.id.btnPerdi) { activity.openPublication("PERDIDO") }
         bind(R.id.btnEncontre) { activity.openPublication("ENCONTRADO") }
@@ -129,23 +113,18 @@ class HomeController(private val activity: MainActivity, private val model: Acco
         activity.findViewById<View>(R.id.homeProgress).visibility = if (loading) View.VISIBLE else View.GONE
         activity.findViewById<View>(R.id.homeRetry).visibility = if (feedState.error && !loading) View.VISIBLE else View.GONE
         val publications = feedState.items
-        val query = search.text.toString().trim()
-        activity.findViewById<View>(R.id.btnLimpiarBusqueda).visibility =
-            if (search.text.isNotEmpty()) View.VISIBLE else View.INVISIBLE
         val checked = filters.checkedChipId
         val stationIndex = spinner.selectedItemPosition
         // Index 0 is a prompt, never a station or a neighbor.
         val nearbyStations = if (checked == R.id.chipCerca && stationIndex > 0) {
             stations.slice(maxOf(1, stationIndex - 1)..minOf(stations.lastIndex, stationIndex + 1)).toSet()
         } else emptySet()
-        val hasFilters = query.isNotBlank() ||
-            checked in listOf(R.id.chipPerdidos, R.id.chipEncontrados, R.id.chipCerca)
+        val hasFilters = checked in listOf(R.id.chipPerdidos, R.id.chipEncontrados, R.id.chipCerca)
         activity.findViewById<TextView>(R.id.txtRecientesInicio).setText(
             if (hasFilters) R.string.home_resultados else R.string.home_recientes
         )
         val results = publications.asSequence().filter { item ->
-            (query.isBlank() || item.title.contains(query, true) || item.description.contains(query, true)) &&
-                (checked != R.id.chipCerca || item.station in nearbyStations) &&
+            (checked != R.id.chipCerca || item.station in nearbyStations) &&
                 (checked != R.id.chipPerdidos || item.type == HomePublication.Type.PERDIDO) &&
                 (checked != R.id.chipEncontrados || item.type == HomePublication.Type.ENCONTRADO)
         }.sortedByDescending { it.createdAt }.take(20).toList()
@@ -202,13 +181,6 @@ class HomeController(private val activity: MainActivity, private val model: Acco
                 activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(activity.getString(R.string.home_web_url))))
             }.setNegativeButton(R.string.cerrar, null).show()
     }
-    private fun hideSearchKeyboard() {
-        (activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
-            .hideSoftInputFromWindow(search.windowToken, 0)
-        search.clearFocus()
-        activity.findViewById<View>(R.id.homeRoot).requestFocus()
-    }
-
     private fun bind(id: Int, action: () -> Unit) {
         activity.findViewById<View>(id).setOnClickListener { if (model.state.value?.busy != true) action() }
     }
