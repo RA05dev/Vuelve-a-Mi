@@ -14,20 +14,20 @@
         android:id="@+id/conversationTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/app_text_primary"
         android:textStyle="bold"
-        android:textSize="18sp" />
+        android:textSize="@dimen/text_title_small" />
     <TextView
         android:id="@+id/conversationMeta"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#81C784"
+        android:textColor="@color/app_accent_text"
         android:layout_marginTop="6dp" />
     <TextView
         android:id="@+id/conversationLast"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#DDDDDD"
+        android:textColor="@color/app_text_secondary"
         android:layout_marginTop="8dp"
         android:maxLines="2"
         android:ellipsize="end" />
@@ -35,7 +35,7 @@
         android:id="@+id/conversationDate"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#BBBBBB"
+        android:textColor="@color/app_text_secondary"
         android:layout_marginTop="6dp"
-        android:textSize="12sp" />
+        android:textSize="@dimen/text_caption" />
 </LinearLayout>

@@ -1,108 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adaptado de LineaUno/layout_detalle_reporte.xml: sin datos de ejemplo ni entrega directa. -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#1A1A1A"
+    android:background="@color/app_background"
     android:orientation="vertical"
     android:padding="24dp">
-  <TextView
-      android:id="@+id/detalleTitulo"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:text="@string/detail_title"
-      android:textColor="#FFFFFF"
-      android:textSize="20sp"
-      android:textStyle="bold" />
-  <com.google.android.material.imageview.ShapeableImageView
-      android:id="@+id/detalleImagen"
-      android:layout_width="match_parent"
-      android:layout_height="200dp"
-      android:layout_marginTop="16dp"
-      android:scaleType="centerCrop"
-      android:src="@drawable/min_logo"
-      app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.MediumComponent"
-      android:contentDescription="@string/edit_report_photo" />
-  <TextView
-      android:id="@+id/detalleNombre"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="16dp"
-      android:textColor="#FFFFFF"
-      android:textSize="18sp"
-      android:textStyle="bold" />
-  <TextView
-      android:id="@+id/detalleFecha"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:textColor="#AAAAAA" />
-  <TextView
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="12dp"
-      android:textColor="#4CAF50"
-      android:textStyle="bold"
-      android:id="@+id/detalleEstacion" />
-  <TextView
-      android:id="@+id/detalleCategoria"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="12dp"
-      android:textColor="#CCCCCC" />
-  <TextView
-      android:id="@+id/detalleEstado"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="12dp"
-      android:textColor="#81C784" />
-  <TextView
-      android:id="@+id/detalleDescripcion"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="12dp"
-      android:textColor="#FFFFFF" />
-  <TextView
-      android:id="@+id/detalleSoloLectura"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="12dp"
-      android:textColor="#FFCC80"
-      android:text="@string/detail_read_only"
-      android:visibility="gone" />
-  <TextView
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="16dp"
-      android:text="@string/detail_safety"
-      android:textColor="#CCCCCC" />
-  <LinearLayout
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="24dp"
-      android:orientation="vertical"
-      android:id="@+id/detalleAcciones"
-      android:visibility="gone">
-    <Button
-        android:id="@+id/btnEditarReporte"
+    <TextView
+        android:id="@+id/detalleTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/detail_title"
+        android:textColor="@color/app_text_primary"
+        android:textSize="@dimen/text_title"
+        android:textStyle="bold" />
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/detalleImagen"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="16dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/min_logo"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.MediumComponent"
+        android:contentDescription="@string/edit_report_photo" />
+    <TextView
+        android:id="@+id/detalleNombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textColor="@color/app_text_primary"
+        android:textSize="@dimen/text_title_small"
+        android:textStyle="bold" />
+    <TextView
+        android:id="@+id/detalleFecha"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/app_text_secondary" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/app_accent_text"
+        android:textStyle="bold"
+        android:id="@+id/detalleEstacion" />
+    <TextView
+        android:id="@+id/detalleCategoria"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#333333"
-        android:text="@string/detail_edit"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF"
-        android:minHeight="48dp" />
-    <Button
-        android:id="@+id/btnRetirarReporte"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/app_text_secondary" />
+    <TextView
+        android:id="@+id/detalleEstado"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#F44336"
-        android:text="@string/detail_withdraw"
-        android:textAllCaps="false"
-        android:textColor="#FFFFFF"
-        android:minHeight="48dp" />
-  </LinearLayout>
+        android:layout_marginTop="12dp"
+        android:textColor="@color/app_accent_text" />
+    <TextView
+        android:id="@+id/detalleDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/app_text_primary" />
+    <TextView
+        android:id="@+id/detalleSoloLectura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/app_warning_text"
+        android:text="@string/detail_read_only"
+        android:visibility="gone" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/detail_safety"
+        android:textColor="@color/app_text_secondary" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:orientation="vertical"
+        android:id="@+id/detalleAcciones"
+        android:visibility="gone">
+        <Button
+            android:id="@+id/btnEditarReporte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/detail_edit"
+            android:minHeight="48dp"
+            style="@style/Widget.VuelveAMi.Button.Outlined" />
+        <Button
+            android:id="@+id/btnRetirarReporte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/detail_withdraw"
+            android:minHeight="48dp"
+            style="@style/Widget.VuelveAMi.Button.Danger" />
+    </LinearLayout>
     <!-- Accesos del Sprint 5, visibles según autor y estado de la publicación. -->
     <Button
         android:id="@+id/btnConsultarReporte"
@@ -111,12 +106,14 @@
         android:minHeight="48dp"
         android:layout_marginTop="16dp"
         android:text="@string/messages_consult"
-        android:visibility="gone" />
+        android:visibility="gone"
+        style="@style/Widget.VuelveAMi.Button.Primary" />
     <Button
         android:id="@+id/btnVerMensajesReporte"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="48dp"
         android:text="@string/messages_view"
-        android:visibility="gone" />
+        android:visibility="gone"
+        style="@style/Widget.VuelveAMi.Button.Outlined" />
 </LinearLayout>

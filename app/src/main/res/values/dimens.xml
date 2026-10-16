@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tipografía en sp: respeta el tamaño de fuente del sistema. -->
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_body_large">16sp</dimen>
+    <dimen name="text_title_small">18sp</dimen>
+    <dimen name="text_title">22sp</dimen>
+    <dimen name="text_display">26sp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="control_corner">24dp</dimen>
+    <dimen name="input_padding_horizontal">16dp</dimen>
+    <dimen name="input_padding_vertical">12dp</dimen>
+    <dimen name="navigation_min_height">70dp</dimen>
+</resources>

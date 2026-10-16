@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Adaptado de LineaUno/activity_busqueda_avanzada.xml; consultas remotas, sin Room. -->
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -8,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:focusableInTouchMode="true"
-    android:background="#1A1A1A"
+    android:background="@color/app_background"
     tools:context=".ui.BusquedaAvanzadaActivity">
     <ScrollView
         android:id="@+id/searchScroll"
@@ -40,9 +39,9 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="@string/search_title"
-                    android:textSize="22sp"
+                    android:textSize="@dimen/text_title"
                     android:textStyle="bold"
-                    android:textColor="#FFFFFF" />
+                    android:textColor="@color/app_on_header" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"
@@ -54,26 +53,28 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/buscar_objeto"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/app_text_primary"
                     android:labelFor="@id/etBusquedaTitulo" />
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="8dp">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="50dp">
                     <EditText
                         android:id="@+id/etBusquedaTitulo"
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
+                        android:layout_height="wrap_content"
                         android:hint="@string/search_text_hint"
                         android:inputType="text"
                         android:singleLine="true"
                         android:imeOptions="actionSearch"
                         android:maxLength="200"
                         android:background="@drawable/bg_capsule_input"
-                        android:paddingStart="20dp"
-                        android:paddingEnd="60dp"
-                        android:textColor="#FFFFFF"
-                        android:textColorHint="#AAAAAA" />
+                        android:textColor="@color/app_text_primary"
+                        android:textColorHint="@color/app_text_hint"
+                        android:minHeight="50dp"
+                        style="@style/Widget.VuelveAMi.Input"
+                        android:textSize="@dimen/text_body_large" />
                     <ImageButton
                         android:id="@+id/searchClearText"
                         android:layout_width="48dp"
@@ -87,11 +88,11 @@
                 </FrameLayout>
                 <Button
                     android:id="@+id/btnBusquedaAvanzada"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.VuelveAMi.Button.Text"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:text="@string/search_hide_advanced"
-                    android:textColor="#81C784" />
+                    android:minHeight="48dp" />
                 <!-- Filtros avanzados, visibles en el editor XML -->
                 <LinearLayout
                     android:id="@+id/searchAdvanced"
@@ -107,38 +108,40 @@
                         android:layout_marginBottom="12dp"
                         android:text="@string/search_advanced_heading"
                         android:textStyle="bold"
-                        android:textColor="#81C784" />
+                        android:textColor="@color/app_accent_text" />
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/pub_category"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/app_text_primary"
                         android:labelFor="@id/spinnerCategoria" />
                     <Spinner
                         android:id="@+id/spinnerCategoria"
                         android:layout_width="match_parent"
-                        android:layout_height="50dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginBottom="12dp"
                         android:background="@drawable/bg_capsule_input"
-                        android:popupBackground="#FFFFFF" />
+                        android:popupBackground="@color/app_surface"
+                        android:minHeight="50dp" />
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/search_station"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/app_text_primary"
                         android:labelFor="@id/spinnerEstacionBusqueda" />
                     <Spinner
                         android:id="@+id/spinnerEstacionBusqueda"
                         android:layout_width="match_parent"
-                        android:layout_height="50dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginBottom="12dp"
                         android:background="@drawable/bg_capsule_input"
-                        android:popupBackground="#FFFFFF" />
+                        android:popupBackground="@color/app_surface"
+                        android:minHeight="50dp" />
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/search_type"
-                        android:textColor="#FFFFFF" />
+                        android:textColor="@color/app_text_primary" />
                     <RadioGroup
                         android:id="@+id/searchType"
                         android:layout_width="match_parent"
@@ -147,47 +150,58 @@
                         android:checkedButton="@id/rbTodos">
                         <RadioButton
                             android:id="@+id/rbTodos"
-                            android:layout_width="wrap_content"
-                            android:layout_height="48dp"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
                             android:text="@string/todos"
-                            android:textColor="#FFFFFF"
-                            app:buttonTint="#81C784" />
+                            android:textColor="@color/app_text_primary"
+                            app:buttonTint="@color/app_accent_text"
+                            android:minHeight="48dp"
+                            android:layout_weight="1"
+                            android:textSize="@dimen/text_body" />
                         <RadioButton
                             android:id="@+id/rbPerdido"
-                            android:layout_width="wrap_content"
-                            android:layout_height="48dp"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
                             android:text="@string/search_lost"
-                            android:textColor="#FFFFFF"
-                            app:buttonTint="#81C784" />
+                            android:textColor="@color/app_text_primary"
+                            app:buttonTint="@color/app_accent_text"
+                            android:minHeight="48dp"
+                            android:layout_weight="1"
+                            android:textSize="@dimen/text_body" />
                         <RadioButton
                             android:id="@+id/rbEncontrado"
-                            android:layout_width="wrap_content"
-                            android:layout_height="48dp"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
                             android:text="@string/search_found"
-                            android:textColor="#FFFFFF"
-                            app:buttonTint="#81C784" />
+                            android:textColor="@color/app_text_primary"
+                            app:buttonTint="@color/app_accent_text"
+                            android:minHeight="48dp"
+                            android:layout_weight="1"
+                            android:textSize="@dimen/text_body" />
                     </RadioGroup>
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/search_date_from"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/app_text_primary"
                         android:labelFor="@id/etFechaBusqueda" />
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="50dp">
+                        android:layout_height="wrap_content"
+                        android:minHeight="50dp">
                         <EditText
                             android:id="@+id/etFechaBusqueda"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:hint="@string/search_any_date"
                             android:focusable="false"
                             android:clickable="true"
                             android:background="@drawable/bg_capsule_input"
-                            android:paddingStart="20dp"
-                            android:paddingEnd="60dp"
-                            android:textColor="#FFFFFF"
-                            android:textColorHint="#AAAAAA" />
+                            android:textColor="@color/app_text_primary"
+                            android:textColorHint="@color/app_text_hint"
+                            android:minHeight="50dp"
+                            style="@style/Widget.VuelveAMi.Input"
+                            android:textSize="@dimen/text_body_large" />
                         <ImageButton
                             android:id="@+id/searchClearDate"
                             android:layout_width="48dp"
@@ -208,26 +222,26 @@
                     <Button
                         android:id="@+id/btnAplicarFiltros"
                         android:layout_width="0dp"
-                        android:layout_height="54dp"
+                        android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/search_apply"
-                        android:backgroundTint="#388E3C"
-                        android:textColor="#FFFFFF" />
+                        style="@style/Widget.VuelveAMi.Button.Primary"
+                        android:minHeight="54dp" />
                     <Button
                         android:id="@+id/searchClearFilters"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        style="@style/Widget.VuelveAMi.Button.Text"
                         android:layout_width="0dp"
-                        android:layout_height="54dp"
+                        android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/search_clear_filters"
-                        android:textColor="#81C784" />
+                        android:minHeight="54dp" />
                 </LinearLayout>
                 <TextView
                     android:id="@+id/searchPending"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/search_pending"
-                    android:textColor="#FFCC80"
+                    android:textColor="@color/app_warning_text"
                     android:visibility="gone" />
                 <!-- Resultados y selector de vista -->
                 <TextView
@@ -236,9 +250,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:text="@string/search_results"
-                    android:textSize="18sp"
+                    android:textSize="@dimen/text_title_small"
                     android:textStyle="bold"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/app_text_primary"
                     android:accessibilityLiveRegion="polite" />
                 <RadioGroup
                     android:id="@+id/searchView"
@@ -248,18 +262,24 @@
                     android:checkedButton="@id/searchListMode">
                     <RadioButton
                         android:id="@+id/searchListMode"
-                        android:layout_width="wrap_content"
-                        android:layout_height="48dp"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
                         android:text="@string/search_list"
-                        android:textColor="#FFFFFF"
-                        app:buttonTint="#81C784" />
+                        android:textColor="@color/app_text_primary"
+                        app:buttonTint="@color/app_accent_text"
+                        android:minHeight="48dp"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/text_body" />
                     <RadioButton
                         android:id="@+id/searchMapMode"
-                        android:layout_width="wrap_content"
-                        android:layout_height="48dp"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
                         android:text="@string/search_map"
-                        android:textColor="#FFFFFF"
-                        app:buttonTint="#81C784" />
+                        android:textColor="@color/app_text_primary"
+                        app:buttonTint="@color/app_accent_text"
+                        android:minHeight="48dp"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/text_body" />
                 </RadioGroup>
                 <!-- Leyenda junto al selector de vista; iconos con los colores del mapa. -->
                 <LinearLayout
@@ -276,33 +296,33 @@
                         android:layout_weight="1"
                         android:gravity="center_vertical"
                         android:drawableStart="@drawable/ic_search_map_marker"
-                        android:drawableTint="#FF0000"
+                        android:drawableTint="@color/app_map_lost"
                         android:drawablePadding="4dp"
                         android:text="@string/search_legend_lost"
-                        android:textSize="12sp"
-                        android:textColor="#CCCCCC" />
+                        android:textSize="@dimen/text_caption"
+                        android:textColor="@color/app_text_secondary" />
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center_vertical"
                         android:drawableStart="@drawable/ic_search_map_marker"
-                        android:drawableTint="#00CC00"
+                        android:drawableTint="@color/app_map_found"
                         android:drawablePadding="4dp"
                         android:text="@string/search_legend_found"
-                        android:textSize="12sp"
-                        android:textColor="#CCCCCC" />
+                        android:textSize="@dimen/text_caption"
+                        android:textColor="@color/app_text_secondary" />
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:gravity="center_vertical"
                         android:drawableStart="@drawable/ic_search_map_marker"
-                        android:drawableTint="#0080FF"
+                        android:drawableTint="@color/app_map_both"
                         android:drawablePadding="4dp"
                         android:text="@string/search_legend_both"
-                        android:textSize="12sp"
-                        android:textColor="#CCCCCC" />
+                        android:textSize="@dimen/text_caption"
+                        android:textColor="@color/app_text_secondary" />
                 </LinearLayout>
                 <ProgressBar
                     android:id="@+id/searchProgress"
@@ -315,16 +335,16 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingVertical="12dp"
-                    android:textColor="#CCCCCC"
+                    android:textColor="@color/app_text_secondary"
                     android:visibility="gone" />
                 <Button
                     android:id="@+id/searchRetry"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    style="@style/Widget.VuelveAMi.Button.Text"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:text="@string/pub_retry"
-                    android:textColor="#81C784"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    android:minHeight="48dp" />
                 <LinearLayout
                     android:id="@+id/searchListPanel"
                     android:layout_width="match_parent"
@@ -338,9 +358,11 @@
                     <Button
                         android:id="@+id/searchLoadMore"
                         android:layout_width="match_parent"
-                        android:layout_height="50dp"
+                        android:layout_height="wrap_content"
                         android:text="@string/search_more"
-                        android:visibility="gone" />
+                        android:visibility="gone"
+                        style="@style/Widget.VuelveAMi.Button.Primary"
+                        android:minHeight="50dp" />
                 </LinearLayout>
                 <!-- Mapa creado al elegir la vista, no al abrir Buscar -->
                 <LinearLayout
@@ -354,7 +376,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/search_map_help"
-                        android:textColor="#CCCCCC"
+                        android:textColor="@color/app_text_secondary"
                         android:paddingBottom="8dp" />
                     <com.example.aplicacionesmoviles.ui.MapTouchFrameLayout
                         android:id="@+id/searchMapHost"
@@ -370,16 +392,16 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:paddingVertical="8dp"
-                        android:textColor="#FFCC80"
+                        android:textColor="@color/app_warning_text"
                         android:visibility="gone" />
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/search_osm_credit"
                         android:autoLink="web"
-                        android:textColor="#AAAAAA"
-                        android:textColorLink="#81C784"
-                        android:textSize="12sp" />
+                        android:textColor="@color/app_text_secondary"
+                        android:textColorLink="@color/app_accent_text"
+                        android:textSize="@dimen/text_caption" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

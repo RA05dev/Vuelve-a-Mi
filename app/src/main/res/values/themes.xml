@@ -1,7 +1,34 @@
 <resources>
-    <style name="Theme.VuelveAMi" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">#32CD32</item>
-        <item name="colorPrimaryVariant">#4CAF50</item>
-        <item name="colorOnPrimary">#153015</item>
+    <!-- Sigue el modo del teléfono hasta incorporar preferencias de accesibilidad. -->
+    <style name="Theme.VuelveAMi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/app_primary</item>
+        <item name="colorPrimaryVariant">@color/app_primary_variant</item>
+        <item name="colorOnPrimary">@color/app_on_primary</item>
+        <item name="colorSecondary">@color/app_primary</item>
+        <item name="colorSecondaryVariant">@color/app_primary_variant</item>
+        <item name="colorOnSecondary">@color/app_on_primary</item>
+        <item name="colorSurface">@color/app_surface</item>
+        <item name="colorOnSurface">@color/app_text_primary</item>
+        <item name="colorOnBackground">@color/app_text_primary</item>
+        <item name="colorError">@color/app_error_text</item>
+        <item name="colorOnError">@color/app_surface</item>
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="android:windowBackground">@color/app_background</item>
+        <item name="android:textColorPrimary">@color/app_text_primary</item>
+        <item name="android:textColorSecondary">@color/app_text_secondary</item>
+        <item name="android:textColorHint">@color/app_text_hint</item>
+        <item name="android:colorAccent">@color/app_accent_text</item>
+        <item name="colorControlNormal">@color/app_text_secondary</item>
+        <item name="colorControlActivated">@color/app_accent_text</item>
+        <item name="android:statusBarColor">@color/app_background</item>
+        <item name="android:navigationBarColor">@color/app_background</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="materialButtonStyle">@style/Widget.VuelveAMi.Button.Primary</item>
+        <item name="buttonStyle">@style/Widget.VuelveAMi.Button.Primary</item>
+        <item name="editTextStyle">@style/Widget.VuelveAMi.Input</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.VuelveAMi.Body</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.VuelveAMi.Caption</item>
     </style>
 </resources>

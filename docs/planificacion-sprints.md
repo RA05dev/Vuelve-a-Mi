@@ -16,3 +16,5 @@ El mapa se desarrolla en Sprint 3 y se reutiliza; Reportes no vuelve a implement
 Criterios de Buscar: conservar la navegación Inicio/Perfil, construir su UI en XML y conectar filtros a consultas del servidor. La búsqueda avanzada debe consultar el conjunto completo con paginación; no reutilizar como única fuente las últimas 100 publicaciones del Home. Google Maps requiere configuración y restricción de clave que se resolverá durante ese sprint. No se activará facturación automáticamente.
 
 Validación pendiente que se conserva en el backlog: aislamiento entre dos cuentas, reintentos con fallos de red y limpieza de publicaciones/fotos al eliminar una cuenta. El usuario puede usar dos cuentas sucesivamente desde un solo dispositivo; la revisión de RLS con operaciones ajenas sigue siendo una comprobación separada. El cierre funcional del Sprint 2 no afirma que esas pruebas se hayan ejecutado.
+
+Base visual previa a accesibilidad en rama derivada mejora-temas-accesibilidad: paletas clara/oscura y estilos compartidos, pendiente de validación manual. Ver temas-base-visual.md.

@@ -65,13 +65,13 @@
     <string name="registro_accion">Crear cuenta</string>
     <string name="guardar">Guardar nombre</string>
     <string name="completar">Guardar perfil y continuar</string>
-    <string name="ir_registro">¿No tienes cuenta? <font color="#81C784"><b><u>Regístrate</u></b></font></string>
+    <string name="ir_registro">¿No tienes cuenta? <annotation key="role" value="action"><b><u>Regístrate</u></b></annotation></string>
     <string name="ir_login">Ya tengo cuenta</string>
     <string name="saludo">Hola, %1$s</string>
-    <string name="ya_cuenta_texto">¿Ya tienes cuenta? <font color="#81C784"><b><u>Inicia sesión</u></b></font></string>
+    <string name="ya_cuenta_texto">¿Ya tienes cuenta? <annotation key="role" value="action"><b><u>Inicia sesión</u></b></annotation></string>
     <string name="op_seguridad">Cambiar Contraseña</string>
     <string name="hint_telefono">Teléfono</string>
-    <string name="volver_login">Volver a <font color="#81C784"><b><u>inicio de sesión</u></b></font></string>
+    <string name="volver_login">Volver a <annotation key="role" value="action"><b><u>inicio de sesión</u></b></annotation></string>
     <string name="recuperados">Recuperados</string>
     <string name="titulo_editar_perfil">Editar Perfil</string>
     <string name="enviar_codigo">Enviar enlace</string>
@@ -232,7 +232,7 @@
     <string name="reports_withdrawn_tab">Retirados</string>
     <string name="reports_withdrawn_help">Aquí solo aparecen tus publicaciones retiradas.</string>
     <!-- Enlace sobre el fondo claro de bienvenida; las pantallas de acceso usan ir_registro. -->
-    <string name="welcome_registration_link">¿No tienes cuenta? <font color="#1B5E20"><b><u>Regístrate</u></b></font></string>
+    <string name="welcome_registration_link">¿No tienes cuenta? <annotation key="role" value="action"><b><u>Regístrate</u></b></annotation></string>
     <!-- SPRINT 5: bandeja y consultas informativas -->
     <string name="messages_title">Mensajes</string>
     <string name="messages_consult">Consultar sobre este objeto</string>

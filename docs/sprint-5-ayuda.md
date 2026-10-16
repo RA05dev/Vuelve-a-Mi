@@ -17,4 +17,4 @@ El chat se describe como informativo con texto libre, bloqueo por conversación 
 3. Abrir Web de Línea 1 y regresar; Atrás o Volver a Perfil deben conservar la sesión y regresar al Perfil.
 4. Sin conexión, comprobar que el contenido local sigue disponible; el sitio externo no se almacena en la app.
 
-Pendiente de validación del usuario. No se compiló, generó APK ni ejecutaron pruebas. Cambios sin commit. La accesibilidad del Sprint 5 continúa como siguiente incremento.
+Validación funcional confirmada por el usuario; commit caf90bc. El agente no compiló, generó APK ni ejecutó pruebas. La accesibilidad del Sprint 5 continúa como siguiente incremento.
