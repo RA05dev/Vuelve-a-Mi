@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/recover_warning"
+            android:textSize="@dimen/text_body_large"
+            android:textColor="@color/app_text_primary" />
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/recoverAcknowledged"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/touch_target"
+            android:layout_marginTop="12dp"
+            android:text="@string/recover_acknowledge"
+            android:textSize="@dimen/text_body_large"
+            android:textColor="@color/app_text_primary"
+            app:buttonTint="@color/app_accent_text" />
+    </LinearLayout>
+</ScrollView>

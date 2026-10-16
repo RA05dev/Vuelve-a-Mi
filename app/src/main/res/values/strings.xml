@@ -189,10 +189,9 @@
     <string name="reports_title">Reportes</string>
     <string name="reports_mine">Mis publicaciones</string>
     <string name="reports_recovered">Recuperados</string>
-    <string name="reports_recovered_pending">La sección Recuperados se habilitará en el Sprint 6, junto con la confirmación de recuperación.</string>
     <string name="reports_active">Activa</string>
     <string name="reports_withdrawn">Retirada</string>
-    <string name="reports_recovered_state">Recuperada</string>
+    <string name="reports_recovered_state">Recuperada (declaración del autor)</string>
     <string name="reports_draft">Borrador</string>
     <string name="reports_count">%1$d reportes · %2$d cargados</string>
     <string name="reports_empty">No hay publicaciones en esta sección.</string>

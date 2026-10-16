@@ -98,6 +98,15 @@
                     android:text="@string/reports_withdrawn_help"
                     android:textColor="@color/app_text_secondary"
                     android:visibility="gone" />
+                <TextView
+                    android:id="@+id/reportsRecoveredHelp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="8dp"
+                    android:text="@string/recover_list_help"
+                    android:textSize="@dimen/text_body"
+                    android:textColor="@color/app_text_secondary"
+                    android:visibility="gone" />
                 <Button
                     android:id="@+id/reportsRefresh"
                     style="@style/Widget.VuelveAMi.Button.Text"

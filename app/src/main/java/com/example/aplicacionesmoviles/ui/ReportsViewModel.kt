@@ -27,8 +27,7 @@ class ReportsViewModel(private val saved: SavedStateHandle) : ViewModel() {
         val tab = current.tab
         val version = ++generation
         job?.cancel()
-        mutable.value = ReportsState(tab = tab, loading = tab != "RECUPERADOS")
-        if (tab == "RECUPERADOS") return
+        mutable.value = ReportsState(tab = tab, loading = true)
         job = viewModelScope.launch {
             try {
                 val page = repo.page(tab)

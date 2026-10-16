@@ -53,15 +53,15 @@ class ReportesActivity : BaseActivity() {
             syncing = false
             val recovered = state.tab == "RECUPERADOS"
             findViewById<View>(R.id.reportsWithdrawnHelp).visibility = if (state.tab == "RETIRADOS") View.VISIBLE else View.GONE
-            findViewById<View>(R.id.reportsRefresh).visibility = if (recovered) View.GONE else View.VISIBLE
+            findViewById<View>(R.id.reportsRecoveredHelp).visibility = if (recovered) View.VISIBLE else View.GONE
             findViewById<View>(R.id.reportsProgress).visibility = if (state.loading || state.loadingMore) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.reportsCount).apply {
-                visibility = if (recovered) View.GONE else View.VISIBLE
+                visibility = View.VISIBLE
                 text = if (state.loading) getString(R.string.reports_loading) else getString(R.string.reports_count,state.total,state.items.size)
             }
             findViewById<TextView>(R.id.txtSinReportes).apply {
-                visibility = if (recovered || state.error || state.moreError || (!state.loading && state.items.isEmpty())) View.VISIBLE else View.GONE
-                setText(when { recovered -> R.string.reports_recovered_pending; state.error || state.moreError -> R.string.reports_error; else -> R.string.reports_empty })
+                visibility = if (state.error || state.moreError || (!state.loading && state.items.isEmpty())) View.VISIBLE else View.GONE
+                setText(when { state.error || state.moreError -> R.string.reports_error; else -> R.string.reports_empty })
             }
             findViewById<View>(R.id.reportsRetry).visibility = if (state.error || state.moreError) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.reportsMore).apply {

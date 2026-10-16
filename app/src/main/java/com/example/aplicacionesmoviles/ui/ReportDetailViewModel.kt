@@ -9,7 +9,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 data class ReportDetailState(val loading: Boolean = false, val saving: Boolean = false,
-    val item: ReportDetail? = null, val photo: Bitmap? = null, val error: Int? = null, val message: Int? = null, val changed: Boolean = false)
+    val item: ReportDetail? = null, val photo: Bitmap? = null, val error: Int? = null, val message: Int? = null, val changed: Boolean = false, val savingLabel: Int = R.string.detail_withdrawing)
 class ReportDetailViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val repo = ReportsRepository()
     private val photos = PublicationThumbnails()
@@ -42,17 +42,22 @@ class ReportDetailViewModel(private val saved: SavedStateHandle) : ViewModel() {
             }
         }
     }
-    fun withdraw() {
+    fun withdraw() = changeState(false)
+    fun recover() = changeState(true)
+    private fun changeState(recovery: Boolean) {
         val item = current.item ?: return
         if (!ownsActive || current.loading || current.saving) return
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
-        mutable.value = current.copy(saving = true, message = null)
+        mutable.value = current.copy(saving = true, message = null, savingLabel = if (recovery) R.string.recover_saving else R.string.detail_withdrawing)
         viewModelScope.launch {
             try {
-                repo.withdraw(item)
+                val updated = if (recovery) repo.recover(item) else {
+                    repo.withdraw(item)
+                    item.copy(status = "RETIRADA")
+                }
                 if (FirebaseAuth.getInstance().currentUser?.uid != uid) return@launch
                 saved["changed"] = true
-                mutable.value = current.copy(saving = false, changed = true, item = item.copy(status = "RETIRADA"), message = R.string.detail_withdraw_success)
+                mutable.value = current.copy(saving = false, changed = true, item = updated, message = if (recovery) R.string.recover_success else R.string.detail_withdraw_success)
             } catch (e: CancellationException) { throw e }
             catch (e: Exception) {
                 mutable.value = current.copy(saving = false, message = if (e is SupabaseException && e.status == 409) R.string.detail_conflict else R.string.detail_action_error)

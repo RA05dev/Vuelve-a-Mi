@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sprint 6: declaración de recuperación, no certificación del operador. -->
+    <string name="recover_title">¿El objeto ya fue recuperado?</string>
+    <string name="recover_action">Marcar como recuperado</string>
+    <string name="recover_confirm">Confirmar recuperación</string>
+    <string name="recover_explanation">Este estado es una declaración del autor. La app no registra una validación del personal de Línea 1. No cambia otras publicaciones relacionadas.</string>
+    <string name="recover_warning">Confirma solo si el dueño ya recuperó el objeto presencialmente siguiendo las indicaciones de la estación. Si únicamente lo entregaste al personal como objeto encontrado, todavía no corresponde marcarlo como recuperado. Esta acción no se puede deshacer desde la app.</string>
+    <string name="recover_acknowledge">Declaro como autor de este reporte que la recuperación presencial ya se completó.</string>
+    <string name="recover_declared">Recuperación declarada por el autor; sin validación del personal registrada en la app.</string>
+    <string name="recover_declared_date">Recuperación declarada por el autor el %1$s. Sin validación del personal registrada en la app.</string>
+    <string name="recover_list_help">Publicaciones cuya recuperación fue declarada por sus autores. La app no registra una certificación de entrega de Línea 1.</string>
+    <string name="recover_saving">Registrando recuperación…</string>
+    <string name="recover_success">Recuperación registrada como declaración del autor.</string>
+</resources>
