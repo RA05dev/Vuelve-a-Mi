@@ -1,0 +1,73 @@
+package com.example.aplicacionesmoviles.ui
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
+import com.example.aplicacionesmoviles.R
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
+import com.google.firebase.auth.FirebaseAuth
+
+/** One live detail screen for Inicio, Buscar and Reportes. */
+class ReporteDetalleActivity : AppCompatActivity() {
+    private lateinit var model: ReportDetailViewModel
+    private val editor = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (it.resultCode == RESULT_OK) model.edited()
+    }
+    private fun close() { if (model.state.value?.saving != true) finish() }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (FirebaseAuth.getInstance().currentUser == null) { finish(); return }
+        setContentView(R.layout.activity_reporte_detalle)
+        model = ViewModelProvider(this)[ReportDetailViewModel::class.java]
+        findViewById<View>(R.id.detailBack).setOnClickListener { close() }
+        findViewById<View>(R.id.detailRetry).setOnClickListener { model.load() }
+        findViewById<View>(R.id.btnEditarReporte).setOnClickListener {
+            if (model.ownsActive && model.state.value?.saving != true)
+                editor.launch(Intent(this,EditarPublicacionActivity::class.java).putExtra("publicationId",model.state.value!!.item!!.id))
+        }
+        findViewById<View>(R.id.btnRetirarReporte).setOnClickListener {
+            if (model.ownsActive && model.state.value?.saving != true)
+                MaterialAlertDialogBuilder(this).setTitle(R.string.detail_withdraw_title).setMessage(R.string.detail_withdraw_message)
+                    .setPositiveButton(R.string.detail_withdraw) { _, _ -> model.withdraw() }
+                    .setNegativeButton(R.string.reports_cancel,null).show()
+        }
+        onBackPressedDispatcher.addCallback(this,object : OnBackPressedCallback(true) { override fun handleOnBackPressed() { close() } })
+        model.state.observe(this) { state ->
+            if (state.changed) setResult(RESULT_OK)
+            findViewById<View>(R.id.detailProgress).visibility = if (state.loading || state.saving) View.VISIBLE else View.GONE
+            findViewById<TextView>(R.id.detailStatus).apply {
+                val label = when { state.saving -> R.string.detail_withdrawing; state.loading -> R.string.detail_loading; else -> state.error }
+                text = label?.let { getString(it) }.orEmpty()
+            }
+            findViewById<View>(R.id.detailRetry).isEnabled = !state.loading && !state.saving
+            findViewById<View>(R.id.detailBack).isEnabled = !state.saving
+            findViewById<View>(R.id.detailContent).visibility = if (state.item != null) View.VISIBLE else View.GONE
+            state.item?.let { item ->
+                findViewById<TextView>(R.id.detalleNombre).text = item.title
+                findViewById<TextView>(R.id.detalleDescripcion).text = item.description
+                findViewById<TextView>(R.id.detalleFecha).text = getString(R.string.detail_date,reportDate(item.date))
+                findViewById<TextView>(R.id.detalleEstacion).text = getString(R.string.detail_station,item.station)
+                findViewById<TextView>(R.id.detalleCategoria).text = getString(R.string.detail_category,item.category)
+                findViewById<TextView>(R.id.detalleEstado).text = getString(R.string.detail_state,getString(if (item.type == "PERDIDO") R.string.perdidos else R.string.encontrados),getString(reportStatusLabel(item.status)))
+                findViewById<View>(R.id.detalleAcciones).visibility = if (model.ownsActive) View.VISIBLE else View.GONE
+                findViewById<View>(R.id.detalleSoloLectura).visibility = if (item.status != "ACTIVA") View.VISIBLE else View.GONE
+                findViewById<View>(R.id.btnEditarReporte).isEnabled = !state.saving
+                findViewById<View>(R.id.btnRetirarReporte).isEnabled = !state.saving
+                findViewById<ImageView>(R.id.detalleImagen).apply {
+                    if (state.photo == null) setImageResource(R.drawable.min_logo) else setImageBitmap(state.photo)
+                }
+            }
+            state.message?.let { message ->
+                model.messageShown()
+                Snackbar.make(findViewById(android.R.id.content),message,Snackbar.LENGTH_LONG).show()
+            }
+        }
+    }
+}

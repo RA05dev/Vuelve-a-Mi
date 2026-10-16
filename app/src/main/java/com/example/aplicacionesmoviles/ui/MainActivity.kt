@@ -21,15 +21,33 @@ class MainActivity : AppCompatActivity() {
     private lateinit var accountModel: AccountViewModel
     private lateinit var publications: PublicationsViewModel
     private var homeController: HomeController? = null
-    private var pendingSearchProfile = false
-    private val searchLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == RESULT_OK && result.data?.getStringExtra("destination") == "profile") {
-            if (accountModel.state.value?.busy == true) pendingSearchProfile = true
-            else accountModel.navigate(AccountScreen.PROFILE)
+    private var pendingSectionDestination: String? = null
+    private val sectionLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            result.data?.getStringExtra("destination")?.let { destination ->
+                if (accountModel.state.value?.busy == true) pendingSectionDestination = destination
+                else navigateSection(destination)
+            }
+        }
+    }
+    private fun navigateSection(destination: String) {
+        when (destination) {
+            "profile" -> accountModel.navigate(AccountScreen.PROFILE)
+            "reports" -> openReports()
+            "search" -> openSearch("")
         }
     }
     fun openSearch(text: String) {
-        searchLauncher.launch(Intent(this, BusquedaAvanzadaActivity::class.java).putExtra("textoInicial", text))
+        sectionLauncher.launch(Intent(this, BusquedaAvanzadaActivity::class.java).putExtra("textoInicial", text))
+    }
+    fun openReports() {
+        sectionLauncher.launch(Intent(this, ReportesActivity::class.java))
+    }
+    private val detailLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        publications.refresh()
+    }
+    fun openReportDetail(id: String) {
+        detailLauncher.launch(Intent(this, ReporteDetalleActivity::class.java).putExtra("publicationId", id))
     }
     private val publicationLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == RESULT_OK) publications.refresh()
@@ -61,10 +79,11 @@ class MainActivity : AppCompatActivity() {
             }
         })
         model.state.observe(this) { state ->
-            if (pendingSearchProfile && !state.busy && state.screen == AccountScreen.HOME) {
-                pendingSearchProfile = false
-                model.navigate(AccountScreen.PROFILE)
-                return@observe
+            if (pendingSectionDestination != null && !state.busy && state.screen == AccountScreen.HOME) {
+                val destination = pendingSectionDestination!!
+                pendingSectionDestination = null
+                navigateSection(destination)
+                if (destination == "profile") return@observe
             }
             if (displayed != state.screen) {
                 displayed = state.screen

@@ -41,10 +41,6 @@
     <string name="home_sin_coincidencias">No hay publicaciones que coincidan con estos filtros.</string>
     <string name="home_sin_notificaciones">Aún no tienes notificaciones.</string>
     <string name="home_foto_objeto">Foto del objeto reportado</string>
-    <string name="home_reportes_pendiente">La sección de reportes se habilitará en la siguiente entrega. Puedes usar los filtros rápidos de Inicio.</string>
-    <string name="home_detalle_objeto">%1$s
-
-Estación: %2$s</string>
     <string name="home_saludo_inicial">Hola</string>
 
 
@@ -188,6 +184,51 @@ Estación: %2$s</string>
     <string name="search_group_count">%1$d publicaciones: %2$d perdidas y %3$d encontradas</string>
     <string name="search_group_list">Ver publicaciones de esta estación</string>
     <string name="search_card_meta">%1$s · %2$s</string>
-    <string name="search_detail">%1$s\n\nCategoría: %2$s\nEstación: %3$s\nFecha del suceso: %4$s</string>
     <string name="search_loading">Buscando publicaciones…</string>
+    <!-- SPRINT 4: reportes, detalle y gestión de publicaciones propias -->
+    <string name="reports_title">Reportes</string>
+    <string name="reports_mine">Mis publicaciones</string>
+    <string name="reports_recovered">Recuperados</string>
+    <string name="reports_recovered_pending">La sección Recuperados se habilitará en el Sprint 6, junto con la confirmación de recuperación.</string>
+    <string name="reports_active">Activa</string>
+    <string name="reports_withdrawn">Retirada</string>
+    <string name="reports_recovered_state">Recuperada</string>
+    <string name="reports_draft">Borrador</string>
+    <string name="reports_count">%1$d reportes · %2$d cargados</string>
+    <string name="reports_empty">No hay publicaciones en esta sección.</string>
+    <string name="reports_error">No pudimos cargar los reportes. Revisa tu conexión y vuelve a intentar.</string>
+    <string name="reports_refresh">Actualizar reportes</string>
+    <string name="reports_loading">Cargando reportes…</string>
+    <string name="reports_card_meta">%1$s · %2$s · %3$s</string>
+    <string name="detail_title">Detalle del reporte</string>
+    <string name="detail_category">Categoría: %1$s</string>
+    <string name="detail_station">Estación: %1$s</string>
+    <string name="detail_date">Fecha del suceso: %1$s</string>
+    <string name="detail_state">%1$s · %2$s</string>
+    <string name="detail_loading">Cargando detalle…</string>
+    <string name="detail_unavailable">Este reporte ya no está disponible o no tienes acceso.</string>
+    <string name="detail_error">No se pudo cargar el detalle. Revisa tu conexión y vuelve a intentar.</string>
+    <string name="detail_safety">La aplicación es informativa. La recuperación se realiza presencialmente en la estación mediante el protocolo de Línea 1. No coordines entregas directas ni compartas datos personales.</string>
+    <string name="detail_edit">Editar publicación</string>
+    <string name="detail_withdraw">Retirar publicación</string>
+    <string name="detail_withdraw_title">¿Retirar esta publicación?</string>
+    <string name="detail_withdraw_message">Dejará de aparecer en Inicio, Buscar y los reportes públicos. La conservarás en Mis publicaciones como Retirada. Esta acción no marca el objeto como recuperado y no se puede deshacer desde la aplicación.</string>
+    <string name="detail_withdrawing">Retirando publicación…</string>
+    <string name="detail_withdraw_success">La publicación fue retirada.</string>
+    <string name="detail_action_error">No pudimos confirmar el cambio. Actualiza el detalle antes de volver a intentar.</string>
+    <string name="detail_conflict">La publicación cambió o ya no está activa. Actualiza el detalle antes de volver a intentar.</string>
+    <string name="detail_read_only">Esta publicación ya no está activa. Solo puedes consultar su información.</string>
+    <string name="edit_report_title">Editar publicación</string>
+    <string name="edit_report_help">Puedes corregir los datos del reporte. El tipo y la fotografía original se conservan.</string>
+    <string name="edit_report_save">Guardar cambios</string>
+    <string name="edit_report_saved">Los cambios se guardaron correctamente.</string>
+    <string name="edit_report_conflict">El reporte cambió o ya no está activo. Vuelve al detalle, actualízalo y abre de nuevo la edición.</string>
+    <string name="edit_report_load_error">No se pudo cargar la publicación para editarla. Regresa al detalle y vuelve a intentar.</string>
+    <string name="edit_report_photo">Fotografía original de la publicación</string>
+    <string name="reports_back">Volver a Inicio</string>
+    <string name="reports_cancel">Cancelar</string>
+    <string name="reports_close">Cerrar</string>
+    <string name="reports_date_invalid">Selecciona una fecha válida, igual o anterior a hoy.</string>
+    <string name="reports_withdrawn_tab">Retirados</string>
+    <string name="reports_withdrawn_help">Aquí solo aparecen tus publicaciones retiradas.</string>
 </resources>

@@ -1,13 +1,13 @@
 # Planificación acordada — seis sprints
 
-Actualizada al cierre del Sprint 3 por acuerdo del usuario.
+Actualizada al cierre del Sprint 4 por acuerdo del usuario.
 
 | Sprint | Entregable | Estado |
 |---|---|---|
 | 1. Usuarios y perfil | Acceso por correo, recuperación/cambio de contraseña, perfil/foto, verificación y eliminación de cuenta. | Cerrado; Google Login pendiente explícito. |
 | 2. Inicio y publicación | Home, crear Perdí/Encontré, fotografías, Supabase, publicaciones recientes, filtros rápidos y navegación inferior. Estados borrador y activa. | Cierre funcional aprobado por el usuario. |
 | 3. Búsqueda avanzada | Sección Buscar: texto, categoría, estación, tipo, fecha desde, limpiar filtros, resultados y lista/mapa. Estaciones con coordenadas. | Cierre funcional aprobado por el usuario; versión 0.3.0. |
-| 4. Reportes y gestión | Todos, Perdidos, Encontrados, Mis publicaciones, detalle, editar y retirar publicaciones propias. | Planificado. |
+| 4. Reportes y gestión | Todos, Perdidos, Encontrados, Mis publicaciones, detalle, editar y retirar publicaciones propias. | Cierre funcional aprobado por el usuario; versión 0.4.0. |
 | 5. Comunicación y experiencia | Mensajería informativa, protocolo, Ayuda, accesibilidad y consistencia visual. Drawer ya eliminado. | Planificado. |
 | 6. Recuperación e integración | Marcar Recuperado y listado Recuperados, coincidencias, FCM y pruebas integrales. | Planificado. |
 

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A1A"
+    android:orientation="vertical">
+    <Button
+        android:id="@+id/detailBack"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:text="@string/reports_close" />
+    <ProgressBar
+        android:id="@+id/detailProgress"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_gravity="center_horizontal"
+        android:visibility="gone" />
+    <TextView
+        android:id="@+id/detailStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:textColor="#FFFFFF"
+        android:accessibilityLiveRegion="polite" />
+    <Button
+        android:id="@+id/detailRetry"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="@string/reports_refresh" />
+    <ScrollView
+        android:id="@+id/detailContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone">
+        <include
+            layout="@layout/layout_detalle_reporte" />
+    </ScrollView>
+</LinearLayout>

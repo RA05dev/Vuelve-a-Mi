@@ -63,11 +63,13 @@ class SearchViewModel(private val saved: SavedStateHandle) : ViewModel() {
             catch (_: Exception) { mutable.value = current.copy(catalogLoading = false, error = true) }
         }
     }
-    fun apply() {
+    fun apply() = query(current.filters, true)
+    fun refreshResults() = query(current.applied, false)
+    private fun query(requested: SearchFilters, updateDraft: Boolean) {
         if (current.catalogLoading || current.catalogs.stations.isEmpty()) return
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
-        val filters = current.filters.copy(text = current.filters.text.trim())
-        edit(filters)
+        val filters = requested.copy(text = requested.text.trim())
+        if (updateDraft) edit(filters)
         val version = ++generation
         queryJob?.cancel(); mapJob?.cancel(); moreJob?.cancel()
         mutable.value = current.copy(applied = filters, loading = true, mapLoading = true, loadingMore = false,
