@@ -19,4 +19,4 @@ En Sprint 1 cada usuario solo lee y modifica su propio perfil. Cualquier perfil 
 
 No duplicar contraseñas ni usar `auth.users` de Supabase como referencia de identidades Firebase. El correo autenticado procede de Firebase; cualquier copia futura será informativa y no determinará el acceso. Borrado de cuenta, conservación de reportes y estado recuperado requieren reglas explícitas antes de sus respectivas migraciones.
 
-Ver publicaciones-sprint-2.md para campos, permisos y límites implementados. Los estados RECUPERADA y RETIRADA se reservan pero sus transiciones no se habilitan todavía.
+Ver publicaciones-sprint-2.md para campos, permisos y límites implementados. Sprint 4 habilita edición de datos de publicaciones ACTIVA y retirada lógica ACTIVA → RETIRADA por el autor. La foto original se conserva; su reemplazo no se habilita en este incremento. RECUPERADA y el listado Recuperados continúan pendientes del Sprint 6. Ver reportes-sprint-4.md.

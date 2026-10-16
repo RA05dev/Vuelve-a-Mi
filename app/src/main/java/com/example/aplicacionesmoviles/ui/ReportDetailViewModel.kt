@@ -1,0 +1,62 @@
+package com.example.aplicacionesmoviles.ui
+
+import android.graphics.Bitmap
+import androidx.lifecycle.*
+import com.example.aplicacionesmoviles.R
+import com.example.aplicacionesmoviles.data.*
+import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
+
+data class ReportDetailState(val loading: Boolean = false, val saving: Boolean = false,
+    val item: ReportDetail? = null, val photo: Bitmap? = null, val error: Int? = null, val message: Int? = null, val changed: Boolean = false)
+class ReportDetailViewModel(private val saved: SavedStateHandle) : ViewModel() {
+    private val repo = ReportsRepository()
+    private val photos = PublicationThumbnails()
+    private val id = saved.get<String>("publicationId").orEmpty()
+    private val mutable = MutableLiveData(ReportDetailState(changed = saved["changed"] ?: false))
+    val state: LiveData<ReportDetailState> = mutable
+    private val current get() = mutable.value!!
+    val ownsActive get() = current.item?.let { it.author == FirebaseAuth.getInstance().currentUser?.uid && it.status == "ACTIVA" } == true
+    init { load() }
+    fun messageShown() { mutable.value = current.copy(message = null) }
+    fun edited() { saved["changed"] = true; mutable.value = current.copy(changed = true); load() }
+    fun load() {
+        if (current.loading || current.saving) return
+        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        mutable.value = current.copy(loading = true, item = null, photo = null, error = null)
+        viewModelScope.launch {
+            try {
+                val item = repo.detail(id)
+                if (FirebaseAuth.getInstance().currentUser?.uid != uid) return@launch
+                mutable.value = current.copy(loading = false, item = item)
+                try {
+                    val photo = photos.get(item.photoPath)
+                    if (current.item?.revision == item.revision && FirebaseAuth.getInstance().currentUser?.uid == uid)
+                        mutable.value = current.copy(photo = photo)
+                } catch (e: CancellationException) { throw e }
+                catch (_: Exception) { /* The XML image placeholder stays visible. */ }
+            } catch (e: CancellationException) { throw e }
+            catch (e: Exception) {
+                mutable.value = current.copy(loading = false, error = if (e is SupabaseException && e.status in listOf(401,403,404)) R.string.detail_unavailable else R.string.detail_error)
+            }
+        }
+    }
+    fun withdraw() {
+        val item = current.item ?: return
+        if (!ownsActive || current.loading || current.saving) return
+        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        mutable.value = current.copy(saving = true, message = null)
+        viewModelScope.launch {
+            try {
+                repo.withdraw(item)
+                if (FirebaseAuth.getInstance().currentUser?.uid != uid) return@launch
+                saved["changed"] = true
+                mutable.value = current.copy(saving = false, changed = true, item = item.copy(status = "RETIRADA"), message = R.string.detail_withdraw_success)
+            } catch (e: CancellationException) { throw e }
+            catch (e: Exception) {
+                mutable.value = current.copy(saving = false, message = if (e is SupabaseException && e.status == 409) R.string.detail_conflict else R.string.detail_action_error)
+            }
+        }
+    }
+}

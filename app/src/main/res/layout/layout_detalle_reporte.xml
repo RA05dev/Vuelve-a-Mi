@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptado de LineaUno/layout_detalle_reporte.xml: sin datos de ejemplo ni entrega directa. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#1A1A1A"
+    android:orientation="vertical"
+    android:padding="24dp">
+  <TextView
+      android:id="@+id/detalleTitulo"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="@string/detail_title"
+      android:textColor="#FFFFFF"
+      android:textSize="20sp"
+      android:textStyle="bold" />
+  <com.google.android.material.imageview.ShapeableImageView
+      android:id="@+id/detalleImagen"
+      android:layout_width="match_parent"
+      android:layout_height="200dp"
+      android:layout_marginTop="16dp"
+      android:scaleType="centerCrop"
+      android:src="@drawable/min_logo"
+      app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.MediumComponent"
+      android:contentDescription="@string/edit_report_photo" />
+  <TextView
+      android:id="@+id/detalleNombre"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="16dp"
+      android:textColor="#FFFFFF"
+      android:textSize="18sp"
+      android:textStyle="bold" />
+  <TextView
+      android:id="@+id/detalleFecha"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:textColor="#AAAAAA" />
+  <TextView
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="12dp"
+      android:textColor="#4CAF50"
+      android:textStyle="bold"
+      android:id="@+id/detalleEstacion" />
+  <TextView
+      android:id="@+id/detalleCategoria"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="12dp"
+      android:textColor="#CCCCCC" />
+  <TextView
+      android:id="@+id/detalleEstado"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="12dp"
+      android:textColor="#81C784" />
+  <TextView
+      android:id="@+id/detalleDescripcion"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="12dp"
+      android:textColor="#FFFFFF" />
+  <TextView
+      android:id="@+id/detalleSoloLectura"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="12dp"
+      android:textColor="#FFCC80"
+      android:text="@string/detail_read_only"
+      android:visibility="gone" />
+  <TextView
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="16dp"
+      android:text="@string/detail_safety"
+      android:textColor="#CCCCCC" />
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="24dp"
+      android:orientation="vertical"
+      android:id="@+id/detalleAcciones"
+      android:visibility="gone">
+    <Button
+        android:id="@+id/btnEditarReporte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#333333"
+        android:text="@string/detail_edit"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:minHeight="48dp" />
+    <Button
+        android:id="@+id/btnRetirarReporte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#F44336"
+        android:text="@string/detail_withdraw"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:minHeight="48dp" />
+  </LinearLayout>
+</LinearLayout>

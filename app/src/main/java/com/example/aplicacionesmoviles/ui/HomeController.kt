@@ -95,7 +95,7 @@ class HomeController(private val activity: MainActivity, private val model: Acco
         bind(R.id.btnPerfil) { model.navigate(AccountScreen.PROFILE) }
         bind(R.id.navHome) { activity.findViewById<View>(R.id.mainScrollView).scrollTo(0, 0); feed.refresh() }
         bind(R.id.navBuscar) { activity.openSearch(search.text.toString()) }
-        bind(R.id.navMisReportes) { notice(R.string.home_reportes_pendiente) }
+        bind(R.id.navMisReportes) { activity.openReports() }
         bind(R.id.btnPerdi) { activity.openPublication("PERDIDO") }
         bind(R.id.btnEncontre) { activity.openPublication("ENCONTRADO") }
         bind(R.id.imgNoti) {
@@ -175,9 +175,7 @@ class HomeController(private val activity: MainActivity, private val model: Acco
                 catch (_: Exception) { /* Keep the XML placeholder if a photo cannot be loaded. */ }
             }
             card.setOnClickListener {
-                MaterialAlertDialogBuilder(activity).setTitle(item.title)
-                    .setMessage(activity.getString(R.string.home_detalle_objeto, item.description, item.station))
-                    .setPositiveButton(R.string.cerrar, null).show()
+                activity.openReportDetail(item.id)
             }
             cards.addView(card)
         }

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cabecera adaptada de LineaUno/activity_reportes.xml. Controles definidos en XML. -->
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A1A1A">
+    <ScrollView
+        android:id="@+id/reportsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/navBarInferior"
+        android:fillViewport="true">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="96dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:background="@drawable/bg_header_gradient">
+                <ImageButton
+                    android:id="@+id/btnVolverReportes"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@android:drawable/ic_menu_revert"
+                    android:tint="#FFFFFF"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/reports_back" />
+                <TextView
+                    android:id="@+id/txtTituloReportes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reports_title"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:orientation="vertical">
+                <!-- Secciones de Reportes -->
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/reportsTabs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:singleSelection="true"
+                    app:selectionRequired="true"
+                    app:checkedChip="@id/reportsAll">
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/reportsAll"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/todos"
+                        android:textColor="#FFFFFF"
+                        app:chipBackgroundColor="@color/reports_chip_background" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/reportsLost"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/perdidos"
+                        android:textColor="#FFFFFF"
+                        app:chipBackgroundColor="@color/reports_chip_background" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/reportsFound"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/encontrados"
+                        android:textColor="#FFFFFF"
+                        app:chipBackgroundColor="@color/reports_chip_background" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/reportsMine"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reports_mine"
+                        android:textColor="#FFFFFF"
+                        app:chipBackgroundColor="@color/reports_chip_background" />
+                    <!-- Retirados corresponde únicamente a publicaciones de la cuenta actual. -->
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/reportsWithdrawn"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reports_withdrawn_tab"
+                        android:textColor="#FFFFFF"
+                        app:chipBackgroundColor="@color/reports_chip_background" />
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/reportsRecovered"
+                        style="@style/Widget.MaterialComponents.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/reports_recovered"
+                        android:textColor="#FFFFFF"
+                        app:chipBackgroundColor="@color/reports_chip_background" />
+                </com.google.android.material.chip.ChipGroup>
+                <TextView
+                    android:id="@+id/reportsWithdrawnHelp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="8dp"
+                    android:text="@string/reports_withdrawn_help"
+                    android:textColor="#CCCCCC"
+                    android:visibility="gone" />
+                <Button
+                    android:id="@+id/reportsRefresh"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/reports_refresh"
+                    android:textColor="#81C784" />
+                <ProgressBar
+                    android:id="@+id/reportsProgress"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center_horizontal"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/reportsCount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="12dp"
+                    android:textColor="#FFFFFF"
+                    android:accessibilityLiveRegion="polite"
+                    tools:text="10 reportes" />
+                <TextView
+                    android:id="@+id/txtSinReportes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#CCCCCC"
+                    android:visibility="gone" />
+                <Button
+                    android:id="@+id/reportsRetry"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="@string/pub_retry"
+                    android:textColor="#81C784"
+                    android:visibility="gone" />
+                <!-- Tarjetas adaptadas del diseño del proyecto original -->
+                <LinearLayout
+                    android:id="@+id/reportsResults"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+                <Button
+                    android:id="@+id/reportsMore"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:text="@string/search_more"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <include
+        layout="@layout/view_bottom_navigation" />
+</RelativeLayout>

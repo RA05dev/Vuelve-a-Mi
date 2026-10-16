@@ -8,6 +8,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.*
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
@@ -25,7 +26,6 @@ import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -36,6 +36,9 @@ import java.util.Locale
 
 class BusquedaAvanzadaActivity : AppCompatActivity() {
     private lateinit var model: SearchViewModel
+    private val detailLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        model.refreshResults()
+    }
     private lateinit var query: EditText
     private lateinit var category: Spinner
     private lateinit var station: Spinner
@@ -68,7 +71,7 @@ class BusquedaAvanzadaActivity : AppCompatActivity() {
             (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(query, InputMethodManager.SHOW_IMPLICIT)
         }
         findViewById<View>(R.id.navMisReportes).setOnClickListener {
-            Snackbar.make(findViewById(android.R.id.content), R.string.home_reportes_pendiente, Snackbar.LENGTH_LONG).show()
+            setResult(RESULT_OK, Intent().putExtra("destination", "reports")); finish()
         }
         findViewById<View>(R.id.navPerfil).setOnClickListener {
             setResult(RESULT_OK, Intent().putExtra("destination", "profile")); finish()
@@ -194,9 +197,7 @@ class BusquedaAvanzadaActivity : AppCompatActivity() {
                 catch (_: Exception) { /* Retain the XML placeholder on image errors. */ }
             }
             card.setOnClickListener {
-                MaterialAlertDialogBuilder(this).setTitle(item.title)
-                    .setMessage(getString(R.string.search_detail, item.description, item.category, item.station, date))
-                    .setPositiveButton(R.string.cerrar, null).show()
+                detailLauncher.launch(Intent(this, ReporteDetalleActivity::class.java).putExtra("publicationId", item.id))
             }
             container.addView(card)
         }
