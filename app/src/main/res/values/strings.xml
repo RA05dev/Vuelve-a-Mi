@@ -188,6 +188,17 @@
     <string name="search_card_meta">%1$s · %2$s</string>
     <string name="search_loading">Buscando publicaciones…</string>
     <!-- SPRINT 4: reportes, detalle y gestión de publicaciones propias -->
+    <!-- Reportes: comunidad y gestión personal. -->
+    <string name="reports_community">Todos los reportes</string>
+    <string name="reports_community_help">Publicaciones de toda la comunidad, incluidas las tuyas. Elige estado y tipo.</string>
+    <string name="reports_mine_help">Solo publicaciones creadas por ti. Las retiradas son privadas.</string>
+    <string name="reports_status_filter">Estado</string>
+    <string name="reports_type_filter">Tipo</string>
+    <string name="reports_active_filter">Activos</string>
+    <string name="reports_active_mine_filter">Activas</string>
+    <string name="reports_withdrawn_mine_filter">Retiradas</string>
+    <string name="reports_recovered_mine_filter">Recuperadas</string>
+
     <string name="reports_title">Reportes</string>
     <string name="reports_mine">Mis publicaciones</string>
     <string name="reports_recovered">Recuperados</string>
@@ -282,4 +293,6 @@
     <string name="chat_reason_data">Solicita o comparte datos personales</string>
     <string name="chat_reason_spam">Acoso, insultos o spam</string>
     <string name="chat_reason_other">Otro problema</string>
+    <!-- Selector de presentación de resultados en Buscar. -->
+    <string name="search_view_heading">Ver resultados como</string>
 </resources>

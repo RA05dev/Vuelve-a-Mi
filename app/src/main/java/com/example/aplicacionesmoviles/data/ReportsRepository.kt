@@ -12,10 +12,10 @@ data class ReportDetail(val id: String, val author: String, val title: String, v
     val stationId: String, val station: String, val categoryId: String, val category: String, val recoveredAt: String? = null)
 
 class ReportsRepository(private val client: SupabaseClient = SupabaseClient()) {
-    suspend fun page(tab: String, after: ReportItem? = null): ReportsPage {
-        val body = JSONObject().put("p_vista", tab).put("p_limite", 30)
+    suspend fun page(scope: String, status: String, type: String, after: ReportItem? = null): ReportsPage {
+        val body = JSONObject().put("p_ambito",scope).put("p_estado",status).put("p_tipo",type).put("p_limite", 30)
             .put("p_despues_fecha", after?.createdAt ?: JSONObject.NULL).put("p_despues_id", after?.id ?: JSONObject.NULL)
-        val rows = JSONArray(client.json("POST", "/rest/v1/rpc/listar_reportes", body))
+        val rows = JSONArray(client.json("POST", "/rest/v1/rpc/listar_reportes_filtrados", body))
         return ReportsPage((0 until rows.length()).map { rows.getJSONObject(it).let { r ->
             ReportItem(r.getString("id"),r.getString("titulo"),r.getString("descripcion"),r.getString("tipo"),
                 r.getString("estado"),r.getString("fecha_suceso"),r.getString("created_at"),r.getString("foto_path"),

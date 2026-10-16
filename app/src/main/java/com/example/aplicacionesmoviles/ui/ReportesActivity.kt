@@ -30,7 +30,6 @@ class ReportesActivity : BaseActivity() {
         setContentView(R.layout.activity_reportes)
         model = ViewModelProvider(this)[ReportsViewModel::class.java]
         findViewById<View>(R.id.navMisReportes).isSelected = true
-        findViewById<View>(R.id.btnVolverReportes).setOnClickListener { finish() }
         findViewById<View>(R.id.navHome).setOnClickListener { finish() }
         findViewById<View>(R.id.navMisReportes).setOnClickListener { model.refresh() }
         fun destination(value: String) { setResult(RESULT_OK,Intent().putExtra("destination",value)); finish() }
@@ -39,22 +38,37 @@ class ReportesActivity : BaseActivity() {
         findViewById<View>(R.id.reportsRefresh).setOnClickListener { model.refresh() }
         findViewById<View>(R.id.reportsRetry).setOnClickListener { model.refresh() }
         findViewById<View>(R.id.reportsMore).setOnClickListener { model.more() }
-        findViewById<ChipGroup>(R.id.reportsTabs).setOnCheckedStateChangeListener { _, ids ->
-            if (!syncing) model.select(when (ids.firstOrNull()) {
-                R.id.reportsLost -> "PERDIDOS"; R.id.reportsFound -> "ENCONTRADOS"
-                R.id.reportsWithdrawn -> "RETIRADOS"; R.id.reportsMine -> "MIAS"; R.id.reportsRecovered -> "RECUPERADOS"; else -> "TODOS"
+        findViewById<ChipGroup>(R.id.reportsScopes).setOnCheckedStateChangeListener { _, ids ->
+            if (!syncing) model.selectScope(if (ids.firstOrNull() == R.id.reportsMine) "MIAS" else "COMUNIDAD")
+        }
+        findViewById<ChipGroup>(R.id.reportsStates).setOnCheckedStateChangeListener { _, ids ->
+            if (!syncing) model.selectStatus(when (ids.firstOrNull()) {
+                R.id.reportsWithdrawn -> "RETIRADA"; R.id.reportsRecovered -> "RECUPERADA"; else -> "ACTIVA"
+            })
+        }
+        findViewById<ChipGroup>(R.id.reportsTypes).setOnCheckedStateChangeListener { _, ids ->
+            if (!syncing) model.selectType(when (ids.firstOrNull()) {
+                R.id.reportsLost -> "PERDIDO"; R.id.reportsFound -> "ENCONTRADO"; else -> "TODOS"
             })
         }
         model.state.observe(this) { state ->
             syncing = true
-            findViewById<ChipGroup>(R.id.reportsTabs).check(when (state.tab) {
-                "PERDIDOS" -> R.id.reportsLost; "ENCONTRADOS" -> R.id.reportsFound
-                "RETIRADOS" -> R.id.reportsWithdrawn; "MIAS" -> R.id.reportsMine; "RECUPERADOS" -> R.id.reportsRecovered; else -> R.id.reportsAll
+            val mine = state.scope == "MIAS"
+            findViewById<ChipGroup>(R.id.reportsScopes).check(if (mine) R.id.reportsMine else R.id.reportsCommunity)
+            findViewById<ChipGroup>(R.id.reportsStates).check(when (state.status) {
+                "RETIRADA" -> R.id.reportsWithdrawn; "RECUPERADA" -> R.id.reportsRecovered; else -> R.id.reportsActive
+            })
+            findViewById<View>(R.id.reportsWithdrawn).visibility = if (mine) View.VISIBLE else View.GONE
+            findViewById<TextView>(R.id.reportsActive).setText(if (mine) R.string.reports_active_mine_filter else R.string.reports_active_filter)
+            findViewById<TextView>(R.id.reportsWithdrawn).setText(R.string.reports_withdrawn_mine_filter)
+            findViewById<TextView>(R.id.reportsRecovered).setText(if (mine) R.string.reports_recovered_mine_filter else R.string.reports_recovered)
+            findViewById<ChipGroup>(R.id.reportsTypes).check(when (state.type) {
+                "PERDIDO" -> R.id.reportsLost; "ENCONTRADO" -> R.id.reportsFound; else -> R.id.reportsAll
             })
             syncing = false
-            val recovered = state.tab == "RECUPERADOS"
-            findViewById<View>(R.id.reportsWithdrawnHelp).visibility = if (state.tab == "RETIRADOS") View.VISIBLE else View.GONE
-            findViewById<View>(R.id.reportsRecoveredHelp).visibility = if (recovered) View.VISIBLE else View.GONE
+            findViewById<TextView>(R.id.reportsScopeHelp).setText(if (mine) R.string.reports_mine_help else R.string.reports_community_help)
+            findViewById<View>(R.id.reportsWithdrawnHelp).visibility = if (state.status == "RETIRADA") View.VISIBLE else View.GONE
+            findViewById<View>(R.id.reportsRecoveredHelp).visibility = if (state.status == "RECUPERADA") View.VISIBLE else View.GONE
             findViewById<View>(R.id.reportsProgress).visibility = if (state.loading || state.loadingMore) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.reportsCount).apply {
                 visibility = View.VISIBLE
@@ -70,7 +84,7 @@ class ReportesActivity : BaseActivity() {
                 isEnabled = !state.loading && !state.loadingMore
                 setText(if (state.loadingMore) R.string.search_loading_more else R.string.search_more)
             }
-            if (rendered != state.items || renderedTab != state.tab) { renderedTab = state.tab; renderCards(state.items) }
+            if (rendered != state.items || renderedTab != state.scope) { renderedTab = state.scope; renderCards(state.items) }
         }
     }
     private fun renderCards(items: List<ReportItem>) {
