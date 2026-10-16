@@ -85,6 +85,15 @@
             android:popupBackground="@color/app_surface"
             android:minHeight="54dp" />
     </FrameLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/pub_descripcion"
+        android:textColor="@color/app_accent_text"
+        android:textSize="@dimen/text_caption"
+        android:layout_marginStart="12dp"
+        android:layout_marginBottom="4dp" />
     <EditText
         android:id="@+id/pubDescripcion"
         android:layout_width="match_parent"
@@ -100,6 +109,15 @@
         style="@style/Widget.VuelveAMi.Input"
         android:textSize="@dimen/text_body_large"
         android:minHeight="100dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/pub_rango_fecha"
+        android:textColor="@color/app_accent_text"
+        android:textSize="@dimen/text_caption"
+        android:layout_marginStart="12dp"
+        android:layout_marginBottom="4dp" />
     <EditText
         android:id="@+id/pubFecha"
         android:layout_width="match_parent"

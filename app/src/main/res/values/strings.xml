@@ -116,9 +116,11 @@
     <string name="pub_found_title">Reportar hallazgo</string>
     <string name="pub_back_home">Volver a Inicio</string>
     <string name="pub_title_hint">Nombre del objeto (3 a 100 caracteres)</string>
+    <string name="pub_descripcion">Descripcion</string>
     <string name="pub_description_hint">Descripción: color, marca y características (10 a 1500 caracteres)</string>
     <string name="pub_category">Categoría</string>
     <string name="pub_station">Estación del suceso</string>
+    <string name="pub_rango_fecha">Rango de fecha - hasta hoy</string>
     <string name="pub_date_hint">Fecha del suceso</string>
     <string name="pub_choose_photo">Adjuntar fotografía</string>
     <string name="pub_publish">Publicar reporte</string>
