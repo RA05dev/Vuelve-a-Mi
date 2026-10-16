@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp"
+        android:orientation="vertical">
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/chat_report_info" />
+        <RadioGroup
+            android:id="@+id/chatReportReasons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checkedButton="@id/reasonHandover">
+            <RadioButton
+                android:id="@+id/reasonHandover"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/chat_reason_handover" />
+            <RadioButton
+                android:id="@+id/reasonPersonalData"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/chat_reason_data" />
+            <RadioButton
+                android:id="@+id/reasonSpam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/chat_reason_spam" />
+            <RadioButton
+                android:id="@+id/reasonOther"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/chat_reason_other" />
+        </RadioGroup>
+    </LinearLayout>
+</ScrollView>

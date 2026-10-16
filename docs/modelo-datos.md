@@ -9,11 +9,11 @@ Perfiles del Sprint 1 y publicaciones/catálogos del Sprint 2 creados en Supabas
 | CATEGORIAS | categorias: id PK, nombre único, activo. Catálogo común para ambos tipos. | 2 |
 | ESTACIONES | estaciones: id PK, nombre único, latitud, longitud, orden. 26 estaciones con coordenadas y fuente_coordenadas (OpenStreetMap); cargadas en Sprint 3. | 2–3 |
 | Imágenes | MVP: una foto por publicación, foto_path generado en publicaciones y bucket privado publicaciones. Tabla imagenes_publicacion reservada para una galería futura. | 2 |
-| MENSAJES | conversaciones vinculadas a publicación; participantes vinculados a perfiles; mensajes con conversación, emisor, tipo informativo y fecha. | 5 |
+| MENSAJES | conversaciones: publicación, autor_uid y consultor_uid, únicas por publicación/consultante; mensajes: UUID, conversación, emisor, texto (1–500), plantilla opcional histórica y fecha; bloqueos por participante/conversación y reportes privados con motivo/estado; plantillas_mensaje: código/texto/rol/orden. Primer incremento implementado, pendiente de validación. | 5 |
 | COINCIDENCIAS | coincidencias: par de publicaciones con unicidad, estado y fecha; cálculo desde servidor. | 6 |
 | Notificaciones | dispositivos para tokens FCM y notificaciones/entregas para evitar duplicados. | 6 |
 
-Relaciones: perfil 1:N publicaciones; categoría y estación 1:N publicaciones; publicación 1:N imágenes y conversaciones; conversación N:M perfiles mediante participantes; conversación 1:N mensajes. Coincidencias relaciona dos publicaciones.
+Relaciones: perfil 1:N publicaciones; categoría y estación 1:N publicaciones; publicación 1:N imágenes y conversaciones; conversación vinculada a dos perfiles mediante autor_uid/consultor_uid; conversación 1:N mensajes. Coincidencias relaciona dos publicaciones.
 
 En Sprint 1 cada usuario solo lee y modifica su propio perfil. Cualquier perfil público futuro será una proyección limitada, no una apertura de datos privados. Los permisos de mensajes se basarán en pertenencia a la conversación; Realtime deberá respetar esos mismos permisos. RLS y políticas Storage se versionarán junto con sus pruebas.
 

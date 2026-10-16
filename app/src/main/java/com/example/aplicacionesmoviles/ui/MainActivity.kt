@@ -41,6 +41,9 @@ class MainActivity : AppCompatActivity() {
         if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
         sectionLauncher.launch(Intent(this, BusquedaAvanzadaActivity::class.java).putExtra("textoInicial", text))
     }
+    fun openMessages() {
+        startActivity(Intent(this, MensajesActivity::class.java))
+    }
     fun openReports() {
         if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
         sectionLauncher.launch(Intent(this, ReportesActivity::class.java))

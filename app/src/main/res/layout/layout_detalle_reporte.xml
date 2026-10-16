@@ -103,4 +103,20 @@
         android:textColor="#FFFFFF"
         android:minHeight="48dp" />
   </LinearLayout>
+    <!-- Accesos del Sprint 5, visibles según autor y estado de la publicación. -->
+    <Button
+        android:id="@+id/btnConsultarReporte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/messages_consult"
+        android:visibility="gone" />
+    <Button
+        android:id="@+id/btnVerMensajesReporte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/messages_view"
+        android:visibility="gone" />
 </LinearLayout>

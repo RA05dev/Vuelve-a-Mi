@@ -89,9 +89,22 @@
                 android:textColor="#FFFFFF"
                 android:textSize="13sp"
                 app:layout_constraintBottom_toBottomOf="@id/btnServicio"
-                app:layout_constraintEnd_toStartOf="@id/imgNoti"
+                app:layout_constraintEnd_toStartOf="@id/btnMensajes"
                 app:layout_constraintStart_toEndOf="@id/btnServicio"
                 app:layout_constraintTop_toTopOf="@id/btnServicio" />
+            <!-- Bandeja de conversaciones; independiente de las notificaciones del Sprint 6. -->
+            <ImageButton
+                android:id="@+id/btnMensajes"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/ic_messages"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/messages_title"
+                app:layout_constraintEnd_toStartOf="@id/imgNoti"
+                app:layout_constraintTop_toTopOf="@id/btnServicio"
+                app:layout_constraintBottom_toBottomOf="@id/btnServicio" />
             <ImageView
                 android:id="@+id/imgNoti"
                 android:layout_width="40dp"
