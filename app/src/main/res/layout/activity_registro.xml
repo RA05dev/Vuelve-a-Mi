@@ -26,7 +26,9 @@
         android:text="@string/ya_cuenta_texto"
         android:textColor="#FFFFFF"
         android:textSize="15sp"
-        android:textStyle="bold"/>
+        android:textStyle="normal"
+        android:minHeight="48dp"
+        android:gravity="center" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -125,8 +127,7 @@
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/mostrar_contrasena"
                         android:padding="12dp"
-                        android:src="@drawable/ic_visibility"
-                        android:tint="#555555" />
+                        android:src="@drawable/ic_visibility" />
                 </FrameLayout>
 
                 <Button

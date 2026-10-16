@@ -38,9 +38,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
     fun openSearch(text: String) {
+        if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
         sectionLauncher.launch(Intent(this, BusquedaAvanzadaActivity::class.java).putExtra("textoInicial", text))
     }
     fun openReports() {
+        if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
         sectionLauncher.launch(Intent(this, ReportesActivity::class.java))
     }
     private val detailLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -101,6 +103,13 @@ class MainActivity : AppCompatActivity() {
                     it.renderFeed(publications.state.value!!)
                     publications.refresh()
                 } else null
+                if (state.screen == AccountScreen.PROFILE) {
+                    findViewById<View>(R.id.navPerfil).isSelected = true
+                    click(R.id.navHome) { model.navigate(AccountScreen.HOME) }
+                    click(R.id.navBuscar) { openSearch("") }
+                    click(R.id.navMisReportes) { openReports() }
+                    click(R.id.navPerfil) { findViewById<android.widget.ScrollView>(R.id.profileScroll).smoothScrollTo(0, 0) }
+                }
                 click(R.id.btnIngresar) { model.navigate(AccountScreen.LOGIN) }
                 click(R.id.txtRegistro) { model.navigate(AccountScreen.REGISTER) }
                 click(R.id.txtIrLogin) { model.navigate(AccountScreen.LOGIN) }
