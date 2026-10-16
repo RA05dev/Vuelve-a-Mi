@@ -19,6 +19,7 @@ class ReportesActivity : BaseActivity() {
     private lateinit var model: ReportsViewModel
     private var syncing = false
     private var rendered: List<ReportItem>? = null
+    private var renderedTab: String? = null
     private val images = mutableListOf<Job>()
     private val detailLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         model.refresh()
@@ -53,15 +54,15 @@ class ReportesActivity : BaseActivity() {
             syncing = false
             val recovered = state.tab == "RECUPERADOS"
             findViewById<View>(R.id.reportsWithdrawnHelp).visibility = if (state.tab == "RETIRADOS") View.VISIBLE else View.GONE
-            findViewById<View>(R.id.reportsRefresh).visibility = if (recovered) View.GONE else View.VISIBLE
+            findViewById<View>(R.id.reportsRecoveredHelp).visibility = if (recovered) View.VISIBLE else View.GONE
             findViewById<View>(R.id.reportsProgress).visibility = if (state.loading || state.loadingMore) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.reportsCount).apply {
-                visibility = if (recovered) View.GONE else View.VISIBLE
+                visibility = View.VISIBLE
                 text = if (state.loading) getString(R.string.reports_loading) else getString(R.string.reports_count,state.total,state.items.size)
             }
             findViewById<TextView>(R.id.txtSinReportes).apply {
-                visibility = if (recovered || state.error || state.moreError || (!state.loading && state.items.isEmpty())) View.VISIBLE else View.GONE
-                setText(when { recovered -> R.string.reports_recovered_pending; state.error || state.moreError -> R.string.reports_error; else -> R.string.reports_empty })
+                visibility = if (state.error || state.moreError || (!state.loading && state.items.isEmpty())) View.VISIBLE else View.GONE
+                setText(when { state.error || state.moreError -> R.string.reports_error; else -> R.string.reports_empty })
             }
             findViewById<View>(R.id.reportsRetry).visibility = if (state.error || state.moreError) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.reportsMore).apply {
@@ -69,7 +70,7 @@ class ReportesActivity : BaseActivity() {
                 isEnabled = !state.loading && !state.loadingMore
                 setText(if (state.loadingMore) R.string.search_loading_more else R.string.search_more)
             }
-            if (rendered != state.items) renderCards(state.items)
+            if (rendered != state.items || renderedTab != state.tab) { renderedTab = state.tab; renderCards(state.items) }
         }
     }
     private fun renderCards(items: List<ReportItem>) {
@@ -86,6 +87,13 @@ class ReportesActivity : BaseActivity() {
                 setBackgroundResource(if (item.type == "PERDIDO") R.drawable.bg_pill_red else R.drawable.bg_pill_green)
             }
             card.findViewById<TextView>(R.id.txtFechaCategoria).text = getString(R.string.reports_card_meta,item.category,reportDate(item.date),getString(reportStatusLabel(item.status)))
+            card.findViewById<View>(R.id.cardMatches).apply {
+                visibility = if (renderedTab == "MIAS" && item.status == "ACTIVA") View.VISIBLE else View.GONE
+                setOnClickListener {
+                    detailLauncher.launch(Intent(this@ReportesActivity,ReporteDetalleActivity::class.java)
+                        .putExtra("publicationId",item.id).putExtra("showMatches",true))
+                }
+            }
             val image = card.findViewById<ImageView>(R.id.imgObjeto)
             images += lifecycleScope.launch {
                 try { model.thumbnail(item.photoPath)?.let { image.setImageBitmap(it) } }

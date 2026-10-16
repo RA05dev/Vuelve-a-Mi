@@ -1,6 +1,6 @@
 # Planificación acordada — seis sprints
 
-Actualizada al cierre del Sprint 5 por acuerdo del usuario.
+Actualizada al cierre del Sprint 6 por acuerdo del usuario.
 
 | Sprint | Entregable | Estado |
 |---|---|---|
@@ -9,7 +9,7 @@ Actualizada al cierre del Sprint 5 por acuerdo del usuario.
 | 3. Búsqueda avanzada | Sección Buscar: texto, categoría, estación, tipo, fecha desde, limpiar filtros, resultados y lista/mapa. Estaciones con coordenadas. | Cierre funcional aprobado por el usuario; versión 0.3.0. |
 | 4. Reportes y gestión | Todos, Perdidos, Encontrados, Mis publicaciones, detalle, editar y retirar publicaciones propias. | Cierre funcional aprobado por el usuario; versión 0.4.0. |
 | 5. Comunicación y experiencia | Mensajería informativa, protocolo, Ayuda, accesibilidad y consistencia visual. Drawer ya eliminado. | Cierre funcional aprobado por el usuario; versión 0.5.0. Auditoría completa de TalkBack y pruebas integrales pendientes para Sprint 6. |
-| 6. Recuperación e integración | Marcar Recuperado y listado Recuperados, coincidencias, FCM y pruebas integrales. | Planificado. |
+| 6. Recuperación e integración | Recuperación declarada por autor, listado Recuperados, coincidencias y sonido local del chat. | Cerrado por solicitud del usuario; versión 0.6.0. Coincidencias validadas con dos cuentas. FCM se difiere como mejora futura; sonido y validación integral pendientes de comprobaciones descritas en cierre-sprint-6.md. |
 
 El mapa se desarrolla en Sprint 3 y se reutiliza; Reportes no vuelve a implementarlo. Ayuda y accesibilidad se desarrollan en Sprint 5 y se validan en Sprint 6. Las HU01–HU10 mantienen sus identificadores aunque una historia se complete mediante varios incrementos.
 
