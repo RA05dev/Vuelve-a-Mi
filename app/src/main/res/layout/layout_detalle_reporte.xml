@@ -120,6 +120,7 @@
             android:minHeight="48dp"
             style="@style/Widget.VuelveAMi.Button.Danger" />
     </LinearLayout>
+    <include layout="@layout/view_coincidencias" />
     <!-- Accesos del Sprint 5, visibles según autor y estado de la publicación. -->
     <Button
         android:id="@+id/btnConsultarReporte"

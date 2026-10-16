@@ -17,6 +17,8 @@ import com.google.firebase.auth.FirebaseAuth
 /** One live detail screen for Inicio, Buscar and Reportes. */
 class ReporteDetalleActivity : BaseActivity() {
     private lateinit var model: ReportDetailViewModel
+    private lateinit var matches: MatchesController
+    private var matchesScrolled = false
     private val editor = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) model.edited()
     }
@@ -26,6 +28,8 @@ class ReporteDetalleActivity : BaseActivity() {
         if (FirebaseAuth.getInstance().currentUser == null) { finish(); return }
         setContentView(R.layout.activity_reporte_detalle)
         model = ViewModelProvider(this)[ReportDetailViewModel::class.java]
+        matchesScrolled = savedInstanceState?.getBoolean("matchesScrolled") ?: false
+        matches = MatchesController(this) { model.load() }
         findViewById<View>(R.id.detailBack).setOnClickListener { close() }
         findViewById<View>(R.id.detailRetry).setOnClickListener { model.load() }
         findViewById<View>(R.id.btnConsultarReporte).setOnClickListener {
@@ -72,6 +76,14 @@ class ReporteDetalleActivity : BaseActivity() {
             findViewById<View>(R.id.detailRetry).isEnabled = !state.loading && !state.saving
             findViewById<View>(R.id.detailBack).isEnabled = !state.saving
             findViewById<View>(R.id.detailContent).visibility = if (state.item != null) View.VISIBLE else View.GONE
+            matches.source(state.item, state.saving)
+            if (model.ownsActive && intent.getBooleanExtra("showMatches",false) && !matchesScrolled) {
+                matchesScrolled = true
+                findViewById<View>(R.id.matchesSection).post {
+                    findViewById<android.widget.ScrollView>(R.id.detailContent)
+                        .smoothScrollTo(0,findViewById<View>(R.id.matchesSection).top)
+                }
+            }
             state.item?.let { item ->
                 findViewById<TextView>(R.id.detalleNombre).text = item.title
                 findViewById<TextView>(R.id.detalleDescripcion).text = item.description
@@ -104,5 +116,9 @@ class ReporteDetalleActivity : BaseActivity() {
                 Snackbar.make(findViewById(android.R.id.content),message,Snackbar.LENGTH_LONG).show()
             }
         }
+    }
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("matchesScrolled",matchesScrolled)
+        super.onSaveInstanceState(outState)
     }
 }

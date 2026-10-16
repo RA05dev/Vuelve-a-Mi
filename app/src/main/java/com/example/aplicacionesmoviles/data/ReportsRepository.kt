@@ -5,7 +5,7 @@ import org.json.JSONObject
 import java.util.UUID
 
 data class ReportItem(val id: String, val title: String, val description: String, val type: String,
-    val status: String, val date: String, val createdAt: String, val photoPath: String, val station: String, val category: String)
+    val status: String, val date: String, val createdAt: String, val photoPath: String, val station: String, val category: String, val reviewDates: Boolean = false)
 data class ReportsPage(val items: List<ReportItem>, val total: Long)
 data class ReportDetail(val id: String, val author: String, val title: String, val description: String,
     val type: String, val status: String, val date: String, val revision: String, val photoPath: String,
@@ -20,6 +20,17 @@ class ReportsRepository(private val client: SupabaseClient = SupabaseClient()) {
             ReportItem(r.getString("id"),r.getString("titulo"),r.getString("descripcion"),r.getString("tipo"),
                 r.getString("estado"),r.getString("fecha_suceso"),r.getString("created_at"),r.getString("foto_path"),
                 r.getString("estacion_nombre"),r.getString("categoria_nombre"))
+        } }, if (rows.length() == 0) 0 else rows.getJSONObject(0).getLong("total"))
+    }
+    suspend fun matches(source: ReportDetail): ReportsPage {
+        val rows = JSONArray(client.json("POST", "/rest/v1/rpc/coincidencias_publicacion",
+            JSONObject().put("p_id", UUID.fromString(source.id).toString())))
+        return ReportsPage((0 until rows.length()).map { rows.getJSONObject(it).let { r ->
+            ReportItem(r.getString("id"),r.getString("titulo"),r.getString("descripcion"),r.getString("tipo"),
+                r.getString("estado"),r.getString("fecha_suceso"),r.getString("created_at"),r.getString("foto_path"),
+                r.getString("estacion_nombre"),r.getString("categoria_nombre"),
+                if (source.type == "PERDIDO") r.getString("fecha_suceso") < source.date
+                else source.date < r.getString("fecha_suceso"))
         } }, if (rows.length() == 0) 0 else rows.getJSONObject(0).getLong("total"))
     }
     suspend fun detail(id: String): ReportDetail {

@@ -19,6 +19,7 @@ class ReportesActivity : BaseActivity() {
     private lateinit var model: ReportsViewModel
     private var syncing = false
     private var rendered: List<ReportItem>? = null
+    private var renderedTab: String? = null
     private val images = mutableListOf<Job>()
     private val detailLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         model.refresh()
@@ -69,7 +70,7 @@ class ReportesActivity : BaseActivity() {
                 isEnabled = !state.loading && !state.loadingMore
                 setText(if (state.loadingMore) R.string.search_loading_more else R.string.search_more)
             }
-            if (rendered != state.items) renderCards(state.items)
+            if (rendered != state.items || renderedTab != state.tab) { renderedTab = state.tab; renderCards(state.items) }
         }
     }
     private fun renderCards(items: List<ReportItem>) {
@@ -86,6 +87,13 @@ class ReportesActivity : BaseActivity() {
                 setBackgroundResource(if (item.type == "PERDIDO") R.drawable.bg_pill_red else R.drawable.bg_pill_green)
             }
             card.findViewById<TextView>(R.id.txtFechaCategoria).text = getString(R.string.reports_card_meta,item.category,reportDate(item.date),getString(reportStatusLabel(item.status)))
+            card.findViewById<View>(R.id.cardMatches).apply {
+                visibility = if (renderedTab == "MIAS" && item.status == "ACTIVA") View.VISIBLE else View.GONE
+                setOnClickListener {
+                    detailLauncher.launch(Intent(this@ReportesActivity,ReporteDetalleActivity::class.java)
+                        .putExtra("publicationId",item.id).putExtra("showMatches",true))
+                }
+            }
             val image = card.findViewById<ImageView>(R.id.imgObjeto)
             images += lifecycleScope.launch {
                 try { model.thumbnail(item.photoPath)?.let { image.setImageBitmap(it) } }
