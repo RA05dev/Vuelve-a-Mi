@@ -121,6 +121,7 @@ class MainActivity : AppCompatActivity() {
                 click(R.id.btnLogin) { model.submit("", text(R.id.etCorreo), text(R.id.etPassword)) }
                 click(R.id.btnRegister) { model.submit(text(R.id.etNombre), text(R.id.etCorreo), text(R.id.etPassword), text(R.id.etTelefono)) }
                 click(R.id.btnRecuperar) { model.recover(text(R.id.etCorreoRecuperar)) }
+                click(R.id.btnAyuda) { startActivity(Intent(this, AyudaActivity::class.java)) }
                 click(R.id.btnEditarPerfil) { model.navigate(AccountScreen.EDIT) }
                 click(R.id.btnLogout) { model.logout() }
                 click(R.id.txtVerificacion) {

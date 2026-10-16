@@ -8,7 +8,7 @@ Actualizada al cierre del Sprint 4 por acuerdo del usuario.
 | 2. Inicio y publicación | Home, crear Perdí/Encontré, fotografías, Supabase, publicaciones recientes, filtros rápidos y navegación inferior. Estados borrador y activa. | Cierre funcional aprobado por el usuario. |
 | 3. Búsqueda avanzada | Sección Buscar: texto, categoría, estación, tipo, fecha desde, limpiar filtros, resultados y lista/mapa. Estaciones con coordenadas. | Cierre funcional aprobado por el usuario; versión 0.3.0. |
 | 4. Reportes y gestión | Todos, Perdidos, Encontrados, Mis publicaciones, detalle, editar y retirar publicaciones propias. | Cierre funcional aprobado por el usuario; versión 0.4.0. |
-| 5. Comunicación y experiencia | Mensajería informativa, protocolo, Ayuda, accesibilidad y consistencia visual. Drawer ya eliminado. | En desarrollo: mensajería con texto libre, bloqueo y reporte validada funcionalmente por el usuario; Ayuda/accesibilidad pendientes. |
+| 5. Comunicación y experiencia | Mensajería informativa, protocolo, Ayuda, accesibilidad y consistencia visual. Drawer ya eliminado. | En desarrollo: mensajería con texto libre, bloqueo y reporte validada funcionalmente por el usuario; Ayuda adaptada del proyecto anterior, pendiente de validación; accesibilidad pendiente. |
 | 6. Recuperación e integración | Marcar Recuperado y listado Recuperados, coincidencias, FCM y pruebas integrales. | Planificado. |
 
 El mapa se desarrolla en Sprint 3 y se reutiliza; Reportes no vuelve a implementarlo. Ayuda y accesibilidad se desarrollan en Sprint 5 y se validan en Sprint 6. Las HU01–HU10 mantienen sus identificadores aunque una historia se complete mediante varios incrementos.

@@ -12,6 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VuelveAMi">
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="${MAPS_API_KEY}" />
+        <activity android:name=".ui.AyudaActivity" android:exported="false" />
         <activity android:name=".ui.MensajesActivity" android:exported="false" />
         <activity android:name=".ui.ChatInformativoActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />

@@ -57,6 +57,6 @@ La bandeja pagina de 30 en 30 con Actualizar y Cargar más. El chat carga los ú
 
 ## Resto del Sprint 5
 
-Ayuda (cómo funciona, protocolo, seguridad y preguntas frecuentes), accesibilidad desde Perfil y revisión de contraste/consistencia. No se cierra el Sprint 5 con este incremento. Quedan fuera coincidencias, recuperación confirmada y notificaciones del Sprint 6.
+Ayuda adaptada del proyecto anterior, pendiente de validación (ver sprint-5-ayuda.md); accesibilidad desde Perfil y revisión de contraste/consistencia pendientes. No se cierra el Sprint 5 con este incremento. Quedan fuera coincidencias, recuperación confirmada y notificaciones del Sprint 6.
 
 Referencias: https://supabase.com/docs/guides/database/postgres/row-level-security y https://supabase.com/docs/guides/database/functions.

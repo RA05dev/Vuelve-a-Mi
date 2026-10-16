@@ -232,7 +232,7 @@
                 android:layout_height="wrap_content"
                 android:backgroundTint="#32CD32"
                 android:minHeight="48dp"
-                android:text="Ayuda y Protocolos"
+                android:text="@string/help_title"
                 android:textColor="#153015"
                 android:layout_margin="8dp"/>
             <Button
