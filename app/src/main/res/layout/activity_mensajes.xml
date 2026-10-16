@@ -3,26 +3,30 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#1A1A1A"
+    android:background="@color/app_background"
     android:orientation="vertical"
     android:padding="16dp">
     <Button
         android:id="@+id/inboxBack"
         android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:text="@string/messages_back" />
+        android:layout_height="wrap_content"
+        android:text="@string/messages_back"
+        style="@style/Widget.VuelveAMi.Button.Text"
+        android:minHeight="48dp" />
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/messages_title"
-        android:textColor="#FFFFFF"
-        android:textSize="24sp"
+        android:textColor="@color/app_text_primary"
+        android:textSize="@dimen/text_display"
         android:textStyle="bold" />
     <Button
         android:id="@+id/inboxRefresh"
         android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:text="@string/messages_refresh" />
+        android:layout_height="wrap_content"
+        android:text="@string/messages_refresh"
+        style="@style/Widget.VuelveAMi.Button.Primary"
+        android:minHeight="48dp" />
     <ProgressBar
         android:id="@+id/inboxProgress"
         android:layout_width="32dp"
@@ -33,7 +37,7 @@
         android:id="@+id/inboxStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#DDDDDD"
+        android:textColor="@color/app_text_secondary"
         android:accessibilityLiveRegion="polite" />
     <ScrollView
         android:layout_width="match_parent"
@@ -51,9 +55,11 @@
             <Button
                 android:id="@+id/inboxMore"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
                 android:text="@string/messages_more"
-                android:visibility="gone" />
+                android:visibility="gone"
+                style="@style/Widget.VuelveAMi.Button.Primary"
+                android:minHeight="48dp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

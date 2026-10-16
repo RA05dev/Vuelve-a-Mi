@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colores por función. Las pantallas referencian estos nombres, no tonos literales. -->
+    <color name="app_background">#F5F5F5</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="app_surface_variant">#EAEAEA</color>
+    <color name="app_input_background">#F2F2F2</color>
+    <color name="app_text_primary">#202020</color>
+    <color name="app_text_secondary">#555555</color>
+    <color name="app_text_hint">#666666</color>
+    <color name="app_primary">#32CD32</color>
+    <color name="app_on_primary">#153015</color>
+    <color name="app_primary_variant">#4CAF50</color>
+    <color name="app_accent_text">#237F2C</color>
+    <color name="app_outline">#BBBBBB</color>
+    <color name="app_error_text">#A52720</color>
+    <color name="app_warning_text">#735500</color>
+    <color name="app_info_text">#1255A3</color>
+    <color name="app_warning_container">#FFF0C2</color>
+    <color name="app_error_container">#FFEAE7</color>
+    <color name="app_info_container">#E4EEFF</color>
+    <color name="app_emphasis_surface">#EDFAED</color>
+    <color name="app_chip_selected">#32CD32</color>
+    <color name="app_text_disabled">#66786C</color>
+    <color name="app_map_lost">#C62828</color>
+    <color name="app_map_found">#176B32</color>
+    <color name="app_map_both">#1255A3</color>
+    <color name="app_header_start">#2E7D32</color>
+    <color name="app_header_end">#4CAF50</color>
+    <color name="app_on_header">#FFFFFF</color>
+    <color name="app_on_hero">#FFFFFF</color>
+    <color name="app_hero_link">#32CD32</color>
+    <color name="app_hero_scrim">#B3000000</color>
+    <color name="app_danger">#A52720</color>
+    <color name="app_lost">#A82222</color>
+    <color name="app_found">#4CAF50</color>
+    <color name="app_on_status">#FFFFFF</color>
+    <color name="app_transparent">#00000000</color>
+    <color name="app_vector_mask">#FFFFFF</color>
+</resources>

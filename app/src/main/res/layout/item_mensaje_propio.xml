@@ -13,13 +13,13 @@
         android:id="@+id/messageMeta"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="#81C784"
-        android:textSize="12sp" />
+        android:textColor="@color/app_accent_text"
+        android:textSize="@dimen/text_caption" />
     <TextView
         android:id="@+id/messageBody"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:textColor="#FFFFFF"
-        android:textSize="15sp" />
+        android:textColor="@color/app_text_primary"
+        android:textSize="@dimen/text_body_large" />
 </LinearLayout>
