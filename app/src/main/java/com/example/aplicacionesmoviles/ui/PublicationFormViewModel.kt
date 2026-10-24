@@ -14,6 +14,7 @@ import com.example.aplicacionesmoviles.data.PublicationInput
 import com.example.aplicacionesmoviles.data.PublicationOption
 import com.example.aplicacionesmoviles.data.PublicationRepository
 import com.example.aplicacionesmoviles.data.SupabaseException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -29,10 +30,14 @@ data class PublicationFormState(
     val photo: Bitmap? = null, val date: String = "", val message: Int? = null, val published: Boolean = false,
 )
 
-class PublicationFormViewModel(private val saved: SavedStateHandle) : ViewModel() {
+// Keep the SavedStateHandle-only constructor used by Android's ViewModelProvider.
+class PublicationFormViewModel @JvmOverloads constructor(
+    private val saved: SavedStateHandle,
+    private val repo: PublicationRepository = PublicationRepository(),
+    private val imageDispatcher: CoroutineDispatcher = Dispatchers.Default,
+) : ViewModel() {
     val type: String = saved.get<String>("tipo")?.takeIf { it in listOf("PERDIDO", "ENCONTRADO") } ?: "PERDIDO"
     private val draftId = saved.get<String>("draftId") ?: UUID.randomUUID().toString().also { saved["draftId"] = it }
-    private val repo = PublicationRepository()
     private var jpeg: ByteArray? = null
     private val mutable = MutableLiveData(PublicationFormState(date = saved.get<String>("fecha") ?: SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())))
     val state: LiveData<PublicationFormState> = mutable
@@ -71,7 +76,7 @@ class PublicationFormViewModel(private val saved: SavedStateHandle) : ViewModel(
         viewModelScope.launch {
             try {
                 val bytes = PublicationImageProcessor.jpeg(resolver, uri)
-                val preview = withContext(Dispatchers.Default) { PublicationImageProcessor.thumbnail(bytes) }
+                val preview = withContext(imageDispatcher) { PublicationImageProcessor.thumbnail(bytes) }
                 check(preview != null)
                 jpeg = bytes
                 mutable.value = current.copy(photo = preview)
