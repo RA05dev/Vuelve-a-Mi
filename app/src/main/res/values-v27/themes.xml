@@ -1,0 +1,6 @@
+<resources>
+    <!-- Atributos disponibles desde esta versión de Android. -->
+    <style name="Theme.VuelveAMi" parent="BaseTheme.VuelveAMi">
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+    </style>
+</resources>

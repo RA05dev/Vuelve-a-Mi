@@ -1,6 +1,6 @@
 <resources>
     <!-- Sigue el modo del teléfono hasta incorporar preferencias de accesibilidad. -->
-    <style name="Theme.VuelveAMi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="BaseTheme.VuelveAMi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/app_primary</item>
         <item name="colorPrimaryVariant">@color/app_primary_variant</item>
         <item name="colorOnPrimary">@color/app_on_primary</item>
@@ -23,12 +23,11 @@
         <item name="android:statusBarColor">@color/app_background</item>
         <item name="android:navigationBarColor">@color/app_background</item>
         <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
-        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
-        <item name="android:forceDarkAllowed">false</item>
         <item name="materialButtonStyle">@style/Widget.VuelveAMi.Button.Primary</item>
         <item name="buttonStyle">@style/Widget.VuelveAMi.Button.Primary</item>
         <item name="editTextStyle">@style/Widget.VuelveAMi.Input</item>
         <item name="textAppearanceBody1">@style/TextAppearance.VuelveAMi.Body</item>
         <item name="textAppearanceBody2">@style/TextAppearance.VuelveAMi.Caption</item>
     </style>
+    <style name="Theme.VuelveAMi" parent="BaseTheme.VuelveAMi" />
 </resources>
