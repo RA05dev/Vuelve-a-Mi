@@ -51,11 +51,7 @@ class SearchViewModel(private val saved: SavedStateHandle) : ViewModel() {
             try {
                 val catalogs = repo.catalogs()
                 check(catalogs.categories.isNotEmpty() && catalogs.stations.isNotEmpty())
-                val filters = current.filters.copy(
-                    category = current.filters.category.takeIf { id -> catalogs.categories.any { it.id == id } }.orEmpty(),
-                    station = current.filters.station.takeIf { id -> catalogs.stations.any { it.id == id } }.orEmpty(),
-                    type = current.filters.type.takeIf { it == "PERDIDO" || it == "ENCONTRADO" }.orEmpty(),
-                )
+                val filters = SearchFilterRules.normalize(current.filters, catalogs)
                 mutable.value = current.copy(catalogs = catalogs, catalogLoading = false)
                 edit(filters)
                 apply()
@@ -68,7 +64,7 @@ class SearchViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private fun query(requested: SearchFilters, updateDraft: Boolean) {
         if (current.catalogLoading || current.catalogs.stations.isEmpty()) return
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
-        val filters = requested.copy(text = requested.text.trim())
+        val filters = SearchFilterRules.normalize(requested, current.catalogs)
         if (updateDraft) edit(filters)
         val version = ++generation
         queryJob?.cancel(); mapJob?.cancel(); moreJob?.cancel()

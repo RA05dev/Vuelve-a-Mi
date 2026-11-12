@@ -19,19 +19,18 @@ class ReportsViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private var generation = 0
     init { refresh() }
     fun selectScope(scope: String) {
-        if (scope !in listOf("COMUNIDAD","MIAS") || scope == current.scope) return
+        if (!ReportFilterRules.validScope(scope) || scope == current.scope) return
         // A new scope always opens its active publications; the type filter is preserved.
         saved["reportsScope"] = scope; saved["reportsStatus"] = "ACTIVA"
         mutable.value = current.copy(scope = scope, status = "ACTIVA"); refresh()
     }
     fun selectStatus(status: String) {
-        if (status !in listOf("ACTIVA","RECUPERADA","RETIRADA") ||
-            (status == "RETIRADA" && current.scope != "MIAS") || status == current.status) return
+        if (!ReportFilterRules.validStatus(current.scope,status) || status == current.status) return
         saved["reportsStatus"] = status
         mutable.value = current.copy(status = status); refresh()
     }
     fun selectType(type: String) {
-        if (type !in listOf("TODOS","PERDIDO","ENCONTRADO") || type == current.type) return
+        if (!ReportFilterRules.validType(type) || type == current.type) return
         saved["reportsType"] = type
         mutable.value = current.copy(type = type); refresh()
     }

@@ -29,8 +29,7 @@ class ReportsRepository(private val client: SupabaseClient = SupabaseClient()) {
             ReportItem(r.getString("id"),r.getString("titulo"),r.getString("descripcion"),r.getString("tipo"),
                 r.getString("estado"),r.getString("fecha_suceso"),r.getString("created_at"),r.getString("foto_path"),
                 r.getString("estacion_nombre"),r.getString("categoria_nombre"),
-                if (source.type == "PERDIDO") r.getString("fecha_suceso") < source.date
-                else source.date < r.getString("fecha_suceso"))
+                MatchRules.reviewDates(source.type,source.date,r.getString("fecha_suceso")))
         } }, if (rows.length() == 0) 0 else rows.getJSONObject(0).getLong("total"))
     }
     suspend fun detail(id: String): ReportDetail {

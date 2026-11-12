@@ -93,10 +93,10 @@ class ChatViewModel(private val saved: SavedStateHandle) : ViewModel() {
         }
     }
     fun send() {
-        if (busy || current.error || current.conversation?.status != "ACTIVA" || current.conversation?.blocked == true) return
+        if (busy || current.error || !MessageRules.canSend(current.conversation)) return
         val conversation = current.conversation ?: return
-        val text = current.draft.trim()
-        if (text.length !in 1..500) { mutable.value = current.copy(notice = R.string.chat_text_invalid); return }
+        val text = MessageRules.normalized(current.draft)
+        if (text == null) { mutable.value = current.copy(notice = R.string.chat_text_invalid); return }
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
         // An uncertain network result retries the same UUID instead of creating duplicate messages.
         val messageId = if (saved.get<String>("pendingText") == text) saved.get<String>("pendingMessage") else null
