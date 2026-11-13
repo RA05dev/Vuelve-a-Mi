@@ -65,14 +65,14 @@ class EditPublicationViewModel(private val saved: SavedStateHandle) : ViewModel(
     }
     fun save() {
         if (current.loading || current.saving || !current.loaded || current.done) return
-        val formatter = SimpleDateFormat("yyyy-MM-dd",Locale.US).apply { isLenient = false }
-        val validDate = runCatching { formatter.parse(current.date) }.getOrNull()
-        val invalid = when {
-            title.trim().length !in 3..100 -> R.string.pub_error_title
-            description.trim().length !in 10..1500 -> R.string.pub_error_description
-            current.categories.none { it.id == category } || current.stations.none { it.id == station } -> R.string.pub_error_options
-            validDate == null || current.date > formatter.format(Date()) -> R.string.reports_date_invalid
-            else -> null
+        val today = SimpleDateFormat("yyyy-MM-dd",Locale.US).format(Date())
+        val invalid = when (PublicationEditRules.validate(title,description,category,station,
+            current.categories.mapTo(mutableSetOf()) { it.id },current.stations.mapTo(mutableSetOf()) { it.id },current.date,today)) {
+            EditValidationError.TITLE -> R.string.pub_error_title
+            EditValidationError.DESCRIPTION -> R.string.pub_error_description
+            EditValidationError.OPTIONS -> R.string.pub_error_options
+            EditValidationError.DATE -> R.string.reports_date_invalid
+            null -> null
         }
         if (invalid != null) { mutable.value = current.copy(message = invalid); return }
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return

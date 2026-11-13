@@ -17,7 +17,7 @@ class ReportDetailViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val mutable = MutableLiveData(ReportDetailState(changed = saved["changed"] ?: false))
     val state: LiveData<ReportDetailState> = mutable
     private val current get() = mutable.value!!
-    val ownsActive get() = current.item?.let { it.author == FirebaseAuth.getInstance().currentUser?.uid && it.status == "ACTIVA" } == true
+    val ownsActive get() = ReportStateRules.canRecover(current.item,FirebaseAuth.getInstance().currentUser?.uid)
     init { load() }
     fun messageShown() { mutable.value = current.copy(message = null) }
     fun edited() { saved["changed"] = true; mutable.value = current.copy(changed = true); load() }
