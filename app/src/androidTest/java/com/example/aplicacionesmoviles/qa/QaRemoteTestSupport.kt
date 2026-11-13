@@ -20,6 +20,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Before
 import java.io.ByteArrayOutputStream
 import java.net.HttpURLConnection
+import java.net.SocketTimeoutException
 import java.net.URL
 import java.text.SimpleDateFormat
 import java.util.*
@@ -107,14 +108,35 @@ abstract class QaRemoteTestSupport {
         account.client.json("POST","/rest/v1/publicaciones",JSONObject()
             .put("id",value.id).put("autor_uid",account.uid).put("tipo",value.type).put("titulo",value.title)
             .put("descripcion",value.description).put("categoria_id",value.categoryId).put("estacion_id",value.stationId)
-            .put("fecha_suceso",value.date).put("estado","BORRADOR"))
+            // La API no concede INSERT sobre `estado`: PostgreSQL debe aplicar el valor predeterminado BORRADOR.
+            .put("fecha_suceso",value.date))
         return value
     }
 
-    protected suspend fun raw(account: QaAccount?,method: String,path: String,body: JSONObject? = null): HttpResult = withContext(Dispatchers.IO) {
+    /**
+     * Una operación protegida puede responder con un error 4xx o esconder el recurso mediante 2xx + [].
+     * Nunca acepta una respuesta exitosa con filas, porque eso revelaría o modificaría el objeto ajeno.
+     */
+    protected fun assertDeniedOrEmpty(operation: String,result: HttpResult) {
+        if(result.status in 400..499) return
+        assertTrue("$operation devolvió un estado inesperado: ${result.status}",result.status in 200..299)
+        val rows=try { JSONArray(result.body) }
+        catch(_: Exception) {
+            fail("$operation no fue denegada y tampoco devolvió una lista vacía (HTTP ${result.status})")
+            return
+        }
+        assertEquals("$operation expuso o modificó un registro ajeno",0,rows.length())
+    }
+
+    protected suspend fun raw(
+        account: QaAccount?,method: String,path: String,body: JSONObject? = null,
+        diagnosticLabel: String = "$method $path",
+    ): HttpResult = withContext(Dispatchers.IO) {
         val connection = URL(BuildConfig.SUPABASE_URL + path).openConnection() as HttpURLConnection
+        val started=System.nanoTime()
         try {
-            connection.requestMethod=method; connection.connectTimeout=15000; connection.readTimeout=30000
+            // Las funciones remotas pueden tener arranque en frío; un timeout sigue siendo fallo, pero 60 s evita falsos negativos.
+            connection.requestMethod=method; connection.connectTimeout=15000; connection.readTimeout=60000
             connection.setRequestProperty("apikey",BuildConfig.SUPABASE_KEY)
             account?.auth?.currentUser?.getIdToken(false)?.await()?.token?.let { connection.setRequestProperty("Authorization","Bearer $it") }
             if (body != null) {
@@ -124,6 +146,9 @@ abstract class QaRemoteTestSupport {
             val status=connection.responseCode
             val stream=if(status in 200..299) connection.inputStream else connection.errorStream
             HttpResult(status,stream?.bufferedReader()?.use { it.readText() }.orEmpty())
+        } catch(e: SocketTimeoutException) {
+            val elapsed=(System.nanoTime()-started)/1_000_000
+            throw AssertionError("Timeout remoto tras ${elapsed} ms en $diagnosticLabel ($method $path)",e)
         } finally { connection.disconnect() }
     }
 

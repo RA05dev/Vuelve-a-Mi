@@ -22,10 +22,11 @@ class Sprint6IntegrationTest : QaRemoteTestSupport() {
     @Test fun I62_sprint6_coincidenciasFiltranUsuariosCategoriaYFecha(): Unit = runBlocking {
         val a=account("i62-a"); val b=account("i62-b")
         val catalogs=a.publications.catalogs(); val category=catalogs.categories.first().id; val station=catalogs.stations.first().id.toInt()
-        val lost=publish(a,input(a,"PERDIDO","$campaign mochila",category,station,date()))
-        val match=publish(b,input(b,"ENCONTRADO","$campaign mochila encontrada",category,station,date(1)))
+        // Todos los sucesos deben estar en el pasado: el backend rechaza fechas futuras.
+        val lost=publish(a,input(a,"PERDIDO","$campaign mochila",category,station,date(-2)))
+        val match=publish(b,input(b,"ENCONTRADO","$campaign mochila encontrada",category,station,date(-1)))
         val otherCategory=catalogs.categories.getOrNull(1)?.id ?: category
-        val excluded=publish(b,input(b,"ENCONTRADO","$campaign candidato excluido",otherCategory,station,date(6)))
+        val excluded=publish(b,input(b,"ENCONTRADO","$campaign candidato excluido",otherCategory,station,date(-8)))
         val results=a.reports.matches(detail(a,lost.id)).items
         assertTrue(results.any { it.id==match.id })
         assertFalse(results.any { it.id==excluded.id })

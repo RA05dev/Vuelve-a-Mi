@@ -15,8 +15,8 @@ class Sprint6SecurityTest : QaRemoteTestSupport() {
     @Test fun SEG61_sprint6_otroUsuarioNoMarcaRecuperada(): Unit = runBlocking {
         val attacker=account("seg61-a"); val owner=account("seg61-b"); val value=publish(owner); val item=detail(owner,value.id)
         val response=raw(attacker,"POST","/rest/v1/rpc/recuperar_publicacion",JSONObject()
-            .put("p_id",item.id).put("p_revision",item.revision))
-        assertTrue(response.status in 400..499)
+            .put("p_id",item.id).put("p_revision",item.revision),"recuperación por usuario ajeno")
+        assertDeniedOrEmpty("La recuperación ajena",response)
         assertEquals("ACTIVA",detail(owner,value.id).status)
     }
 
@@ -24,7 +24,7 @@ class Sprint6SecurityTest : QaRemoteTestSupport() {
         val owner=account("seg62-a"); val candidateOwner=account("seg62-b")
         val catalogs=owner.publications.catalogs(); val category=catalogs.categories.first().id; val station=catalogs.stations.first().id.toInt()
         val source=publish(owner,input(owner,"PERDIDO","$campaign fuente",category,station,date()))
-        val candidate=publish(candidateOwner,input(candidateOwner,"ENCONTRADO","$campaign candidato",category,station,date(1)))
+        val candidate=publish(candidateOwner,input(candidateOwner,"ENCONTRADO","$campaign candidato",category,station,date(-1)))
         val response=raw(owner,"POST","/rest/v1/rpc/coincidencias_publicacion",JSONObject().put("p_id",source.id))
         assertEquals(200,response.status)
         val rows=JSONArray(response.body); val row=(0 until rows.length()).map { rows.getJSONObject(it) }.single { it.getString("id")==candidate.id }

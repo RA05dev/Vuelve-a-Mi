@@ -19,7 +19,9 @@ class Sprint3IntegrationTest : QaRemoteTestSupport() {
         val filters=SearchFilters(campaign,category,station.toString(),"PERDIDO",date(-2))
         val page=a.search.page(filters)
         assertTrue(page.items.map { it.id }.containsAll(listOf(first.id,second.id)))
-        val cursor=page.items.first { it.id==first.id || it.id==second.id }
+        // La aplicación solicita la página siguiente desde el último elemento ya mostrado.
+        // Usar un elemento intermedio volvería a incluir registros que ya estaban en esta página.
+        val cursor=page.items.last()
         val next=a.search.page(filters,cursor)
         assertFalse(next.items.any { it.id==cursor.id })
         assertEquals((page.items+next.items).size,(page.items+next.items).distinctBy { it.id }.size)

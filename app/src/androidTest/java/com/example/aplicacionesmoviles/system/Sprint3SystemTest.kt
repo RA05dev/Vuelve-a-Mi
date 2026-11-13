@@ -19,11 +19,14 @@ import org.junit.runner.RunWith
 class Sprint3SystemTest : QaSystemTestSupport() {
     @Test fun S31_sprint3_buscaConFiltrosYAbreResultado(): Unit = runBlocking {
         val value=publish(primary,input(primary,"PERDIDO","$campaign resultado filtrado"))
-        launch<BusquedaAvanzadaActivity>(Intent(context,BusquedaAvanzadaActivity::class.java).putExtra("textoInicial",campaign))
-        waitFor(allOf(withText(value.title),isDisplayed()))
+        launch<BusquedaAvanzadaActivity>(Intent(context,BusquedaAvanzadaActivity::class.java))
+        waitFor(allOf(withId(R.id.btnAplicarFiltros),isEnabled()))
+        onView(withId(R.id.etBusquedaTitulo)).perform(scrollTo(),replaceText(campaign),closeSoftKeyboard())
+        onView(withId(R.id.btnAplicarFiltros)).perform(scrollTo(),click())
+        waitFor(withText(value.title))
         onView(withId(R.id.rbPerdido)).perform(click())
         onView(withId(R.id.btnAplicarFiltros)).perform(scrollTo(),click())
-        waitFor(allOf(withText(value.title),isDisplayed()))
+        waitFor(withText(value.title))
         onView(withText(value.title)).perform(scrollTo(),click())
         waitFor(allOf(withId(R.id.detalleNombre),withText(value.title),isDisplayed()))
         capture("S31_busqueda_filtrada_detalle")
@@ -31,12 +34,16 @@ class Sprint3SystemTest : QaSystemTestSupport() {
 
     @Test fun S32_sprint3_cambiaEntreListaYMapa(): Unit = runBlocking {
         val value=publish(primary,input(primary,"ENCONTRADO","$campaign resultado mapa"))
-        launch<BusquedaAvanzadaActivity>(Intent(context,BusquedaAvanzadaActivity::class.java).putExtra("textoInicial",campaign))
-        waitFor(allOf(withText(value.title),isDisplayed()))
+        launch<BusquedaAvanzadaActivity>(Intent(context,BusquedaAvanzadaActivity::class.java))
+        waitFor(allOf(withId(R.id.btnAplicarFiltros),isEnabled()))
+        onView(withId(R.id.etBusquedaTitulo)).perform(scrollTo(),replaceText(campaign),closeSoftKeyboard())
+        onView(withId(R.id.btnAplicarFiltros)).perform(scrollTo(),click())
+        waitFor(withText(value.title))
         onView(withId(R.id.searchMapMode)).perform(scrollTo(),click())
-        onView(withId(R.id.searchMapPanel)).check(matches(isDisplayed()))
+        onView(withId(R.id.searchMapPanel)).perform(scrollTo()).check(matches(isDisplayed()))
         capture("S32_modo_mapa")
         onView(withId(R.id.searchListMode)).perform(scrollTo(),click())
+        waitFor(withText(value.title))
         onView(withText(value.title)).perform(scrollTo(),click())
         waitFor(allOf(withId(R.id.detalleNombre),withText(value.title),isDisplayed()))
     }

@@ -23,7 +23,8 @@ class Sprint5SystemTest : QaSystemTestSupport() {
     @Test fun S51_sprint5_enviaMensajeDesdeDetalle(): Unit = runBlocking {
         val author=account("s51-author"); val publication=publish(author,input(author,"ENCONTRADO","$campaign chat"))
         launch<ReporteDetalleActivity>(Intent(context,ReporteDetalleActivity::class.java).putExtra("publicationId",publication.id))
-        waitFor(allOf(withId(R.id.btnConsultarReporte),isDisplayed())); onView(withId(R.id.btnConsultarReporte)).perform(scrollTo(),click())
+        waitFor(allOf(withId(R.id.detalleNombre),withText(publication.title),isDisplayed()))
+        onView(withId(R.id.btnConsultarReporte)).perform(scrollTo(),click())
         waitFor(allOf(withId(R.id.chatInput),isDisplayed()))
         val message="Consulta QA ${campaign.takeLast(6)}"
         onView(withId(R.id.chatInput)).perform(replaceText(message),closeSoftKeyboard())
@@ -36,7 +37,8 @@ class Sprint5SystemTest : QaSystemTestSupport() {
         onView(withId(R.id.accThemeDark)).perform(scrollTo(),click())
         onView(withId(R.id.accTextLarge)).perform(scrollTo(),click())
         onView(withId(R.id.btnGuardarAccesibilidad)).perform(scrollTo(),click())
-        waitFor(allOf(withText(R.string.acc_saved),isDisplayed()))
+        waitFor(withText(R.string.acc_saved))
+        onView(withText(R.string.acc_saved)).perform(scrollTo())
         onView(withId(R.id.accThemeDark)).check(matches(isChecked()))
         onView(withId(R.id.accTextLarge)).check(matches(isChecked()))
         assertEquals("DARK",AccessibilityPreferences.theme(context)); assertEquals("LARGE",AccessibilityPreferences.text(context))
