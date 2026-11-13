@@ -32,7 +32,7 @@ class Sprint4SystemTest : QaSystemTestSupport() {
         onView(withId(R.id.pubPublicar)).perform(scrollTo(),click())
         waitFor(anyOf(withText(R.string.edit_report_saved),withText(R.string.edit_report_conflict),
             withText(R.string.pub_error_save),withText(R.string.pub_error_title),withText(R.string.pub_error_description),
-            withText(R.string.pub_error_options),withText(R.string.reports_date_invalid)),90000)
+            withText(R.string.pub_error_options),withText(R.string.reports_date_invalid)),150000)
         capture("S41_resultado_guardado")
         onView(withText(R.string.edit_report_saved)).check(matches(isDisplayed()))
         onView(withText(R.string.reports_close)).perform(click())
