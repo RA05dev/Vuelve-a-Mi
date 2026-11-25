@@ -213,6 +213,7 @@ class BusquedaAvanzadaActivity : BaseActivity() {
             view.getMapAsync { map ->
                 if (isDestroyed || isFinishing) return@getMapAsync
                 googleMap = map
+                map.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(-12.08326, -76.99), 10.5f))
                 map.uiSettings.isZoomControlsEnabled = true
                 map.uiSettings.isMapToolbarEnabled = false
                 map.uiSettings.isMyLocationButtonEnabled = false
@@ -244,6 +245,9 @@ class BusquedaAvanzadaActivity : BaseActivity() {
         if (mapKey == key) return
         mapKey = key
         map.clear()
+        TrainMapLayer.draw(map, state.catalogs.stations, state.groups.filter {
+            it.latitude != null && it.longitude != null
+        }.map { it.stationId }.toSet(), resources.displayMetrics.density)
         val points: MutableList<LatLng> = mutableListOf<LatLng>()
         for (group in state.groups) {
             val lat = group.latitude ?: continue; val lon = group.longitude ?: continue
@@ -252,7 +256,9 @@ class BusquedaAvanzadaActivity : BaseActivity() {
             val hue = when { group.lost > 0 && group.found > 0 -> BitmapDescriptorFactory.HUE_AZURE; group.lost > 0 -> BitmapDescriptorFactory.HUE_RED; else -> BitmapDescriptorFactory.HUE_GREEN }
             map.addMarker(MarkerOptions().position(point).title(group.station)
                 .snippet(getString(R.string.search_group_count, group.total, group.lost, group.found))
-                .icon(BitmapDescriptorFactory.defaultMarker(hue)))?.tag = group
+                .icon(TrainMapLayer.labeledIcon(group.station,
+                    android.graphics.Color.HSVToColor(floatArrayOf(hue, 0.85f, 0.65f)), resources.displayMetrics.density))
+                .anchor(0.5f, 1f).zIndex(2f))?.tag = group
         }
         if (points.isEmpty()) {
             val selected = state.catalogs.stations.filter { state.applied.station.isEmpty() || it.id == state.applied.station }

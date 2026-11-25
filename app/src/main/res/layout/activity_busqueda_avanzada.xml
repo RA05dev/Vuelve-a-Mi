@@ -402,6 +402,7 @@
                         android:layout_height="360dp">
                         <com.google.android.gms.maps.MapView
                             android:id="@+id/searchMapView"
+                            app:cameraTargetLat="-12.08326" app:cameraTargetLng="-76.99" app:cameraZoom="10.5"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent" />
                     </com.example.aplicacionesmoviles.ui.MapTouchFrameLayout>

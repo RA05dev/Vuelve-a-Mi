@@ -149,10 +149,11 @@ class Sprint2SystemTest {
         esperar(allOf(withId(R.id.pubNombre), isEnabled()))
         onView(withId(R.id.pubNombre)).perform(scrollTo(), replaceText(title), closeSoftKeyboard())
         onView(withId(R.id.pubDescripcion)).perform(scrollTo(), replaceText("Objeto ficticio para prueba de sistema automatizada."), closeSoftKeyboard())
-        for (id in listOf(R.id.pubCategoria, R.id.pubEstacion)) {
-            onView(withId(id)).perform(scrollTo(), click())
-            onData(anything()).atPosition(1).perform(click())
-        }
+        onView(withId(R.id.pubCategoria)).perform(scrollTo(), click())
+        onData(anything()).atPosition(1).perform(click())
+        onView(withId(R.id.pubEstacion)).perform(scrollTo(), click(), replaceText("Villa El Salvador"))
+        onView(withText("Villa El Salvador")).inRoot(androidx.test.espresso.matcher.RootMatchers.isPlatformPopup()).perform(click())
+        onView(withId(R.id.pubEstacion)).perform(closeSoftKeyboard())
         onView(withId(R.id.pubSeleccionarImagen)).perform(scrollTo(), click())
         esperar(allOf(withId(R.id.pubPublicar), isEnabled()))
         onView(withId(R.id.pubProtocolo)).perform(scrollTo(), click())

@@ -28,6 +28,7 @@ data class PublicationFormState(
     val loading: Boolean = false, val saving: Boolean = false, val processingPhoto: Boolean = false,
     val categories: List<PublicationOption> = emptyList(), val stations: List<PublicationOption> = emptyList(),
     val photo: Bitmap? = null, val date: String = "", val message: Int? = null, val published: Boolean = false,
+    val mapStations: List<com.example.aplicacionesmoviles.data.SearchStation> = emptyList(),
 )
 
 // Keep the SavedStateHandle-only constructor used by Android's ViewModelProvider.
@@ -64,7 +65,7 @@ class PublicationFormViewModel @JvmOverloads constructor(
                     mutable.value = current.copy(message = R.string.pub_empty_catalogs)
                     return@launch
                 }
-                mutable.value = current.copy(categories = catalogs.categories, stations = catalogs.stations)
+                mutable.value = current.copy(categories = catalogs.categories, stations = catalogs.stations, mapStations = catalogs.mapStations)
             } catch (e: CancellationException) { throw e }
             catch (e: Exception) { mutable.value = current.copy(message = failure(e)) }
             finally { mutable.value = current.copy(loading = false) }

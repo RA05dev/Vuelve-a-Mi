@@ -26,6 +26,7 @@ import java.util.Locale
 class PublicarActivity : BaseActivity() {
     private lateinit var model: PublicationFormViewModel
     private var confirmationShown = false
+    private lateinit var stationSelector: PublicationStationSelector
     private val picker = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) model.selectPhoto(contentResolver, uri)
     }
@@ -39,9 +40,8 @@ class PublicarActivity : BaseActivity() {
         model = ViewModelProvider(this)[PublicationFormViewModel::class.java]
         setContentView(if (model.type == "ENCONTRADO") R.layout.activity_encontre else R.layout.activity_perdi)
         val category = findViewById<Spinner>(R.id.pubCategoria)
-        val station = findViewById<Spinner>(R.id.pubEstacion)
+        stationSelector = PublicationStationSelector(this, savedInstanceState?.getBundle("publicationMap")) { model.stationId = it }
         var boundCategories: List<PublicationOption>? = null
-        var boundStations: List<PublicationOption>? = null
         fun bindOptions(spinner: Spinner, options: List<PublicationOption>, selected: String, onSelect: (String) -> Unit) {
             val rows = listOf(PublicationOption("", getString(R.string.pub_select_option))) + options
             spinner.onItemSelectedListener = null
@@ -80,11 +80,9 @@ class PublicarActivity : BaseActivity() {
                 boundCategories = state.categories
                 bindOptions(category, state.categories, model.categoryId) { model.categoryId = it }
             }
-            if (boundStations != state.stations && state.stations.isNotEmpty()) {
-                boundStations = state.stations
-                bindOptions(station, state.stations, model.stationId) { model.stationId = it }
-            }
+            stationSelector.bind(state.stations, state.mapStations, model.stationId)
             enable(findViewById(android.R.id.content), !model.busy && !state.published)
+            stationSelector.setEnabled(!model.busy && !state.published)
             findViewById<View>(R.id.pubVolver).isEnabled = !state.saving
             findViewById<View>(R.id.pubProgress).visibility = if (model.busy) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.pubFecha).text = state.date.split('-').reversed().joinToString("/")
@@ -108,4 +106,9 @@ class PublicarActivity : BaseActivity() {
             }
         }
     }
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBundle("publicationMap", stationSelector.saveState())
+        super.onSaveInstanceState(outState)
+    }
+    override fun onLowMemory() { super.onLowMemory(); stationSelector.onLowMemory() }
 }

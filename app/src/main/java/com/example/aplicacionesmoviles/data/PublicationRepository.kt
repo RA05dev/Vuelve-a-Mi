@@ -6,7 +6,7 @@ import java.net.URLEncoder
 
 // The database remains the source of truth for both catalogs.
 data class PublicationOption(val id: String, val name: String) { override fun toString() = name }
-data class PublicationCatalogs(val categories: List<PublicationOption>, val stations: List<PublicationOption>)
+data class PublicationCatalogs(val categories: List<PublicationOption>, val stations: List<PublicationOption>, val mapStations: List<SearchStation> = emptyList())
 data class PublicationInput(val id: String, val type: String, val title: String, val description: String, val categoryId: String, val stationId: Int, val date: String)
 data class PublicationRecord(val id: String, val title: String, val description: String, val station: String, val type: String, val createdAt: String, val photoPath: String)
 
@@ -15,9 +15,16 @@ class PublicationRepository(private val client: SupabaseClient = SupabaseClient(
         fun options(raw: String) = JSONArray(raw).let { rows -> (0 until rows.length()).map { index ->
             val row = rows.getJSONObject(index); PublicationOption(row.get("id").toString(), row.getString("nombre"))
         } }
+        val stationRows = JSONArray(client.json("GET", "/rest/v1/estaciones?select=id,nombre,latitud,longitud&order=orden"))
+        val mapStations = (0 until stationRows.length()).map { index ->
+            val row = stationRows.getJSONObject(index)
+            SearchStation(row.get("id").toString(), row.getString("nombre"),
+                if (row.isNull("latitud")) null else row.getDouble("latitud"),
+                if (row.isNull("longitud")) null else row.getDouble("longitud"))
+        }
         return PublicationCatalogs(
             options(client.json("GET", "/rest/v1/categorias?activo=eq.true&select=id,nombre&order=nombre")),
-            options(client.json("GET", "/rest/v1/estaciones?select=id,nombre&order=orden")),
+            mapStations.map { PublicationOption(it.id, it.name) }, mapStations,
         )
     }
 
