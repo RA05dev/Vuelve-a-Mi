@@ -76,15 +76,35 @@
         android:background="@drawable/bg_capsule_input"
         android:layout_marginBottom="16dp"
         android:minHeight="54dp">
-        <Spinner
+        <com.example.aplicacionesmoviles.ui.StationAutoCompleteTextView
             android:id="@+id/pubEstacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:backgroundTint="@color/app_text_secondary"
             android:paddingHorizontal="16dp"
-            android:popupBackground="@color/app_surface"
+            android:dropDownSelector="@android:drawable/list_selector_background"
+            android:completionThreshold="1"
+            android:inputType="textCapWords"
+            android:singleLine="true"
+            android:saveEnabled="false"
+            android:hint="@string/station_search_hint"
+            android:drawableEnd="@drawable/ic_station_dropdown"
+            android:drawablePadding="8dp"
+            android:textColor="@color/app_text_primary"
+            android:textColorHint="@color/app_text_hint"
+            android:textSize="@dimen/text_body_large"
             android:minHeight="54dp" />
     </FrameLayout>
+
+    <com.example.aplicacionesmoviles.ui.MapTouchFrameLayout
+        android:id="@+id/pubStationMapHost" android:layout_width="match_parent" android:layout_height="280dp">
+        <com.google.android.gms.maps.MapView android:id="@+id/pubStationMap"
+            app:cameraTargetLat="-12.08326" app:cameraTargetLng="-76.99" app:cameraZoom="10.5"
+            android:layout_width="match_parent" android:layout_height="match_parent" />
+    </com.example.aplicacionesmoviles.ui.MapTouchFrameLayout>
+    <TextView android:id="@+id/pubStationMapStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:layout_marginBottom="16dp"
+        android:textColor="@color/app_text_secondary" android:accessibilityLiveRegion="polite" />
 
     <TextView
         android:layout_width="wrap_content"
