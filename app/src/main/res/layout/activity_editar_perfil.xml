@@ -37,8 +37,8 @@
                 android:layout_height="110dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/foto_perfil"
-                app:cornerSize="55dp"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.LargeComponent"
+                android:contentDescription="@string/cambiar_foto"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.Circle"
                 app:strokeColor="@color/app_accent_text"
                 app:strokeWidth="2dp" />
             <TextView

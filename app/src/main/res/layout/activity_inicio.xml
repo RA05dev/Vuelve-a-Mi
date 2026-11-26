@@ -38,12 +38,11 @@
                 android:clickable="true"
                 android:contentDescription="@string/home_abrir_perfil"
                 android:focusable="true"
-                android:padding="2dp"
+                android:scaleType="centerCrop"
                 android:src="@drawable/foto_perfil"
-                app:cornerSize="27.5dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.LargeComponent"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.Circle"
                 app:strokeColor="@color/app_outline"
                 app:strokeWidth="2dp" />
             <TextView
@@ -75,10 +74,12 @@
                 android:layout_width="@dimen/touch_target"
                 android:layout_height="@dimen/touch_target"
                 android:layout_marginTop="8dp"
-                android:background="@android:color/transparent"
+                android:background="@drawable/bg_header_action"
+                android:elevation="2dp"
                 android:contentDescription="@string/linea1_info_tren"
                 android:scaleType="fitCenter"
-                android:src="@drawable/servicio"
+                android:padding="12dp"
+                android:src="@drawable/ic_header_train"
                 app:layout_constraintStart_toStartOf="@id/btnPerfil"
                 app:layout_constraintTop_toBottomOf="@id/homeIdentityBottom" />
             <TextView
@@ -105,12 +106,13 @@
                 android:layout_marginEnd="8dp"
                 android:src="@drawable/ic_messages"
                 android:padding="12dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:background="@drawable/bg_header_action"
+                android:elevation="2dp"
                 android:contentDescription="@string/messages_title"
                 app:layout_constraintEnd_toStartOf="@id/imgNoti"
                 app:layout_constraintTop_toTopOf="@id/btnServicio"
                 app:layout_constraintBottom_toBottomOf="@id/btnServicio" />
-            <ImageView
+            <androidx.appcompat.widget.AppCompatImageButton
                 android:id="@+id/imgNoti"
                 android:layout_width="@dimen/touch_target"
                 android:layout_height="@dimen/touch_target"
@@ -118,7 +120,11 @@
                 android:clickable="true"
                 android:contentDescription="@string/notificaciones"
                 android:focusable="true"
-                android:src="@drawable/notificaciones"
+                android:background="@drawable/bg_header_action"
+                android:elevation="2dp"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_header_bell"
                 app:layout_constraintBottom_toBottomOf="@id/btnServicio"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@id/btnServicio" />
@@ -137,30 +143,72 @@
                 app:barrierMargin="16dp"
                 app:constraint_referenced_ids="btnServicio,txtInfoTren,btnMensajes,imgNoti" />
             <!-- Acciones de publicación -->
-            <Button
-                android:id="@+id/btnPerdi"
+            <TextView
+                android:id="@+id/homeActionsTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:text="@string/lo_perdi"
-                app:layout_constraintEnd_toStartOf="@id/btnEncontre"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/headerBg"
-                style="@style/Widget.VuelveAMi.Button.Lost"
-                android:textSize="@dimen/text_title_small"
-                android:minHeight="80dp" />
-            <Button
-                android:id="@+id/btnEncontre"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:text="@string/lo_encontre"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:text="@string/home_actions_title"
+                android:textSize="@dimen/text_title"
+                android:textColor="@color/app_text_primary"
+                android:textStyle="bold"
+                android:accessibilityHeading="true"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/btnPerdi"
-                app:layout_constraintTop_toBottomOf="@id/headerBg"
-                style="@style/Widget.VuelveAMi.Button.Found"
-                android:textSize="@dimen/text_title_small"
-                android:minHeight="80dp" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/headerBg" />
+            <LinearLayout
+                android:id="@+id/homeActions"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:baselineAligned="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/homeActionsTitle">
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnPerdi"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:layout_marginEnd="6dp" android:clickable="true" android:focusable="true"
+                    android:contentDescription="@string/home_lost_action"
+                    app:cardCornerRadius="16dp" app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/app_lost_container"
+                    app:strokeColor="@color/app_outline" app:strokeWidth="1dp"
+                    app:rippleColor="@color/app_outline">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="96dp" android:padding="14dp" android:orientation="vertical"
+                        android:importantForAccessibility="noHideDescendants">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="@string/home_lost_title"
+                            android:textSize="@dimen/text_body_large" android:textStyle="bold" android:textColor="@color/app_text_primary" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp" android:text="@string/home_lost_subtitle"
+                            android:textSize="@dimen/text_body" android:textColor="@color/app_text_secondary" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnEncontre"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:layout_marginStart="6dp" android:clickable="true" android:focusable="true"
+                    android:contentDescription="@string/home_found_action"
+                    app:cardCornerRadius="16dp" app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/app_found_container"
+                    app:strokeColor="@color/app_outline" app:strokeWidth="1dp"
+                    app:rippleColor="@color/app_outline">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="96dp" android:padding="14dp" android:orientation="vertical"
+                        android:importantForAccessibility="noHideDescendants">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="@string/home_found_title"
+                            android:textSize="@dimen/text_body_large" android:textStyle="bold" android:textColor="@color/app_text_primary" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp" android:text="@string/home_found_subtitle"
+                            android:textSize="@dimen/text_body" android:textColor="@color/app_text_secondary" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
             <!-- Estación favorita -->
             <TextView
                 android:id="@+id/txtSeleccionEstacion"
@@ -175,7 +223,7 @@
                 android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnPerdi" />
+                app:layout_constraintTop_toBottomOf="@id/homeActions" />
             <TextView
                 android:id="@+id/txtAyudaEstacion"
                 android:layout_width="0dp"

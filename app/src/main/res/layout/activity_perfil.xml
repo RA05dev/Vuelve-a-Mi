@@ -22,10 +22,10 @@
                 android:id="@+id/imgPerfilGrande"
                 android:layout_width="120dp"
                 android:layout_height="120dp"
-                android:padding="4dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@string/cambiar_foto"
                 android:src="@drawable/foto_perfil"
-                app:cornerSize="60dp"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.LargeComponent"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.Circle"
                 app:strokeColor="@color/app_outline"
                 app:strokeWidth="3dp" />
             <TextView

@@ -4,6 +4,8 @@
     <color name="app_background">#F5F5F5</color>
     <color name="app_surface">#FFFFFF</color>
     <color name="app_surface_variant">#EAEAEA</color>
+    <color name="app_lost_container">#F1C9C4</color>
+    <color name="app_found_container">#C9E5D0</color>
     <color name="app_input_background">#F2F2F2</color>
     <color name="app_text_primary">#202020</color>
     <color name="app_text_secondary">#555555</color>

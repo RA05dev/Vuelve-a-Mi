@@ -1,4 +1,8 @@
 <resources>
+    <style name="ShapeAppearanceOverlay.VuelveAMi.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
     <style name="Widget.VuelveAMi.Button.Primary" parent="Widget.MaterialComponents.Button">
         <item name="backgroundTint">@color/button_primary_background</item>
         <item name="android:textColor">@color/button_primary_text</item>

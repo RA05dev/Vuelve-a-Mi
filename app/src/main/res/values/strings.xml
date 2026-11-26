@@ -1,5 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="home_actions_title">¿Qué deseas hacer?</string>
+    <string name="home_lost_title">Perdí un objeto</string>
+    <string name="home_lost_subtitle">Publica tu pérdida</string>
+    <string name="home_found_title">Encontré un objeto</string>
+    <string name="home_found_subtitle">Reporta un hallazgo</string>
+    <string name="home_lost_action">Perdí un objeto. Publica tu pérdida.</string>
+    <string name="home_found_action">Encontré un objeto. Reporta un hallazgo.</string>
 
 
     <!-- MENÚ   inicio- buscar reportes perfil-->
