@@ -55,20 +55,22 @@ class AccountViewModel : ViewModel() {
         if (current.busy) return
         val screen = current.screen
         if (screen in listOf(AccountScreen.REGISTER, AccountScreen.COMPLETE, AccountScreen.EDIT) && !AccountValidation.validName(name)) {
-            message("Escribe un nombre de entre 1 y 100 caracteres."); return
+            inlineMessage("Escribe un nombre de entre 1 y 100 caracteres."); return
         }
         if (screen == AccountScreen.LOGIN || screen == AccountScreen.REGISTER) {
-            if (!AccountValidation.validEmail(email)) { message("Revisa el correo electrónico."); return }
+            if (!AccountValidation.validEmail(email)) {
+                inlineMessage("El correo electrónico no tiene un formato válido o le falta el símbolo '@' (ej. usuario@dominio.com)."); return
+            }
             if (password.isEmpty() || (screen == AccountScreen.REGISTER && !AccountValidation.validPassword(password))) {
-                message("Escribe una contraseña de al menos 6 caracteres para registrarte."); return
+                inlineMessage("Escribe una contraseña de al menos 6 caracteres para registrarte."); return
             }
         }
         if (phone.length > 25 || !phone.matches(Regex("[+0-9 ()-]*"))) {
-            message("Revisa el teléfono; usa números y, si corresponde, el prefijo del país."); return
+            inlineMessage("Revisa el teléfono; usa números y, si corresponde, el prefijo del país."); return
         }
         if (screen == AccountScreen.EDIT && (oldPassword.isNotEmpty() || newPassword.isNotEmpty()) &&
             (oldPassword.isEmpty() || !AccountValidation.validPassword(newPassword))) {
-            message("Para cambiar la contraseña, escribe la actual y una nueva de al menos 6 caracteres."); return
+            inlineMessage("Para cambiar la contraseña, escribe la actual y una nueva de al menos 6 caracteres."); return
         }
         run {
             when (screen) {
@@ -81,7 +83,7 @@ class AccountViewModel : ViewModel() {
                     } catch (e: CancellationException) { throw e }
                     catch (e: Exception) { "No pudimos enviar la verificación. Puedes reintentarlo tocando el estado del correo en Perfil. " + errorMessage(e) }
                     loadProfile(name.trim(), phone.trim())
-                    message(listOf("Cuenta creada.", current.message, verificationMessage).filter { it.isNotBlank() }.joinToString(" "))
+                    popupMessage(listOf("Cuenta creada.", current.message, verificationMessage).filter { it.isNotBlank() }.joinToString(" "))
                 }
                 AccountScreen.LOGIN -> { repo.login(email.trim(), password); loadProfile() }
                 AccountScreen.COMPLETE -> { loadProfile(name.trim(), phone.trim()) }
@@ -91,9 +93,10 @@ class AccountViewModel : ViewModel() {
                     if (newPassword.isNotEmpty()) {
                         try { repo.changePassword(oldPassword, newPassword) }
                         catch (e: CancellationException) { throw e }
-                        catch (e: Exception) { message("Nombre y teléfono guardados. No se cambió la contraseña: " + errorMessage(e)); return@run }
+                        catch (e: Exception) { inlineMessage("Nombre y teléfono guardados. No se cambió la contraseña: " + errorMessage(e)); return@run }
                     }
-                    mutable.value = current.copy(screen = AccountScreen.PROFILE, message = "Perfil actualizado.")
+                    mutable.value = current.copy(screen = AccountScreen.PROFILE)
+                    popupMessage("Perfil actualizado.")
                 }
                 else -> Unit
             }
@@ -115,18 +118,19 @@ class AccountViewModel : ViewModel() {
                 val bytes = repo.avatar()
                 mutable.value = current.copy(avatar = bytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) })
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { message("Perfil cargado. No pudimos cargar tu foto; vuelve a iniciar sesión para reintentar.") }
+            catch (e: Exception) { inlineMessage("Perfil cargado. No pudimos cargar tu foto; vuelve a iniciar sesión para reintentar.") }
         }
     }
     fun deleteAccount(password: String) {
         if (current.busy) return
-        if (password.isEmpty()) { message("Escribe tu contraseña para confirmar la eliminación."); return }
+        if (password.isEmpty()) { inlineMessage("Escribe tu contraseña para confirmar la eliminación."); return }
         run {
             try {
                 repo.deleteAccount(password); profileReady = false
-                mutable.value = AccountState(message = "Cuenta eliminada.")
+                mutable.value = AccountState()
+                popupMessage("Cuenta eliminada.")
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { message("No se confirmó la eliminación. " + errorMessage(e) + " Puedes pulsar Eliminar cuenta para reintentar.") }
+            catch (e: Exception) { inlineMessage("No se confirmó la eliminación. " + errorMessage(e) + " Puedes pulsar Eliminar cuenta para reintentar.") }
         }
     }
     fun uploadAvatar(resolver: ContentResolver, uri: Uri) {
@@ -158,24 +162,25 @@ class AccountViewModel : ViewModel() {
                 finally { if (oriented !== bitmap) oriented.recycle(); bitmap.recycle() }
             }
             repo.avatar(bytes)
-            mutable.value = current.copy(avatar = BitmapFactory.decodeByteArray(bytes, 0, bytes.size), message = "Foto guardada.")
+            mutable.value = current.copy(avatar = BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
+            popupMessage("Foto guardada.")
         }
     }
     fun sendVerification() {
         if (current.busy || !repo.signedIn) return
         val elapsed = android.os.SystemClock.elapsedRealtime() - lastVerificationSent
         if (lastVerificationSent != 0L && elapsed < 60_000) {
-            message("Espera un minuto entre solicitudes de verificación y revisa tu bandeja de correo."); return
+            inlineMessage("Espera un minuto entre solicitudes de verificación y revisa tu bandeja de correo."); return
         }
         run {
             val verified = repo.refreshVerified()
             mutable.value = current.copy(verified = verified)
             if (verified) {
-                message("Tu correo ya está verificado.")
+                inlineMessage("Tu correo ya está verificado.")
             } else {
                 repo.sendVerification()
                 lastVerificationSent = android.os.SystemClock.elapsedRealtime()
-                message("Enlace de verificación enviado. Revisa tu correo y Spam; abre el enlace y vuelve a la app.")
+                popupMessage("Enlace de verificación enviado. Revisa tu correo y Spam; abre el enlace y vuelve a la app.")
             }
         }
     }
@@ -184,7 +189,7 @@ class AccountViewModel : ViewModel() {
         run {
             val verified = repo.refreshVerified()
             mutable.value = current.copy(verified = verified)
-            message(if (verified) "Correo verificado correctamente." else "Tu correo aún no está verificado. Abre el enlace recibido o solicita otro desde el estado del correo.")
+            inlineMessage(if (verified) "Correo verificado correctamente." else "Tu correo aún no está verificado. Abre el enlace recibido o solicita otro desde el estado del correo.")
         }
     }
     fun refreshVerification() {
@@ -197,7 +202,7 @@ class AccountViewModel : ViewModel() {
                 if (repo.signedIn && current.email == expectedEmail && !current.busy) {
                     val changed = !current.verified && verified
                     mutable.value = current.copy(verified = verified)
-                    if (changed) message("Correo verificado correctamente.")
+                    if (changed) popupMessage("Correo verificado correctamente.")
                 }
             } catch (e: CancellationException) { throw e }
             catch (_: Exception) { /* A background refresh must not replace an operation's result. */ }
@@ -206,16 +211,24 @@ class AccountViewModel : ViewModel() {
     }
     fun recover(email: String) {
         if (current.busy) return
-        if (!AccountValidation.validEmail(email)) { message("Escribe tu correo para recuperar la contraseña."); return }
-        run { repo.recover(email.trim()); message("Solicitud aceptada. Si ese correo tiene cuenta, Firebase enviará un enlace. Revisa Spam y correo no deseado; este aviso no confirma la entrega.") }
+        if (!AccountValidation.validEmail(email)) {
+            inlineMessage("El correo electrónico no tiene un formato válido o le falta el símbolo '@' (ej. usuario@dominio.com)."); return
+        }
+        run {
+            repo.recover(email.trim())
+            inlineMessage("Solicitud aceptada. Si ese correo tiene cuenta, Firebase enviará un enlace. Revisa Spam y correo no deseado; este aviso no confirma la entrega.")
+        }
     }
     fun logout() {
         if (current.busy) return
         repo.logout(); profileReady = false; lastVerificationSent = 0L; mutable.value = AccountState()
     }
-    private fun message(text: String) {
+    private fun inlineMessage(text: String) {
         mutable.value = current.copy(message = text)
-        if (!current.busy) mutableNotice.value = text
+    }
+    private fun popupMessage(text: String) {
+        mutable.value = current.copy(message = "")
+        mutableNotice.value = text
     }
     private fun run(block: suspend () -> Unit) {
         mutable.value = current.copy(busy = true, message = "")
@@ -236,7 +249,6 @@ class AccountViewModel : ViewModel() {
                 )
             } finally {
                 mutable.value = current.copy(busy = false)
-                current.message.takeIf { it.isNotBlank() }?.let { mutableNotice.value = it }
             }
         }
     }

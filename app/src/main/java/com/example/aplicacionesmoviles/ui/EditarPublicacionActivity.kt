@@ -10,7 +10,6 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.PublicationOption
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
 import java.text.SimpleDateFormat
@@ -70,8 +69,10 @@ class EditarPublicacionActivity : BaseActivity() {
             state.message?.let { model.messageShown(); Snackbar.make(findViewById(android.R.id.content),it,Snackbar.LENGTH_LONG).show() }
             if (state.done && !announced) {
                 announced = true; setResult(RESULT_OK)
-                MaterialAlertDialogBuilder(this).setTitle(R.string.edit_report_title).setMessage(R.string.edit_report_saved)
-                    .setPositiveButton(R.string.reports_close) { _, _ -> finish() }.setCancelable(false).show()
+                Snackbar.make(findViewById(android.R.id.content), R.string.edit_report_saved, Snackbar.LENGTH_LONG)
+                    .addCallback(object : Snackbar.Callback() {
+                        override fun onDismissed(transientBottomBar: Snackbar?, event: Int) { finish() }
+                    }).show()
             }
         }
     }

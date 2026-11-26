@@ -203,8 +203,7 @@ class MainActivity : BaseActivity() {
         model.notice.observe(this) { text ->
             if (text != null) {
                 model.noticeShown()
-                Snackbar.make(findViewById(android.R.id.content), text, Snackbar.LENGTH_INDEFINITE)
-                    .setAction("Entendido") { }.show()
+                Snackbar.make(findViewById(android.R.id.content), text, Snackbar.LENGTH_LONG).show()
             }
         }
     }

@@ -16,7 +16,6 @@ import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.PublicationOption
 import com.google.android.material.checkbox.MaterialCheckBox
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -99,8 +98,10 @@ class PublicarActivity : BaseActivity() {
             }
             if (state.published && !state.saving && !confirmationShown) {
                 confirmationShown = true
-                MaterialAlertDialogBuilder(this).setTitle(R.string.pub_saved_title).setMessage(R.string.pub_saved_message)
-                    .setPositiveButton(R.string.pub_back_home) { _, _ -> finishForm() }.setCancelable(false).show()
+                Snackbar.make(findViewById(android.R.id.content), R.string.pub_saved_message, Snackbar.LENGTH_LONG)
+                    .addCallback(object : Snackbar.Callback() {
+                        override fun onDismissed(transientBottomBar: Snackbar?, event: Int) { finishForm() }
+                    }).show()
             }
         }
     }
