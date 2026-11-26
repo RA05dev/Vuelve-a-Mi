@@ -25,7 +25,7 @@ object TrainMapLayer {
         stations.zipWithNext().forEach { (from, to) ->
             val a = position(from); val b = position(to)
             if (a != null && b != null) map.addPolyline(PolylineOptions().add(a, b)
-                .color(Color.rgb(35, 127, 44)).width(8f).zIndex(0f))
+                .color(Color.parseColor("#188038")).width(8f).zIndex(0f))
         }
         return stations.mapNotNull { station ->
             val point = position(station) ?: return@mapNotNull null
@@ -40,7 +40,7 @@ object TrainMapLayer {
 
     /** Pin con nombre permanente sobre transparencia, sin una tarjeta que oculte el mapa. */
     fun stationIcon(name: String, selected: Boolean, density: Float): BitmapDescriptor {
-        val color = if (selected) Color.rgb(18, 85, 163) else Color.rgb(35, 127, 44)
+        val color = if (selected) Color.parseColor("#1565C0") else Color.parseColor("#64748B")
         return labeledIcon(name, color, density)
     }
 

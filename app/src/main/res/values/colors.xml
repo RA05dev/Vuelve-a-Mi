@@ -25,8 +25,11 @@
     <color name="app_chip_selected">#32CD32</color>
     <color name="app_text_disabled">#66786C</color>
     <color name="app_map_lost">#C62828</color>
-    <color name="app_map_found">#176B32</color>
-    <color name="app_map_both">#1255A3</color>
+    <color name="app_map_found">#2E7D32</color>
+    <color name="app_map_both">#7B1FA2</color>
+    <color name="app_map_selected">#1565C0</color>
+    <color name="app_map_station">#64748B</color>
+    <color name="app_line1_route">#188038</color>
     <color name="app_header_start">#2E7D32</color>
     <color name="app_header_end">#4CAF50</color>
     <color name="app_on_header">#FFFFFF</color>
@@ -34,8 +37,9 @@
     <color name="app_hero_link">#32CD32</color>
     <color name="app_hero_scrim">#B3000000</color>
     <color name="app_danger">#A52720</color>
-    <color name="app_lost">#A82222</color>
-    <color name="app_found">#4CAF50</color>
+    <color name="app_lost">#C62828</color>
+    <color name="app_found">#2E7D32</color>
+    <color name="app_both">#7B1FA2</color>
     <color name="app_on_status">#FFFFFF</color>
     <color name="app_transparent">#00000000</color>
     <color name="app_vector_mask">#FFFFFF</color>
