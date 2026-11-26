@@ -253,11 +253,15 @@ class BusquedaAvanzadaActivity : BaseActivity() {
             val lat = group.latitude ?: continue; val lon = group.longitude ?: continue
             val point = LatLng(lat, lon)
             points.add(point)
-            val hue = when { group.lost > 0 && group.found > 0 -> BitmapDescriptorFactory.HUE_AZURE; group.lost > 0 -> BitmapDescriptorFactory.HUE_RED; else -> BitmapDescriptorFactory.HUE_GREEN }
+            val color = when {
+                group.lost > 0 && group.found > 0 -> android.graphics.Color.parseColor("#7B1FA2") // Ambos: Morado
+                group.lost > 0 -> android.graphics.Color.parseColor("#C62828") // Perdidos: Rojo
+                group.found > 0 -> android.graphics.Color.parseColor("#2E7D32") // Encontrados: Verde
+                else -> android.graphics.Color.parseColor("#64748B") // Estación sin publicaciones: Gris
+            }
             map.addMarker(MarkerOptions().position(point).title(group.station)
                 .snippet(getString(R.string.search_group_count, group.total, group.lost, group.found))
-                .icon(TrainMapLayer.labeledIcon(group.station,
-                    android.graphics.Color.HSVToColor(floatArrayOf(hue, 0.85f, 0.65f)), resources.displayMetrics.density))
+                .icon(TrainMapLayer.labeledIcon(group.station, color, resources.displayMetrics.density))
                 .anchor(0.5f, 1f).zIndex(2f))?.tag = group
         }
         if (points.isEmpty()) {

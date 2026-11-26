@@ -390,12 +390,6 @@
                     android:orientation="vertical"
                     android:visibility="gone"
                     tools:visibility="visible">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/search_map_help"
-                        android:textColor="@color/app_text_secondary"
-                        android:paddingBottom="8dp" />
                     <com.example.aplicacionesmoviles.ui.MapTouchFrameLayout
                         android:id="@+id/searchMapHost"
                         android:layout_width="match_parent"
