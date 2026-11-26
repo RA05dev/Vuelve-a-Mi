@@ -30,7 +30,7 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:importantForAccessibility="no"
-                    android:src="@android:drawable/ic_menu_agenda"
+                    android:src="@drawable/ic_header_reports"
                     app:tint="@color/app_on_header" />
 
                 <TextView

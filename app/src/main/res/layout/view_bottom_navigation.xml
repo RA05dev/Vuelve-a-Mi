@@ -29,7 +29,7 @@
         <ImageView
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:src="@android:drawable/ic_dialog_dialer"
+            android:src="@drawable/ic_nav_home"
             app:tint="@color/bottom_nav_text"
             android:duplicateParentState="true" />
         <TextView
@@ -55,7 +55,7 @@
         <ImageView
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:src="@android:drawable/ic_menu_search"
+            android:src="@drawable/ic_nav_search"
             app:tint="@color/bottom_nav_text"
             android:duplicateParentState="true" />
         <TextView
@@ -81,7 +81,7 @@
         <ImageView
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:src="@android:drawable/ic_menu_agenda"
+            android:src="@drawable/ic_nav_reports"
             app:tint="@color/bottom_nav_text"
             android:duplicateParentState="true" />
         <TextView
@@ -107,7 +107,7 @@
         <ImageView
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:src="@android:drawable/ic_menu_myplaces"
+            android:src="@drawable/ic_nav_profile"
             app:tint="@color/bottom_nav_text"
             android:duplicateParentState="true" />
         <TextView
