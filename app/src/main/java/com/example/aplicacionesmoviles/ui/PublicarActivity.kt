@@ -56,7 +56,6 @@ class PublicarActivity : BaseActivity() {
             if (view.isClickable || view is EditText || view is Spinner) view.isEnabled = value
             if (view is ViewGroup) for (i in 0 until view.childCount) enable(view.getChildAt(i), value)
         }
-        findViewById<View>(R.id.pubVolver).setOnClickListener { finishForm() }
         findViewById<View>(R.id.pubSeleccionarImagen).setOnClickListener { picker.launch("image/*") }
         findViewById<View>(R.id.pubRecargar).setOnClickListener { model.loadCatalogs() }
         findViewById<View>(R.id.pubFecha).setOnClickListener {
@@ -83,7 +82,6 @@ class PublicarActivity : BaseActivity() {
             stationSelector.bind(state.stations, state.mapStations, model.stationId)
             enable(findViewById(android.R.id.content), !model.busy && !state.published)
             stationSelector.setEnabled(!model.busy && !state.published)
-            findViewById<View>(R.id.pubVolver).isEnabled = !state.saving
             findViewById<View>(R.id.pubProgress).visibility = if (model.busy) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.pubFecha).text = state.date.split('-').reversed().joinToString("/")
             state.photo?.let { findViewById<ImageView>(R.id.pubPreview).setImageBitmap(it) }

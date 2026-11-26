@@ -14,7 +14,6 @@ class AyudaActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_ayuda)
-        findViewById<View>(R.id.helpBack).setOnClickListener { finish() }
         val list = findViewById<ExpandableListView>(R.id.elvAyuda)
         val header = layoutInflater.inflate(R.layout.header_ayuda,list,false)
         list.addHeaderView(header,null,false)

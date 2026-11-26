@@ -10,13 +10,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp">
-        <Button
-            android:id="@+id/pubVolver"
-            style="@style/Widget.VuelveAMi.Button.Text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/pub_back_home"
-            android:minHeight="48dp" />
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

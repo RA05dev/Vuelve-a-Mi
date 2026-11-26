@@ -30,7 +30,6 @@ class ReporteDetalleActivity : BaseActivity() {
         model = ViewModelProvider(this)[ReportDetailViewModel::class.java]
         matchesScrolled = savedInstanceState?.getBoolean("matchesScrolled") ?: false
         matches = MatchesController(this) { model.load() }
-        findViewById<View>(R.id.detailBack).setOnClickListener { close() }
         findViewById<View>(R.id.detailRetry).setOnClickListener { model.load() }
         findViewById<View>(R.id.btnConsultarReporte).setOnClickListener {
             model.state.value?.item?.let { item ->
@@ -74,7 +73,6 @@ class ReporteDetalleActivity : BaseActivity() {
                 text = label?.let { getString(it) }.orEmpty()
             }
             findViewById<View>(R.id.detailRetry).isEnabled = !state.loading && !state.saving
-            findViewById<View>(R.id.detailBack).isEnabled = !state.saving
             findViewById<View>(R.id.detailContent).visibility = if (state.item != null) View.VISIBLE else View.GONE
             matches.source(state.item, state.saving)
             if (model.ownsActive && intent.getBooleanExtra("showMatches",false) && !matchesScrolled) {

@@ -5,13 +5,6 @@
     android:layout_height="match_parent"
     android:background="@color/app_background"
     android:orientation="vertical">
-    <Button
-        android:id="@+id/detailBack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/reports_close"
-        style="@style/Widget.VuelveAMi.Button.Text"
-        android:minHeight="48dp" />
     <ProgressBar
         android:id="@+id/detailProgress"
         android:layout_width="32dp"

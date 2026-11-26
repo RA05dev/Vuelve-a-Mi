@@ -7,31 +7,17 @@
     android:orientation="vertical"
     android:padding="12dp">
     <!-- Cabecera y protocolo permanente -->
-    <LinearLayout
+    <TextView
+        android:id="@+id/chatTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-        <Button
-            android:id="@+id/chatBack"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/messages_back"
-            style="@style/Widget.VuelveAMi.Button.Text"
-            android:minHeight="48dp" />
-        <TextView
-            android:id="@+id/chatTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:text="@string/chat_title"
-            android:textColor="@color/app_text_primary"
-            android:textSize="@dimen/text_title_small"
-            android:textStyle="bold"
-            android:maxLines="2"
-            android:ellipsize="end" />
-    </LinearLayout>
+        android:gravity="center"
+        android:text="@string/chat_title"
+        android:textColor="@color/app_text_primary"
+        android:textSize="@dimen/text_title_small"
+        android:textStyle="bold"
+        android:maxLines="2"
+        android:ellipsize="end" />
     <TextView
         android:id="@+id/chatSafety"
         android:layout_width="match_parent"
@@ -85,6 +71,7 @@
         android:id="@+id/chatStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:textColor="@color/app_warning_text"
         android:accessibilityLiveRegion="polite" />
     <!-- Historial de mensajes -->
@@ -110,6 +97,7 @@
                 android:id="@+id/chatEmpty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
                 android:text="@string/chat_empty"
                 android:textColor="@color/app_text_secondary"
                 android:visibility="gone" />

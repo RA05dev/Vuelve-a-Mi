@@ -55,7 +55,6 @@ class ChatInformativoActivity : BaseActivity() {
                 }.setNegativeButton(R.string.reports_cancel,null).create()
             dialog.show()
         }
-        findViewById<View>(R.id.chatBack).setOnClickListener { finish() }
         findViewById<View>(R.id.chatRefresh).setOnClickListener { model.retry() }
         findViewById<View>(R.id.chatOlder).setOnClickListener { model.older() }
         findViewById<View>(R.id.chatSend).setOnClickListener { model.send() }

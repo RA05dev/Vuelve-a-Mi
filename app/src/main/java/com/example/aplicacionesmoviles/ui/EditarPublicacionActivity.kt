@@ -41,7 +41,6 @@ class EditarPublicacionActivity : BaseActivity() {
                 override fun onItemSelected(parent: AdapterView<*>?,view: View?,position: Int,id: Long) { action(all[position].id) }
             }
         }
-        findViewById<View>(R.id.pubVolver).setOnClickListener { close() }
         findViewById<View>(R.id.pubRecargar).setOnClickListener { bound = false; model.load() }
         findViewById<View>(R.id.pubPublicar).setOnClickListener { model.save() }
         findViewById<View>(R.id.pubFecha).setOnClickListener {
@@ -63,7 +62,6 @@ class EditarPublicacionActivity : BaseActivity() {
                 bound = true
             }
             enable(findViewById(android.R.id.content),state.loaded && !state.loading && !state.saving && !state.done)
-            findViewById<View>(R.id.pubVolver).isEnabled = !state.saving
             findViewById<View>(R.id.pubRecargar).apply { visibility = if (!state.loaded && !state.loading) View.VISIBLE else View.GONE; isEnabled = !state.loading && !state.saving }
             findViewById<View>(R.id.pubProgress).visibility = if (state.loading || state.saving) View.VISIBLE else View.GONE
             findViewById<TextView>(R.id.pubEstado).text = when { state.loading -> getString(R.string.detail_loading); state.saving -> getString(R.string.pub_saving); else -> "" }

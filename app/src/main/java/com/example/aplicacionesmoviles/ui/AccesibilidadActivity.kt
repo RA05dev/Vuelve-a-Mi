@@ -25,7 +25,6 @@ class AccesibilidadActivity : BaseActivity() {
         text = findViewById(R.id.accText)
         showChoices(savedInstanceState?.getString("themeDraft") ?: AccessibilityPreferences.theme(this),
             savedInstanceState?.getString("textDraft") ?: AccessibilityPreferences.text(this))
-        findViewById<View>(R.id.btnVolverAccesibilidad).setOnClickListener { finish() }
         theme.setOnCheckedChangeListener { _, _ -> updateStatus() }
         text.setOnCheckedChangeListener { _, _ -> updateStatus() }
         findViewById<View>(R.id.btnGuardarAccesibilidad).setOnClickListener { save(themeChoice(),textChoice()) }

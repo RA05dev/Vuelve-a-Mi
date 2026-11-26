@@ -18,7 +18,6 @@ class MensajesActivity : BaseActivity() {
         if (FirebaseAuth.getInstance().currentUser == null) { finish(); return }
         setContentView(R.layout.activity_mensajes)
         model = ViewModelProvider(this)[InboxViewModel::class.java]
-        findViewById<View>(R.id.inboxBack).setOnClickListener { finish() }
         findViewById<View>(R.id.inboxRefresh).setOnClickListener { model.refresh() }
         findViewById<View>(R.id.inboxMore).setOnClickListener { model.more() }
         model.state.observe(this) { state ->
