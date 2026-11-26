@@ -102,23 +102,42 @@ class AccountViewModel : ViewModel() {
             }
         }
     }
-    private suspend fun loadProfile(newName: String? = null, phone: String = "") {
-        repo.refreshVerified()
-        repo.authorize()
-        val stored = repo.profile() ?: newName?.let { repo.createProfile(it, phone) }
-        profileReady = stored != null
-        val destination = if (stored == null) AccountScreen.COMPLETE else AccountScreen.HOME
+    private fun loadProfile(newName: String? = null, phone: String = "") {
+        val initialName = newName ?: repo.suggestedName
+        val initialDestination = if (newName != null) AccountScreen.COMPLETE else AccountScreen.HOME
         mutable.value = AccountState(
-            screen = destination,
-            busy = true, name = stored?.name ?: repo.suggestedName, phone = stored?.phone ?: phone, email = repo.email, verified = repo.verified,
-            message = if (stored == null) "Tu cuenta está creada. Guarda tu nombre para completar el perfil." else "",
+            screen = initialDestination,
+            busy = false,
+            name = initialName,
+            phone = phone,
+            email = repo.email,
+            verified = repo.verified
         )
-        if (stored != null) {
-            try {
+
+        viewModelScope.launch(Dispatchers.IO) {
+            val stored = runCatching { repo.profile() ?: newName?.let { repo.createProfile(it, phone) } }.getOrNull()
+            profileReady = stored != null
+            withContext(Dispatchers.Main) {
+                if (repo.signedIn) {
+                    val dest = if (stored == null && initialName.isBlank()) AccountScreen.COMPLETE else AccountScreen.HOME
+                    mutable.value = current.copy(
+                        screen = dest,
+                        name = stored?.name ?: current.name,
+                        phone = stored?.phone ?: current.phone
+                    )
+                }
+            }
+            runCatching { repo.refreshVerified() }
+            runCatching { repo.authorize() }
+            runCatching {
                 val bytes = repo.avatar()
-                mutable.value = current.copy(avatar = bytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) })
-            } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { inlineMessage("Perfil cargado. No pudimos cargar tu foto; vuelve a iniciar sesión para reintentar.") }
+                val bmp = bytes?.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
+                withContext(Dispatchers.Main) {
+                    if (repo.signedIn) {
+                        mutable.value = current.copy(avatar = bmp)
+                    }
+                }
+            }
         }
     }
     fun deleteAccount(password: String) {
