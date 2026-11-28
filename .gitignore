@@ -18,3 +18,6 @@ service-account*.json
 node_modules/
 .supabase/
 supabase/.temp/
+
+# Local development notes; public setup documentation lives in README.md
+/docs/
