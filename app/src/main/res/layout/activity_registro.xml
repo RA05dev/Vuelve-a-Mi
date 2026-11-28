@@ -142,6 +142,9 @@
                     android:id="@+id/progress"
                     android:layout_width="32dp"
                     android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="8dp"
+                    android:indeterminate="true"
                     android:visibility="gone" />
                 <TextView
                     android:id="@+id/txtEstado"
