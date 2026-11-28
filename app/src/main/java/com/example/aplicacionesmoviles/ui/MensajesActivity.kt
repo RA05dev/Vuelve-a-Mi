@@ -20,7 +20,10 @@ class MensajesActivity : BaseActivity() {
         model = ViewModelProvider(this)[InboxViewModel::class.java]
         findViewById<View>(R.id.inboxRefresh).setOnClickListener { model.refresh() }
         findViewById<View>(R.id.inboxMore).setOnClickListener { model.more() }
+        val swipeRefresh = findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.inboxSwipeRefresh)
+        swipeRefresh.setOnRefreshListener { model.refresh() }
         model.state.observe(this) { state ->
+            swipeRefresh.isRefreshing = state.loading || state.moreLoading
             val showInboxProgress = state.loading || state.moreLoading
             findViewById<View>(R.id.inboxProgress).apply {
                 visibility = if (showInboxProgress) View.VISIBLE else View.GONE

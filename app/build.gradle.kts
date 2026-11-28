@@ -36,6 +36,7 @@ dependencies {
     // Same SDK used by the original project, compatible with this SDK 34 base.
     implementation("com.google.android.gms:play-services-maps:19.0.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.0")

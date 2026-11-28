@@ -68,6 +68,8 @@ class BusquedaAvanzadaActivity : BaseActivity() {
             query.requestFocus()
             (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(query, InputMethodManager.SHOW_IMPLICIT)
         }
+        val swipeRefresh = findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.searchSwipeRefresh)
+        swipeRefresh.setOnRefreshListener { model.apply() }
         findViewById<View>(R.id.navMisReportes).setOnClickListener {
             setResult(RESULT_OK, Intent().putExtra("destination", "reports")); finish()
         }
@@ -128,6 +130,8 @@ class BusquedaAvanzadaActivity : BaseActivity() {
         if (view.selectedItemPosition != index) view.setSelection(index)
     }
     private fun render(state: SearchState) {
+        val swipeRefresh = findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.searchSwipeRefresh)
+        swipeRefresh.isRefreshing = state.loading || state.catalogLoading
         syncing = true
         try {
             if (query.text.toString() != state.filters.text) { query.setText(state.filters.text); query.setSelection(query.length()) }

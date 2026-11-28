@@ -9,20 +9,24 @@
     android:layout_height="match_parent"
     android:background="@color/app_background"
     tools:context=".ui.MainActivity">
-    <ScrollView
-        android:id="@+id/mainScrollView"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/homeSwipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@id/navBarInferior"
-        android:background="@android:color/transparent"
-        android:fillViewport="true">
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/main"
+        android:layout_above="@id/navBarInferior">
+        <ScrollView
+            android:id="@+id/mainScrollView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-            <!-- Cabecera -->
-            <View
-                android:id="@+id/headerBg"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:fillViewport="true">
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <!-- Cabecera -->
+                <View
+                    android:id="@+id/headerBg"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 app:layout_constraintBottom_toBottomOf="@id/homeHeaderBottom"
@@ -390,6 +394,7 @@
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     <include
         layout="@layout/view_bottom_navigation" />
 </RelativeLayout>

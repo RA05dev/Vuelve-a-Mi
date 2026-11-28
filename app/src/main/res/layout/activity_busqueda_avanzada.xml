@@ -9,40 +9,44 @@
     android:focusableInTouchMode="true"
     android:background="@color/app_background"
     tools:context=".ui.BusquedaAvanzadaActivity">
-    <ScrollView
-        android:id="@+id/searchScroll"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/searchSwipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@id/navBarInferior"
-        android:fillViewport="true">
-        <LinearLayout
+        android:layout_above="@id/navBarInferior">
+        <ScrollView
+            android:id="@+id/searchScroll"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-            <!-- Cabecera del diseño original -->
+            android:layout_height="match_parent"
+            android:fillViewport="true">
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="96dp"
-                android:background="@drawable/bg_header_gradient"
-                android:gravity="center"
-                android:paddingHorizontal="16dp">
-                <ImageView
-                    android:id="@+id/imgTituloBusqueda"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_header_search"
-                    app:tint="@color/app_on_header" />
-                <TextView
-                    android:id="@+id/txtTituloBusqueda"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/search_title"
-                    android:textSize="@dimen/text_title"
-                    android:textStyle="bold"
-                    android:textColor="@color/app_on_header" />
-            </LinearLayout>
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <!-- Cabecera del diseño original -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="96dp"
+                    android:background="@drawable/bg_header_gradient"
+                    android:gravity="center"
+                    android:paddingHorizontal="16dp">
+                    <ImageView
+                        android:id="@+id/imgTituloBusqueda"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_header_search"
+                        app:tint="@color/app_on_header" />
+                    <TextView
+                        android:id="@+id/txtTituloBusqueda"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/search_title"
+                        android:textSize="@dimen/text_title"
+                        android:textStyle="bold"
+                        android:textColor="@color/app_on_header" />
+                </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -420,6 +424,7 @@
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     <include
         layout="@layout/view_bottom_navigation" />
 </RelativeLayout>

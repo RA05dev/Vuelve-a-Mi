@@ -30,6 +30,9 @@ class HomeController(private val activity: MainActivity, private val model: Acco
     private val favorite = activity.findViewById<MaterialCheckBox>(R.id.checkMiEstacion)
     private val filters = activity.findViewById<ChipGroup>(R.id.homeFilterGroup)
     private val cards = activity.findViewById<LinearLayout>(R.id.homePublicationCards)
+    private val swipeRefresh = activity.findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.homeSwipeRefresh).apply {
+        setOnRefreshListener { feed.refresh() }
+    }
     private val loading get() = accountLoading || feedState.loading
     private var accountLoading = true
     private var feedState = PublicationsState()
@@ -121,6 +124,7 @@ class HomeController(private val activity: MainActivity, private val model: Acco
     }
 
     private fun renderPublications() {
+        swipeRefresh.isRefreshing = loading
         val showProgress = loading
         activity.findViewById<View>(R.id.homeProgress).apply {
             visibility = if (showProgress) View.VISIBLE else View.GONE

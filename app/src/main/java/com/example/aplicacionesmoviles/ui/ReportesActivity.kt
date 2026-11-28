@@ -38,6 +38,8 @@ class ReportesActivity : BaseActivity() {
         findViewById<View>(R.id.reportsRefresh).setOnClickListener { model.refresh() }
         findViewById<View>(R.id.reportsRetry).setOnClickListener { model.refresh() }
         findViewById<View>(R.id.reportsMore).setOnClickListener { model.more() }
+        val swipeRefresh = findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.reportsSwipeRefresh)
+        swipeRefresh.setOnRefreshListener { model.refresh() }
         findViewById<ChipGroup>(R.id.reportsScopes).setOnCheckedStateChangeListener { _, ids ->
             if (!syncing) model.selectScope(if (ids.firstOrNull() == R.id.reportsMine) "MIAS" else "COMUNIDAD")
         }
@@ -52,6 +54,7 @@ class ReportesActivity : BaseActivity() {
             })
         }
         model.state.observe(this) { state ->
+            swipeRefresh.isRefreshing = state.loading || state.loadingMore
             syncing = true
             val mine = state.scope == "MIAS"
             findViewById<ChipGroup>(R.id.reportsScopes).check(if (mine) R.id.reportsMine else R.id.reportsCommunity)

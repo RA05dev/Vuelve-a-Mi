@@ -35,27 +35,32 @@
         android:gravity="center"
         android:textColor="@color/app_text_secondary"
         android:accessibilityLiveRegion="polite" />
-    <ScrollView
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/inboxSwipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
-        <LinearLayout
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="match_parent">
             <LinearLayout
-                android:id="@+id/inboxItems"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" />
-            <Button
-                android:id="@+id/inboxMore"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/messages_more"
-                android:visibility="gone"
-                style="@style/Widget.VuelveAMi.Button.Primary"
-                android:minHeight="48dp" />
-        </LinearLayout>
-    </ScrollView>
+                android:orientation="vertical">
+                <LinearLayout
+                    android:id="@+id/inboxItems"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+                <Button
+                    android:id="@+id/inboxMore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/messages_more"
+                    android:visibility="gone"
+                    style="@style/Widget.VuelveAMi.Button.Primary"
+                    android:minHeight="48dp" />
+            </LinearLayout>
+        </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </LinearLayout>
