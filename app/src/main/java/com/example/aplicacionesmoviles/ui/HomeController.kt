@@ -121,7 +121,11 @@ class HomeController(private val activity: MainActivity, private val model: Acco
     }
 
     private fun renderPublications() {
-        activity.findViewById<View>(R.id.homeProgress).visibility = if (loading) View.VISIBLE else View.GONE
+        val showProgress = loading
+        activity.findViewById<View>(R.id.homeProgress).apply {
+            visibility = if (showProgress) View.VISIBLE else View.GONE
+            if (showProgress) startShimmerPulse() else stopShimmerPulse()
+        }
         activity.findViewById<View>(R.id.homeRetry).visibility = if (feedState.error && !loading) View.VISIBLE else View.GONE
         val publications = feedState.items
         val checked = filters.checkedChipId

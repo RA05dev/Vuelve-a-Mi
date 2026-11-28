@@ -21,7 +21,11 @@ class MensajesActivity : BaseActivity() {
         findViewById<View>(R.id.inboxRefresh).setOnClickListener { model.refresh() }
         findViewById<View>(R.id.inboxMore).setOnClickListener { model.more() }
         model.state.observe(this) { state ->
-            findViewById<View>(R.id.inboxProgress).visibility = if (state.loading || state.moreLoading) View.VISIBLE else View.GONE
+            val showInboxProgress = state.loading || state.moreLoading
+            findViewById<View>(R.id.inboxProgress).apply {
+                visibility = if (showInboxProgress) View.VISIBLE else View.GONE
+                if (showInboxProgress) startShimmerPulse() else stopShimmerPulse()
+            }
             findViewById<TextView>(R.id.inboxStatus).apply {
                 text = when { state.loading -> getString(R.string.messages_loading); state.error -> getString(R.string.messages_error); state.items.isEmpty() -> getString(R.string.messages_empty); else -> "" }
             }

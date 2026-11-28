@@ -152,7 +152,11 @@ class BusquedaAvanzadaActivity : BaseActivity() {
         findViewById<View>(R.id.searchPending).visibility = if (state.filters != state.applied) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.searchResultCount).text = if (state.catalogLoading || state.loading)
             getString(R.string.search_loading) else getString(R.string.search_count, state.total, state.items.size)
-        findViewById<View>(R.id.searchProgress).visibility = if (state.catalogLoading || state.loading || (state.mapView && state.mapLoading)) View.VISIBLE else View.GONE
+        val showSearchProgress = state.catalogLoading || state.loading || (state.mapView && state.mapLoading)
+        findViewById<View>(R.id.searchProgress).apply {
+            visibility = if (showSearchProgress) View.VISIBLE else View.GONE
+            if (showSearchProgress) startShimmerPulse() else stopShimmerPulse()
+        }
         findViewById<View>(R.id.btnAplicarFiltros).isEnabled = !state.catalogLoading && state.catalogs.stations.isNotEmpty()
         findViewById<TextView>(R.id.searchStatus).apply {
             val error = state.error || state.moreError

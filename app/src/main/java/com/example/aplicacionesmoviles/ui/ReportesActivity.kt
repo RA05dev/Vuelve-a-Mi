@@ -69,7 +69,11 @@ class ReportesActivity : BaseActivity() {
             findViewById<TextView>(R.id.reportsScopeHelp).setText(if (mine) R.string.reports_mine_help else R.string.reports_community_help)
             findViewById<View>(R.id.reportsWithdrawnHelp).visibility = if (state.status == "RETIRADA") View.VISIBLE else View.GONE
             findViewById<View>(R.id.reportsRecoveredHelp).visibility = if (state.status == "RECUPERADA") View.VISIBLE else View.GONE
-            findViewById<View>(R.id.reportsProgress).visibility = if (state.loading || state.loadingMore) View.VISIBLE else View.GONE
+            val showReportsProgress = state.loading || state.loadingMore
+            findViewById<View>(R.id.reportsProgress).apply {
+                visibility = if (showReportsProgress) View.VISIBLE else View.GONE
+                if (showReportsProgress) startShimmerPulse() else stopShimmerPulse()
+            }
             findViewById<TextView>(R.id.reportsCount).apply {
                 visibility = View.VISIBLE
                 text = if (state.loading) getString(R.string.reports_loading) else getString(R.string.reports_count,state.total,state.items.size)
