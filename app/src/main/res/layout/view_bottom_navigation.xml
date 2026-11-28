@@ -22,8 +22,9 @@
         android:foreground="?android:attr/selectableItemBackground"
         android:orientation="vertical">
         <View
-            android:layout_width="match_parent"
+            android:layout_width="36dp"
             android:layout_height="3dp"
+            android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_nav_top_line_shape"
             android:duplicateParentState="true" />
         <LinearLayout
@@ -58,8 +59,9 @@
         android:foreground="?android:attr/selectableItemBackground"
         android:orientation="vertical">
         <View
-            android:layout_width="match_parent"
+            android:layout_width="36dp"
             android:layout_height="3dp"
+            android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_nav_top_line_shape"
             android:duplicateParentState="true" />
         <LinearLayout
@@ -92,11 +94,11 @@
         android:clickable="true"
         android:focusable="true"
         android:foreground="?android:attr/selectableItemBackground"
-        android:gravity="center"
         android:orientation="vertical">
         <View
-            android:layout_width="match_parent"
+            android:layout_width="36dp"
             android:layout_height="3dp"
+            android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_nav_top_line_shape"
             android:duplicateParentState="true" />
         <LinearLayout
@@ -129,11 +131,11 @@
         android:clickable="true"
         android:focusable="true"
         android:foreground="?android:attr/selectableItemBackground"
-        android:gravity="center"
         android:orientation="vertical">
         <View
-            android:layout_width="match_parent"
+            android:layout_width="36dp"
             android:layout_height="3dp"
+            android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_nav_top_line_shape"
             android:duplicateParentState="true" />
         <LinearLayout
