@@ -43,11 +43,15 @@ object PublicationImageProcessor {
         } finally { if (image !== bitmap) image.recycle(); bitmap.recycle() }
     }
 
-    fun thumbnail(bytes: ByteArray): Bitmap? {
+    fun thumbnail(bytes: ByteArray): Bitmap? = decode(bytes, 400)
+
+    fun preview(bytes: ByteArray): Bitmap? = decode(bytes, 1600)
+
+    fun decode(bytes: ByteArray, maxSize: Int): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
         var sample = 1
-        while (bounds.outWidth / sample > 400 || bounds.outHeight / sample > 400) sample *= 2
+        while (bounds.outWidth / sample > maxSize || bounds.outHeight / sample > maxSize) sample *= 2
         return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
     }
 }

@@ -1,8 +1,10 @@
 package com.example.aplicacionesmoviles.ui
 
+import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
@@ -22,6 +24,7 @@ class ReporteDetalleActivity : BaseActivity() {
     private lateinit var matches: MatchesController
     private var matchesScrolled = false
     private var optionsSheet: BottomSheetDialog? = null
+    private var photoDialog: Dialog? = null
     private val editor = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) model.edited()
     }
@@ -37,6 +40,8 @@ class ReporteDetalleActivity : BaseActivity() {
 
         findViewById<View>(R.id.btnDetalleVolver).setOnClickListener { close() }
         findViewById<View>(R.id.btnDetalleOpciones).setOnClickListener { showOptionsSheet() }
+        findViewById<View>(R.id.detalleImagen).setOnClickListener { showFullPhoto() }
+        findViewById<View>(R.id.detalleAmpliarFoto).setOnClickListener { showFullPhoto() }
         findViewById<View>(R.id.detailRetry).setOnClickListener { model.load() }
         findViewById<View>(R.id.btnConsultarReporte).setOnClickListener {
             model.state.value?.item?.let { item ->
@@ -162,6 +167,8 @@ class ReporteDetalleActivity : BaseActivity() {
                 findViewById<ImageView>(R.id.detalleImagen).apply {
                     if (state.photo == null) setImageResource(R.drawable.min_logo) else setImageBitmap(state.photo)
                 }
+                findViewById<View>(R.id.detalleAmpliarFoto).visibility =
+                    if (state.photo != null) View.VISIBLE else View.GONE
             }
             state.message?.let { message ->
                 model.messageShown()
@@ -199,9 +206,28 @@ class ReporteDetalleActivity : BaseActivity() {
         sheet.show()
     }
 
+    private fun showFullPhoto() {
+        val state = model.state.value ?: return
+        val photo = state.photo ?: return
+        photoDialog?.dismiss()
+        val dialog = Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+        val view = layoutInflater.inflate(R.layout.dialog_foto_completa, null)
+        view.findViewById<ImageView>(R.id.imgFotoCompleta).setImageBitmap(photo)
+        view.findViewById<TextView>(R.id.txtTituloFotoCompleta).text = state.item?.title.orEmpty()
+        view.findViewById<View>(R.id.btnCerrarFoto).setOnClickListener { dialog.dismiss() }
+        view.findViewById<View>(R.id.fotoCompletaFondo).setOnClickListener { dialog.dismiss() }
+        dialog.setContentView(view)
+        dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+        dialog.setOnDismissListener { if (photoDialog === dialog) photoDialog = null }
+        photoDialog = dialog
+        dialog.show()
+    }
+
     override fun onStop() {
         optionsSheet?.dismiss()
         optionsSheet = null
+        photoDialog?.dismiss()
+        photoDialog = null
         super.onStop()
     }
 

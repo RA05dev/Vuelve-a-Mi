@@ -257,6 +257,7 @@
     <string name="reports_card_date_category">%1$s · %2$s</string>
     <string name="reports_card_date_category_status">%1$s · %2$s · %3$s</string>
     <string name="detail_title">Detalle de publicación</string>
+    <string name="detail_expand_photo">Ver fotografía completa</string>
     <string name="detail_options">Opciones</string>
     <string name="detail_options_title">Opciones del reporte</string>
     <string name="detail_edit_short">Editar datos</string>
