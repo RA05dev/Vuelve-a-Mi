@@ -5,80 +5,160 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="14dp"
+    android:layout_marginBottom="10dp"
+    android:foreground="?attr/selectableItemBackground"
     app:cardBackgroundColor="@color/app_surface"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="5dp"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp"
     app:strokeColor="@color/app_outline"
     app:strokeWidth="1dp">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="14dp">
-        <ImageView
+        android:gravity="center_vertical"
+        android:padding="10dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/imgObjeto"
-            android:layout_width="90dp"
-            android:layout_height="90dp"
-            android:layout_gravity="center_vertical"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
             android:background="@color/app_surface_variant"
             android:scaleType="centerCrop"
             android:src="@drawable/min_logo"
-            android:contentDescription="@string/home_foto_objeto" />
+            android:contentDescription="@string/home_foto_objeto"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.CardThumb" />
+
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginStart="14dp"
+            android:layout_marginStart="12dp"
             android:orientation="vertical">
-            <TextView
-                android:id="@+id/txtNombreObjeto"
-                android:layout_width="wrap_content"
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                tools:text="Mochila"
-                android:textColor="@color/app_text_primary"
-                android:textSize="@dimen/text_title_small"
-                android:textStyle="bold" />
+                android:orientation="horizontal"
+                android:gravity="top">
+
+                <TextView
+                    android:id="@+id/txtNombreObjeto"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    tools:text="Mochila escolar azul"
+                    android:textColor="@color/app_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtTipo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_pill_green"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    tools:text="Encontrado"
+                    android:textColor="@color/app_on_status"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/txtDescripcion"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:ellipsize="end"
-                android:maxLines="2"
+                android:maxLines="1"
                 tools:text="Descripción del objeto"
                 android:textColor="@color/app_text_secondary"
-                android:textSize="@dimen/text_body" />
-            <TextView
-                android:id="@+id/txtEstacion"
-                android:layout_width="wrap_content"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                tools:text="Estación"
-                android:textColor="@color/app_accent_text"
-                android:textSize="@dimen/text_caption"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/txtTipo"
-                android:layout_width="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_location_pin"
+                    app:tint="@color/app_accent_text"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/txtEstacion"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    tools:text="La Cultura"
+                    android:textColor="@color/app_accent_text"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rowFecha"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@color/app_found"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                tools:text="ENCONTRADO"
-                android:textColor="@color/app_on_status"
-                android:textSize="@dimen/text_caption"
-                android:textStyle="bold" />
+                android:layout_marginTop="2dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_calendar"
+                    app:tint="@color/app_text_secondary"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/txtFecha"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    tools:text="29/11/2026"
+                    android:textColor="@color/app_text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtFechaCategoria"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                tools:text="Mochilas y bolsos"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="12sp" />
+
             <TextView
                 android:id="@+id/matchDateWarning"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:text="@string/matches_date_warning"
                 android:textColor="@color/app_warning_text"
-                android:textSize="@dimen/text_body"
+                android:textSize="12sp"
                 android:visibility="gone" />
+
             <Button
                 android:id="@+id/cardMatches"
                 style="@style/Widget.VuelveAMi.Button.Text"
@@ -86,13 +166,6 @@
                 android:layout_height="wrap_content"
                 android:text="@string/matches_open"
                 android:visibility="gone" />
-            <TextView
-                android:id="@+id/txtFechaCategoria"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="@color/app_text_secondary"
-                android:textSize="@dimen/text_caption" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
