@@ -11,6 +11,43 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">16dp</item>
     </style>
+    <style name="ShapeAppearanceOverlay.VuelveAMi.PhotoPreview" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="Widget.VuelveAMi.TextInputLayout.Outlined" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundMode">outline</item>
+        <item name="boxBackgroundColor">@color/app_background</item>
+        <item name="boxStrokeColor">@color/input_outline_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">10dp</item>
+        <item name="boxCornerRadiusTopEnd">10dp</item>
+        <item name="boxCornerRadiusBottomStart">10dp</item>
+        <item name="boxCornerRadiusBottomEnd">10dp</item>
+        <item name="hintTextColor">@color/app_accent_text</item>
+        <item name="android:textColorHint">@color/app_text_secondary</item>
+        <item name="placeholderTextColor">@color/app_text_hint</item>
+        <item name="counterTextColor">@color/app_text_secondary</item>
+        <item name="helperTextTextColor">@color/app_text_secondary</item>
+        <item name="expandedHintEnabled">false</item>
+    </style>
+    <style name="Widget.VuelveAMi.TextInputLayout.Dropdown" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxBackgroundMode">outline</item>
+        <item name="boxBackgroundColor">@color/app_background</item>
+        <item name="boxStrokeColor">@color/input_outline_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">10dp</item>
+        <item name="boxCornerRadiusTopEnd">10dp</item>
+        <item name="boxCornerRadiusBottomStart">10dp</item>
+        <item name="boxCornerRadiusBottomEnd">10dp</item>
+        <item name="hintTextColor">@color/app_accent_text</item>
+        <item name="android:textColorHint">@color/app_text_secondary</item>
+        <item name="placeholderTextColor">@color/app_text_hint</item>
+        <item name="endIconTint">@color/app_text_secondary</item>
+        <item name="expandedHintEnabled">false</item>
+    </style>
     <style name="Widget.VuelveAMi.Button.Primary" parent="Widget.MaterialComponents.Button">
         <item name="backgroundTint">@color/button_primary_background</item>
         <item name="android:textColor">@color/button_primary_text</item>

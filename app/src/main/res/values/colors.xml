@@ -53,4 +53,10 @@
     <color name="app_on_status">#FFFFFF</color>
     <color name="app_transparent">#00000000</color>
     <color name="app_vector_mask">#FFFFFF</color>
+    <color name="pub_badge_lost_bg">#FCE9E7</color>
+    <color name="pub_badge_lost_text">#92251E</color>
+    <color name="pub_badge_lost_stroke">#E7B3AD</color>
+    <color name="pub_badge_found_bg">#E8F1FD</color>
+    <color name="pub_badge_found_text">#174F91</color>
+    <color name="pub_badge_found_stroke">#A5C4E9</color>
 </resources>

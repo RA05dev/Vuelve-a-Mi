@@ -132,6 +132,23 @@
     <!-- PUBLICACIONES: formularios Perdí/Encontré, validación y guardado -->
     <string name="pub_lost_title">Reportar pérdida</string>
     <string name="pub_found_title">Reportar hallazgo</string>
+    <string name="pub_badge_lost">Pérdida</string>
+    <string name="pub_badge_found">Hallazgo</string>
+    <string name="pub_section_object">INFORMACIÓN DEL OBJETO</string>
+    <string name="pub_section_location_date">UBICACIÓN Y FECHA</string>
+    <string name="pub_section_photo">FOTO DEL OBJETO</string>
+    <string name="pub_name_label">Nombre del objeto</string>
+    <string name="pub_name_placeholder">Ej. Mouse negro, Mochila azul</string>
+    <string name="pub_category_placeholder">Selecciona una categoría</string>
+    <string name="pub_description_label">Descripción</string>
+    <string name="pub_description_placeholder">Color, marca, estado, características del objeto…</string>
+    <string name="pub_choose_on_map">Elegir en el mapa de Línea 1</string>
+    <string name="pub_hide_map">Ocultar mapa de Línea 1</string>
+    <string name="pub_date_helper">Solo hasta la fecha de hoy</string>
+    <string name="pub_photo_tap">Toca para adjuntar fotografía</string>
+    <string name="pub_photo_privacy_hint">Evita mostrar documentos legibles o datos personales</string>
+    <string name="pub_photo_change">Cambiar foto</string>
+    <string name="pub_safety_agreement_short">Entiendo que la recuperación se realiza presencialmente con personal autorizado en la estación.</string>
     <string name="pub_back_home">Volver a Inicio</string>
     <string name="pub_title_hint">Nombre del objeto (3 a 100 caracteres)</string>
     <string name="pub_descripcion">Descripcion</string>
@@ -279,7 +296,7 @@
     <string name="detail_conflict">La publicación cambió o ya no está activa. Actualiza el detalle antes de volver a intentar.</string>
     <string name="detail_read_only">Esta publicación ya no está activa. Solo puedes consultar su información.</string>
     <string name="edit_report_title">Editar publicación</string>
-    <string name="edit_report_help">Puedes corregir los datos del reporte. El tipo y la fotografía original se conservan.</string>
+    <string name="edit_report_help">Puedes corregir ls información del objeto. El tipo y la fotografía original se conservan.</string>
     <string name="edit_report_save">Guardar cambios</string>
     <string name="edit_report_saved">Los cambios se guardaron correctamente.</string>
     <string name="edit_report_conflict">El reporte cambió o ya no está activo. Vuelve al detalle, actualízalo y abre de nuevo la edición.</string>

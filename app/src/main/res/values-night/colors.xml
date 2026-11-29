@@ -43,4 +43,10 @@
     <color name="app_lost">#C62828</color>
     <color name="app_found">#2E7D32</color>
     <color name="app_both">#7B1FA2</color>
+    <color name="pub_badge_lost_bg">#402626</color>
+    <color name="pub_badge_lost_text">#FFB7AE</color>
+    <color name="pub_badge_lost_stroke">#83504E</color>
+    <color name="pub_badge_found_bg">#1C314A</color>
+    <color name="pub_badge_found_text">#B9D7FF</color>
+    <color name="pub_badge_found_stroke">#41688C</color>
 </resources>

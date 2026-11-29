@@ -13,12 +13,20 @@ import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.*
 import com.google.android.gms.maps.*
 import com.google.android.gms.maps.model.*
+import com.google.android.material.textfield.TextInputLayout
 
 /** Una sola estación seleccionada para la búsqueda de texto, el mapa y el formulario. */
 class PublicationStationSelector(
-    private val activity: BaseActivity, savedMap: Bundle?, private val onSelected: (String) -> Unit,
+    private val activity: BaseActivity,
+    savedMap: Bundle?,
+    initiallyExpanded: Boolean = false,
+    private val onSelected: (String) -> Unit,
 ) : DefaultLifecycleObserver {
     private val input = activity.findViewById<AutoCompleteTextView>(R.id.pubEstacion)
+    private val inputLayout = activity.findViewById<TextInputLayout?>(R.id.tilPubEstacion)
+    private val toggleRow = activity.findViewById<View?>(R.id.pubToggleMap)
+    private val toggleLabel = activity.findViewById<TextView?>(R.id.pubToggleMapText)
+    private val mapPanel = activity.findViewById<View?>(R.id.pubStationMapPanel)
     private val status = activity.findViewById<TextView>(R.id.pubStationMapStatus)
     private var mapView: MapView? = null
     private var map: GoogleMap? = null
@@ -29,6 +37,8 @@ class PublicationStationSelector(
     private var syncing = false
     private var enabled = false
     private var unavailable = !BuildConfig.MAPS_CONFIGURED
+    var mapExpanded: Boolean = initiallyExpanded
+        private set
     private val density get() = activity.resources.displayMetrics.density
 
     init {
@@ -46,6 +56,22 @@ class PublicationStationSelector(
         input.setOnClickListener { openSuggestions() }
         input.setOnFocusChangeListener { _, focused ->
             if (focused) openSuggestions() else input.dismissDropDown()
+        }
+        inputLayout?.setEndIconOnClickListener {
+            if (!enabled) return@setEndIconOnClickListener
+            if (input.isPopupShowing) {
+                input.dismissDropDown()
+            } else {
+                input.requestFocus()
+                openSuggestions()
+            }
+        }
+        toggleRow?.setOnClickListener {
+            if (!enabled) return@setOnClickListener
+            hideKeyboard()
+            input.dismissDropDown()
+            input.clearFocus()
+            setMapExpanded(!mapExpanded)
         }
         if (!unavailable) try {
             check(MapsInitializer.initialize(activity) == 0)
@@ -65,8 +91,25 @@ class PublicationStationSelector(
             }
         } catch (_: Exception) { unavailable = true }
         if (unavailable) activity.findViewById<View>(R.id.pubStationMapHost).visibility = View.GONE
+        applyMapPanelVisibility(fit = false)
         showStatus()
         activity.lifecycle.addObserver(this)
+    }
+
+    private fun hideKeyboard() {
+        (activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
+            .hideSoftInputFromWindow(input.windowToken, 0)
+    }
+
+    private fun setMapExpanded(expanded: Boolean) {
+        mapExpanded = expanded
+        applyMapPanelVisibility(fit = expanded)
+    }
+
+    private fun applyMapPanelVisibility(fit: Boolean) {
+        mapPanel?.visibility = if (mapExpanded) View.VISIBLE else View.GONE
+        toggleLabel?.setText(if (mapExpanded) R.string.pub_hide_map else R.string.pub_choose_on_map)
+        if (fit) fitCamera()
     }
 
     private fun openSuggestions() {
@@ -95,10 +138,9 @@ class PublicationStationSelector(
         selected = id; onSelected(id)
         syncing = true; input.setText(option.name, false); syncing = false
         input.dismissDropDown(); input.clearFocus()
-        (activity.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
-            .hideSoftInputFromWindow(input.windowToken, 0)
+        hideKeyboard()
         highlight(); showStatus()
-        if (moveCamera) markers[id]?.let { map?.animateCamera(CameraUpdateFactory.newLatLngZoom(it.position, 14f)) }
+        if (moveCamera && mapExpanded) markers[id]?.let { map?.animateCamera(CameraUpdateFactory.newLatLngZoom(it.position, 14f)) }
     }
 
     private fun draw() {
@@ -106,6 +148,11 @@ class PublicationStationSelector(
         ready.clear()
         markers = TrainMapLayer.draw(ready, stations, density = density)
         highlight()
+        fitCamera()
+    }
+
+    private fun fitCamera() {
+        val ready = map ?: return
         val points = stations.mapNotNull(TrainMapLayer::position)
         mapView?.post {
             val view = mapView ?: return@post
@@ -132,6 +179,7 @@ class PublicationStationSelector(
         }
         highlighted = selected
     }
+
     private fun showStatus() {
         status.text = when {
             unavailable -> activity.getString(R.string.station_inline_unavailable)
@@ -142,11 +190,16 @@ class PublicationStationSelector(
         }
         status.visibility = if (status.text.isEmpty()) View.GONE else View.VISIBLE
     }
+
     fun setEnabled(value: Boolean) {
         enabled = value; input.isEnabled = value
+        inputLayout?.isEnabled = value
+        toggleRow?.isEnabled = value
+        toggleRow?.alpha = if (value) 1f else 0.5f
         map?.uiSettings?.apply { setAllGesturesEnabled(value); isZoomControlsEnabled = value }
         showStatus()
     }
+
     fun saveState() = Bundle().also { mapView?.onSaveInstanceState(it) }
     fun onLowMemory() { mapView?.onLowMemory() }
     override fun onStart(owner: LifecycleOwner) { mapView?.onStart() }
