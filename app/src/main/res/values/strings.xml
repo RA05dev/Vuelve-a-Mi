@@ -32,15 +32,16 @@
     <string name="home_linea_uno">Información de Línea 1</string>
     <string name="home_web_oficial">Web oficial</string>
     <string name="home_web_url" translatable="false">https://www.lineauno.pe/estaciones/</string>
-    <string name="home_selecciona_estacion">Estación de referencia</string>
-    <string name="home_estacion_ayuda">Solo se aplica a «Cerca de mi estación». Todos, Perdidos y Encontrados muestran toda la línea.</string>
+    <string name="home_selecciona_estacion">Mi estación de referencia</string>
+    <string name="home_estacion_ayuda">Se usa en Cerca de mi estación.</string>
     <string name="home_estacion">Estación de referencia para Cerca de mi estación</string>
     <string name="home_usar_estacion">Guardar como mi estación</string>
     <string name="home_estacion_guardada">Estación guardada en este teléfono.</string>
     <string name="home_elegir_estacion">Selecciona primero una estación de referencia.</string>
     <string name="home_cerca">Cerca de mi estación</string>
     <string name="home_cerca_detalle">Incluye la estación elegida y sus vecinas inmediatas, cuando existan.</string>
-    <string name="home_accesos">Filtros rápidos</string>
+    <string name="home_accesos">Explorar publicaciones</string>
+    <string name="home_ver_todas">Ver todas</string>
     <string name="home_limpiar_busqueda">Limpiar búsqueda y ocultar teclado</string>
     <string name="home_resultados">Resultados de búsqueda</string>
     <string name="home_recientes">Publicaciones recientes</string>

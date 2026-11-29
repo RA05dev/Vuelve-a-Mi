@@ -6,6 +6,11 @@
     <color name="app_surface_variant">#333333</color>
     <color name="app_lost_container">#442724</color>
     <color name="app_found_container">#203C2A</color>
+    <color name="home_lost_card_bg">#331E1E</color>
+    <color name="home_lost_card_stroke">#6B3A3A</color>
+    <color name="home_found_card_bg">#1B2E20</color>
+    <color name="home_found_card_stroke">#35613E</color>
+    <color name="home_quick_icon_bg">#223826</color>
     <color name="app_input_background">#3D3D3D</color>
     <color name="app_text_primary">#FFFFFF</color>
     <color name="app_text_secondary">#CCCCCC</color>

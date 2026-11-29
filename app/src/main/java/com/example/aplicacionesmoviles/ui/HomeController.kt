@@ -20,6 +20,9 @@ import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /** Binds the XML home to authenticated publications and the account state. */
 class HomeController(private val activity: MainActivity, private val model: AccountViewModel, private val feed: PublicationsViewModel) {
@@ -41,7 +44,7 @@ class HomeController(private val activity: MainActivity, private val model: Acco
 
     init {
         activity.findViewById<View>(R.id.navHome).isSelected = true
-        spinner.adapter = ArrayAdapter.createFromResource(activity, R.array.home_estaciones, R.layout.spinner_estacion_selected)
+        spinner.adapter = ArrayAdapter.createFromResource(activity, R.array.home_estaciones, R.layout.spinner_home_station_selected)
             .apply { setDropDownViewResource(R.layout.spinner_estacion_dropdown) }
         val initial = stations.indexOf(preferences.getString(favoriteKey, null)).coerceAtLeast(0)
         spinner.setSelection(initial)
@@ -101,7 +104,7 @@ class HomeController(private val activity: MainActivity, private val model: Acco
                 .setView(R.layout.dialog_notificaciones).setPositiveButton(R.string.cerrar, null).show()
         }
         bind(R.id.btnServicio) { showLineInfo() }
-        bind(R.id.txtInfoTren) { showLineInfo() }
+        bind(R.id.btnVerTodasInicio) { activity.openReports() }
         bind(R.id.homeRetry) { feed.refresh() }
     }
 
@@ -157,14 +160,22 @@ class HomeController(private val activity: MainActivity, private val model: Acco
                 else -> R.string.home_sin_publicaciones
             })
         }
+        val dateFormatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
         for (item in results) {
             val card = activity.layoutInflater.inflate(R.layout.item_publicacion_inicio, cards, false)
             card.findViewById<TextView>(R.id.txtNombreObjeto).text = item.title
             card.findViewById<TextView>(R.id.txtDescripcion).text = item.description
             card.findViewById<TextView>(R.id.txtEstacion).text = item.station
             card.findViewById<TextView>(R.id.txtTipo).apply {
-                setText(if (item.type == HomePublication.Type.PERDIDO) R.string.perdidos else R.string.encontrados)
+                setText(if (item.type == HomePublication.Type.PERDIDO) R.string.search_lost else R.string.search_found)
                 setBackgroundResource(if (item.type == HomePublication.Type.PERDIDO) R.drawable.bg_pill_red else R.drawable.bg_pill_green)
+            }
+            val dateRow = card.findViewById<View>(R.id.rowFechaInicio)
+            if (item.createdAt > 0L) {
+                dateRow.visibility = View.VISIBLE
+                card.findViewById<TextView>(R.id.txtFechaInicio).text = dateFormatter.format(Date(item.createdAt))
+            } else {
+                dateRow.visibility = View.GONE
             }
             val image = card.findViewById<ImageView>(R.id.imgObjeto)
             imageJobs += activity.lifecycleScope.launch {
