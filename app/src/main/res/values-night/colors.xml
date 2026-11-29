@@ -11,6 +11,7 @@
     <color name="home_found_card_bg">#1B2E20</color>
     <color name="home_found_card_stroke">#35613E</color>
     <color name="home_quick_icon_bg">#223826</color>
+    <color name="profile_title_color">#FFFFFF</color>
     <color name="app_input_background">#3D3D3D</color>
     <color name="app_text_primary">#FFFFFF</color>
     <color name="app_text_secondary">#CCCCCC</color>

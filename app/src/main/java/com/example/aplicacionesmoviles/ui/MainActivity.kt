@@ -4,6 +4,7 @@ import android.text.Annotation
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.content.res.ColorStateList
 import androidx.core.content.ContextCompat
 import android.content.Intent
 import android.os.Bundle
@@ -48,9 +49,13 @@ class MainActivity : BaseActivity() {
     fun openMessages() {
         startActivity(Intent(this, MensajesActivity::class.java))
     }
-    fun openReports() {
+    fun openReports(scope: String? = null, status: String? = null) {
         if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
-        sectionLauncher.launch(Intent(this, ReportesActivity::class.java))
+        val intent = Intent(this, ReportesActivity::class.java).apply {
+            if (scope != null) putExtra("reportsScope", scope)
+            if (status != null) putExtra("reportsStatus", status)
+        }
+        sectionLauncher.launch(intent)
     }
     private val detailLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         publications.refresh()
@@ -116,6 +121,9 @@ class MainActivity : BaseActivity() {
                     click(R.id.navBuscar) { openSearch("") }
                     click(R.id.navMisReportes) { openReports() }
                     click(R.id.navPerfil) { findViewById<android.widget.ScrollView>(R.id.profileScroll).smoothScrollTo(0, 0) }
+                    click(R.id.cardPerfilPublicaciones) { openReports("MIAS", "ACTIVA") }
+                    click(R.id.cardPerfilRecuperados) { openReports("MIAS", "RECUPERADA") }
+                    model.refreshActivitySummary()
                 }
                 when (state.screen) {
                     AccountScreen.WELCOME -> accessLink(R.id.txtRegistro, R.string.welcome_registration_link)
@@ -136,13 +144,15 @@ class MainActivity : BaseActivity() {
                 click(R.id.btnAyuda) { startActivity(Intent(this, AyudaActivity::class.java)) }
                 click(R.id.btnEditarPerfil) { model.navigate(AccountScreen.EDIT) }
                 click(R.id.btnLogout) { model.logout() }
-                click(R.id.txtVerificacion) {
+                val openVerificationDialog = {
                     MaterialAlertDialogBuilder(this).setTitle("Verificar correo")
                         .setMessage("Abre el enlace enviado a tu correo para verificarlo. Puedes actualizar el estado o solicitar otro enlace.")
                         .setPositiveButton("Actualizar estado") { _, _ -> model.checkVerification() }
                         .setNeutralButton("Reenviar enlace") { _, _ -> model.sendVerification() }
                         .setNegativeButton("Cancelar", null).show()
                 }
+                click(R.id.txtVerificacion) { openVerificationDialog() }
+                click(R.id.rowVerificacion) { openVerificationDialog() }
                 click(R.id.btnGuardarPerfil) {
                     val old = text(R.id.editContraseña); val new = text(R.id.editContraseñaNueva)
                     model.submit(text(R.id.editNombre), state.email, "", text(R.id.editTelefono), old, new)
@@ -186,17 +196,36 @@ class MainActivity : BaseActivity() {
             }
             enable(findViewById(android.R.id.content), !state.busy)
             findViewById<View?>(R.id.editCorreo)?.isEnabled = false
-            findViewById<View?>(R.id.switchAlertas)?.isEnabled = false
             for (id in listOf(R.id.imgPerfilGrande, R.id.imgEditarFoto)) {
                 findViewById<ImageView?>(id)?.let { if (state.avatar != null) it.setImageBitmap(state.avatar) else it.setImageResource(R.drawable.foto_perfil) }
             }
             label(R.id.txtNombrePerfil, state.name)
             label(R.id.txtCorreoPerfil, state.email)
             label(R.id.txtTelefonoPerfil, state.phone.ifBlank { "Sin teléfono registrado" })
-            label(R.id.txtVerificacion, if (state.verified) "Correo verificado" else "Correo sin verificar · toca para verificar")
+            findViewById<TextView?>(R.id.txtVerificacion)?.apply {
+                text = getString(if (state.verified) R.string.profile_verified_email else R.string.profile_unverified_email)
+                setTextColor(ContextCompat.getColor(this@MainActivity, if (state.verified) R.color.app_accent_text else R.color.app_warning_text))
+            }
+            findViewById<ImageView?>(R.id.imgVerificacion)?.apply {
+                setImageResource(if (state.verified) R.drawable.ic_verified_check else R.drawable.ic_info_outline)
+                imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this@MainActivity, if (state.verified) R.color.app_accent_text else R.color.app_warning_text))
+            }
+            label(R.id.txtPerfilTotalPublicaciones, when {
+                state.ownReportsCount != null -> state.ownReportsCount.toString()
+                state.summaryLoading -> "…"
+                else -> "—"
+            })
+            label(R.id.txtPerfilTotalRecuperados, when {
+                state.ownRecoveredCount != null -> state.ownRecoveredCount.toString()
+                state.summaryLoading -> "…"
+                else -> "—"
+            })
             homeController?.render(state)
             if (state.screen == AccountScreen.WELCOME) publications.reset()
             label(R.id.txtEstado, state.message)
+            if (state.screen == AccountScreen.PROFILE) {
+                findViewById<View?>(R.id.txtEstado)?.visibility = if (state.message.isNotBlank()) View.VISIBLE else View.GONE
+            }
             findViewById<View?>(R.id.progress)?.visibility = if (state.busy) View.VISIBLE else View.GONE
         }
         publications.state.observe(this) { state -> homeController?.renderFeed(state) }
@@ -212,7 +241,11 @@ class MainActivity : BaseActivity() {
         super.onResume()
         if (::accountModel.isInitialized) {
             accountModel.refreshVerification()
-            if (accountModel.state.value?.screen == AccountScreen.HOME) publications.refresh()
+            when (accountModel.state.value?.screen) {
+                AccountScreen.HOME -> publications.refresh()
+                AccountScreen.PROFILE -> accountModel.refreshActivitySummary()
+                else -> Unit
+            }
         }
     }
 
