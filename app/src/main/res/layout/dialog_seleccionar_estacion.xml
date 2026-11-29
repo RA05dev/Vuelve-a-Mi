@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/stationSheetRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/app_surface"
+    android:orientation="vertical"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:paddingTop="10dp"
+    android:paddingBottom="12dp">
+
+    <!-- Indicador de arrastre -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:background="@color/app_outline"
+        android:alpha="0.45"
+        android:importantForAccessibility="no" />
+
+    <!-- Encabezado: Título + Cerrar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/station_sheet_title"
+            android:textColor="@color/app_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnCerrarEstaciones"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="12dp"
+            android:src="@drawable/ic_clear_search"
+            app:tint="@color/app_text_secondary"
+            android:contentDescription="@string/reports_close" />
+    </LinearLayout>
+
+    <!-- Buscador opcional (teclado oculto hasta que el usuario lo toque) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="10dp"
+        android:minHeight="@dimen/touch_target"
+        android:background="@drawable/bg_capsule_input"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="6dp">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_search_query"
+            app:tint="@color/app_text_hint"
+            android:importantForAccessibility="no" />
+
+        <EditText
+            android:id="@+id/etBuscarEstacion"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="@dimen/touch_target"
+            android:background="@null"
+            android:paddingHorizontal="10dp"
+            android:hint="@string/station_sheet_search_hint"
+            android:textColor="@color/app_text_primary"
+            android:textColorHint="@color/app_text_hint"
+            android:textSize="14.5sp"
+            android:inputType="textCapWords"
+            android:imeOptions="actionSearch"
+            android:singleLine="true" />
+
+        <ImageButton
+            android:id="@+id/btnLimpiarBuscarEstacion"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="10dp"
+            android:src="@drawable/ic_clear_search"
+            app:tint="@color/app_text_secondary"
+            android:contentDescription="@string/home_limpiar_busqueda"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/app_outline"
+        android:alpha="0.2"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/txtSinEstaciones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp"
+        android:gravity="center"
+        android:text="@string/station_sheet_empty"
+        android:textColor="@color/app_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/listEstaciones"
+        android:layout_width="match_parent"
+        android:layout_height="380dp"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:nestedScrollingEnabled="true"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp" />
+</LinearLayout>

@@ -186,26 +186,31 @@
             android:letterSpacing="0.04" />
     </LinearLayout>
 
-    <!-- 4. Estación del suceso -->
+    <!-- 4. Estación del suceso (selector no editable -> BottomSheet) -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilPubEstacion"
-        style="@style/Widget.VuelveAMi.TextInputLayout.Dropdown"
+        style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:hint="@string/pub_station"
-        app:placeholderText="@string/station_search_hint"
+        app:placeholderText="@string/station_select_placeholder"
         app:startIconDrawable="@drawable/ic_header_train"
-        app:startIconTint="@color/app_text_secondary">
+        app:startIconTint="@color/app_text_secondary"
+        app:endIconMode="custom"
+        app:endIconDrawable="@drawable/ic_expand_more"
+        app:endIconTint="@color/app_text_secondary"
+        app:endIconContentDescription="@string/station_sheet_title">
 
-        <com.example.aplicacionesmoviles.ui.StationAutoCompleteTextView
+        <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/pubEstacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@null"
-            android:dropDownSelector="@android:drawable/list_selector_background"
-            android:completionThreshold="1"
-            android:inputType="textCapWords"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:inputType="none"
             android:singleLine="true"
             android:saveEnabled="false"
             android:minHeight="48dp"

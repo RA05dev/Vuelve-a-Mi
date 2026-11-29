@@ -111,17 +111,18 @@
     <style name="Widget.VuelveAMi.Chip.ReportFilter" parent="Widget.MaterialComponents.Chip.Filter">
         <item name="android:textColor">@color/chip_text_selector</item>
         <item name="chipBackgroundColor">@color/reports_filter_chip_bg</item>
-        <item name="checkedIconVisible">true</item>
-        <item name="checkedIconTint">#FFFFFF</item>
+        <item name="checkedIconVisible">false</item>
         <item name="chipStrokeColor">@color/reports_filter_chip_stroke</item>
         <item name="chipStrokeWidth">1dp</item>
-        <item name="chipCornerRadius">20dp</item>
-        <item name="chipMinHeight">38dp</item>
+        <item name="chipCornerRadius">18dp</item>
+        <item name="chipMinHeight">34dp</item>
         <item name="chipMinTouchTargetSize">@dimen/touch_target</item>
         <item name="ensureMinTouchTargetSize">true</item>
-        <item name="chipStartPadding">10dp</item>
-        <item name="chipEndPadding">12dp</item>
-        <item name="android:textSize">@dimen/text_body</item>
+        <item name="chipStartPadding">6dp</item>
+        <item name="chipEndPadding">6dp</item>
+        <item name="textStartPadding">4dp</item>
+        <item name="textEndPadding">4dp</item>
+        <item name="android:textSize">13sp</item>
     </style>
     <style name="TextAppearance.VuelveAMi.Body" parent="TextAppearance.MaterialComponents.Body1">
         <item name="android:textSize">@dimen/text_body_large</item>
