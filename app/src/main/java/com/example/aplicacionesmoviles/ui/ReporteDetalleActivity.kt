@@ -1,16 +1,16 @@
 package com.example.aplicacionesmoviles.ui
 
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
+import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.ViewModelProvider
 import com.example.aplicacionesmoviles.R
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
@@ -21,6 +21,7 @@ class ReporteDetalleActivity : BaseActivity() {
     private lateinit var model: ReportDetailViewModel
     private lateinit var matches: MatchesController
     private var matchesScrolled = false
+    private var optionsSheet: BottomSheetDialog? = null
     private val editor = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == RESULT_OK) model.edited()
     }
@@ -35,6 +36,7 @@ class ReporteDetalleActivity : BaseActivity() {
         matches = MatchesController(this) { model.load() }
 
         findViewById<View>(R.id.btnDetalleVolver).setOnClickListener { close() }
+        findViewById<View>(R.id.btnDetalleOpciones).setOnClickListener { showOptionsSheet() }
         findViewById<View>(R.id.detailRetry).setOnClickListener { model.load() }
         findViewById<View>(R.id.btnConsultarReporte).setOnClickListener {
             model.state.value?.item?.let { item ->
@@ -44,16 +46,6 @@ class ReporteDetalleActivity : BaseActivity() {
         }
         findViewById<View>(R.id.btnVerMensajesReporte).setOnClickListener {
             startActivity(Intent(this, MensajesActivity::class.java))
-        }
-        findViewById<View>(R.id.btnEditarReporte).setOnClickListener {
-            if (model.ownsActive && model.state.value?.saving != true)
-                editor.launch(Intent(this, EditarPublicacionActivity::class.java).putExtra("publicationId", model.state.value!!.item!!.id))
-        }
-        findViewById<View>(R.id.btnRetirarReporte).setOnClickListener {
-            if (model.ownsActive && model.state.value?.saving != true)
-                MaterialAlertDialogBuilder(this).setTitle(R.string.detail_withdraw_title).setMessage(R.string.detail_withdraw_message)
-                    .setPositiveButton(R.string.detail_withdraw) { _, _ -> model.withdraw() }
-                    .setNegativeButton(R.string.reports_cancel, null).show()
         }
         findViewById<View>(R.id.btnRecuperarReporte).setOnClickListener {
             if (model.ownsActive && model.state.value?.saving != true) {
@@ -90,56 +82,83 @@ class ReporteDetalleActivity : BaseActivity() {
                 isEnabled = !state.loading && !state.saving
             }
             findViewById<View>(R.id.detailContent).visibility = if (state.item != null) View.VISIBLE else View.GONE
+            findViewById<View>(R.id.btnDetalleOpciones).apply {
+                visibility = if (model.ownsActive) View.VISIBLE else View.GONE
+                isEnabled = !state.saving
+            }
             matches.source(state.item, state.saving)
             if (model.ownsActive && intent.getBooleanExtra("showMatches", false) && !matchesScrolled) {
                 matchesScrolled = true
                 findViewById<View>(R.id.matchesSection).post {
-                    findViewById<android.widget.ScrollView>(R.id.detailContent)
+                    findViewById<NestedScrollView>(R.id.detailContent)
                         .smoothScrollTo(0, findViewById<View>(R.id.matchesSection).top)
                 }
             }
-            state.item?.let { item ->
+            val bottomBar = findViewById<View>(R.id.detailBottomBar)
+            val item = state.item
+            if (item == null) {
+                bottomBar.visibility = View.GONE
+            } else {
                 findViewById<TextView>(R.id.detalleNombre).text = item.title
+                val timeLabel = reportRelativeTime(this, item.createdAt, item.date)
+                findViewById<TextView>(R.id.detalleSubtitulo).text = if (!state.authorName.isNullOrBlank()) {
+                    getString(R.string.detail_reported_by_time, state.authorName, timeLabel)
+                } else {
+                    getString(R.string.detail_published_time, timeLabel)
+                }
                 findViewById<TextView>(R.id.detalleDescripcion).text = item.description
                 findViewById<TextView>(R.id.detalleFecha).text = reportDate(item.date)
                 findViewById<TextView>(R.id.detalleEstacion).text = item.station
                 findViewById<TextView>(R.id.detalleCategoria).text = item.category
 
                 val isLost = item.type == "PERDIDO"
-                val typeColor = ContextCompat.getColor(this, if (isLost) R.color.app_error_text else R.color.app_accent_text)
                 findViewById<View>(R.id.detalleTipoBadge).setBackgroundResource(
-                    if (isLost) R.drawable.bg_badge_lost_soft else R.drawable.bg_badge_found_soft
+                    if (isLost) R.drawable.bg_detail_badge_lost else R.drawable.bg_detail_badge_found
                 )
-                findViewById<ImageView>(R.id.imgDetalleTipo).apply {
-                    setImageResource(if (isLost) R.drawable.ic_chip_lost else R.drawable.ic_chip_found)
-                    imageTintList = ColorStateList.valueOf(typeColor)
-                }
-                findViewById<TextView>(R.id.txtDetalleTipo).apply {
-                    setText(if (isLost) R.string.search_lost else R.string.search_found)
-                    setTextColor(typeColor)
-                }
+                findViewById<View>(R.id.imgDetalleTipo).setBackgroundResource(
+                    if (isLost) R.drawable.bg_detail_dot_red else R.drawable.bg_detail_dot_blue
+                )
+                findViewById<TextView>(R.id.txtDetalleTipo).setText(
+                    if (isLost) R.string.detail_type_lost else R.string.detail_type_found
+                )
 
+                val activeOrRecovered = item.status == "ACTIVA" || item.status == "RECUPERADA"
+                findViewById<View>(R.id.detalleEstadoBadge).setBackgroundResource(
+                    if (activeOrRecovered) R.drawable.bg_detail_badge_active else R.drawable.bg_detail_badge_neutral
+                )
+                findViewById<View>(R.id.imgDetalleEstado).visibility =
+                    if (activeOrRecovered) View.VISIBLE else View.GONE
                 findViewById<TextView>(R.id.detalleEstado).text = when (item.status) {
                     "RECUPERADA" -> getString(R.string.reports_recovered_short)
                     else -> getString(reportStatusLabel(item.status))
                 }
+
                 findViewById<TextView>(R.id.detalleRecuperacion).apply {
                     visibility = if (item.status == "RECUPERADA") View.VISIBLE else View.GONE
                     text = item.recoveredAt?.let { getString(R.string.recover_declared_date, messageTime(it)) }
                         ?: getString(R.string.recover_declared)
                 }
+                findViewById<View>(R.id.detalleSoloLectura).visibility =
+                    if (item.status != "ACTIVA") View.VISIBLE else View.GONE
+
                 val owner = item.author == FirebaseAuth.getInstance().currentUser?.uid
+                val showConsult = !owner && item.status == "ACTIVA"
+                val showMessages = owner
+                val showRecover = model.ownsActive
+
+                bottomBar.visibility = if (showConsult || showMessages || showRecover) View.VISIBLE else View.GONE
                 findViewById<View>(R.id.btnConsultarReporte).apply {
-                    visibility = if (!owner && item.status == "ACTIVA") View.VISIBLE else View.GONE
+                    visibility = if (showConsult) View.VISIBLE else View.GONE
                     isEnabled = !state.saving
                 }
-                findViewById<View>(R.id.cardConversacionReporte).visibility = if (owner) View.VISIBLE else View.GONE
-                findViewById<View>(R.id.btnVerMensajesReporte).visibility = if (owner) View.VISIBLE else View.GONE
-                findViewById<View>(R.id.detalleAcciones).visibility = if (model.ownsActive) View.VISIBLE else View.GONE
-                findViewById<View>(R.id.detalleSoloLectura).visibility = if (item.status != "ACTIVA") View.VISIBLE else View.GONE
-                findViewById<View>(R.id.btnEditarReporte).isEnabled = !state.saving
-                findViewById<View>(R.id.btnRetirarReporte).isEnabled = !state.saving
-                findViewById<View>(R.id.btnRecuperarReporte).isEnabled = !state.saving
+                findViewById<View>(R.id.btnVerMensajesReporte).apply {
+                    visibility = if (showMessages) View.VISIBLE else View.GONE
+                    isEnabled = !state.saving
+                }
+                findViewById<View>(R.id.btnRecuperarReporte).apply {
+                    visibility = if (showRecover) View.VISIBLE else View.GONE
+                    isEnabled = !state.saving
+                }
                 findViewById<ImageView>(R.id.detalleImagen).apply {
                     if (state.photo == null) setImageResource(R.drawable.min_logo) else setImageBitmap(state.photo)
                 }
@@ -149,6 +168,41 @@ class ReporteDetalleActivity : BaseActivity() {
                 Snackbar.make(findViewById(android.R.id.content), message, Snackbar.LENGTH_LONG).show()
             }
         }
+    }
+
+    private fun showOptionsSheet() {
+        val item = model.state.value?.item ?: return
+        if (!model.ownsActive || model.state.value?.saving == true) return
+        optionsSheet?.dismiss()
+        val sheet = BottomSheetDialog(this)
+        val view = layoutInflater.inflate(R.layout.dialog_detalle_opciones, null)
+        view.findViewById<View>(R.id.btnEditarReporte).setOnClickListener {
+            sheet.dismiss()
+            if (model.ownsActive && model.state.value?.saving != true) {
+                editor.launch(Intent(this, EditarPublicacionActivity::class.java).putExtra("publicationId", item.id))
+            }
+        }
+        view.findViewById<View>(R.id.btnRetirarReporte).setOnClickListener {
+            sheet.dismiss()
+            if (model.ownsActive && model.state.value?.saving != true) {
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.detail_withdraw_title)
+                    .setMessage(R.string.detail_withdraw_message)
+                    .setPositiveButton(R.string.detail_withdraw) { _, _ -> model.withdraw() }
+                    .setNegativeButton(R.string.reports_cancel, null)
+                    .show()
+            }
+        }
+        sheet.setContentView(view)
+        sheet.setOnDismissListener { if (optionsSheet === sheet) optionsSheet = null }
+        optionsSheet = sheet
+        sheet.show()
+    }
+
+    override fun onStop() {
+        optionsSheet?.dismiss()
+        optionsSheet = null
+        super.onStop()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

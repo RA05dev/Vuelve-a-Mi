@@ -27,11 +27,22 @@ class MatchesController(private val activity: ReporteDetalleActivity, onReturn: 
         model.state.observe(activity) { state ->
             activity.findViewById<View>(R.id.matchesProgress).visibility = if (state.loading) View.VISIBLE else View.GONE
             refresh.isEnabled = !state.loading
-            activity.findViewById<TextView>(R.id.matchesStatus).text = when {
-                state.loading -> activity.getString(R.string.matches_loading)
-                state.error -> activity.getString(R.string.matches_error)
-                state.items.isEmpty() -> activity.getString(R.string.matches_empty)
-                else -> activity.getString(R.string.matches_count,state.total,state.items.size)
+            val showEmptyVisual = !state.loading && !state.error && state.items.isEmpty()
+            activity.findViewById<View?>(R.id.matchesEmptyIcon)?.visibility = if (showEmptyVisual) View.VISIBLE else View.GONE
+            activity.findViewById<View?>(R.id.matchesEmptySubtitle)?.visibility = if (showEmptyVisual) View.VISIBLE else View.GONE
+            activity.findViewById<TextView>(R.id.matchesStatus).apply {
+                text = when {
+                    state.loading -> activity.getString(R.string.matches_loading)
+                    state.error -> activity.getString(R.string.matches_error)
+                    state.items.isEmpty() -> activity.getString(R.string.matches_empty)
+                    else -> activity.getString(R.string.matches_count, state.total, state.items.size)
+                }
+                setTextColor(
+                    androidx.core.content.ContextCompat.getColor(
+                        activity,
+                        if (showEmptyVisual) R.color.app_text_primary else R.color.app_text_secondary
+                    )
+                )
             }
             if (rendered != state.items) render(state.items)
         }
