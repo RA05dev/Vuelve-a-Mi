@@ -2,141 +2,517 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/app_background"
     android:orientation="vertical"
-    android:padding="24dp">
-    <TextView
-        android:id="@+id/detalleTitulo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/detail_title"
-        android:textColor="@color/app_text_primary"
-        android:textSize="@dimen/text_title"
-        android:textStyle="bold" />
+    android:paddingHorizontal="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="24dp">
+
+    <!-- Imagen principal con esquinas redondeadas -->
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/detalleImagen"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:layout_marginTop="16dp"
+        android:layout_height="210dp"
+        android:background="@color/app_surface_variant"
         android:scaleType="centerCrop"
         android:src="@drawable/min_logo"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.MediumComponent"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.DetailHero"
         android:contentDescription="@string/edit_report_photo" />
-    <TextView
-        android:id="@+id/detalleNombre"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:textColor="@color/app_text_primary"
-        android:textSize="@dimen/text_title_small"
-        android:textStyle="bold" />
-    <TextView
-        android:id="@+id/detalleFecha"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="@color/app_text_secondary" />
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/app_accent_text"
-        android:textStyle="bold"
-        android:id="@+id/detalleEstacion" />
-    <TextView
-        android:id="@+id/detalleCategoria"
+
+    <!-- Bloque A: Resumen del objeto + Datos del reporte + Descripción -->
+    <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:textColor="@color/app_text_secondary" />
-    <TextView
-        android:id="@+id/detalleEstado"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/app_accent_text" />
-    <TextView
-        android:id="@+id/detalleRecuperacion"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:text="@string/recover_declared"
-        android:textSize="@dimen/text_body"
-        android:textColor="@color/app_info_text"
-        android:visibility="gone" />
-    <TextView
-        android:id="@+id/detalleDescripcion"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/app_text_primary" />
-    <TextView
-        android:id="@+id/detalleSoloLectura"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/app_warning_text"
-        android:text="@string/detail_read_only"
-        android:visibility="gone" />
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/detail_safety"
-        android:textColor="@color/app_text_secondary" />
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:orientation="vertical"
-        android:id="@+id/detalleAcciones"
-        android:visibility="gone">
-        <Button
-            android:id="@+id/btnEditarReporte"
+        app:cardBackgroundColor="@color/app_surface"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="1dp"
+        app:strokeColor="@color/app_outline"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/detail_edit"
-            android:minHeight="48dp"
-            style="@style/Widget.VuelveAMi.Button.Outlined" />
-        <TextView
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/detalleNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/app_text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                tools:text="Foco recargable" />
+
+            <!-- Badges de Tipo y Estado -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:id="@+id/detalleTipoBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_found_soft"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp">
+
+                    <ImageView
+                        android:id="@+id/imgDetalleTipo"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:src="@drawable/ic_chip_found"
+                        app:tint="@color/app_accent_text"
+                        android:importantForAccessibility="no" />
+
+                    <TextView
+                        android:id="@+id/txtDetalleTipo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:textColor="@color/app_accent_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        tools:text="Encontrado" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/detalleEstado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_badge_status_soft"
+                    android:drawableStart="@drawable/ic_chip_found"
+                    android:drawableTint="@color/app_text_secondary"
+                    android:drawablePadding="5dp"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:textColor="@color/app_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="Activa" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/detalleRecuperacion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@color/app_info_container"
+                android:padding="10dp"
+                android:text="@string/recover_declared"
+                android:textSize="13sp"
+                android:textColor="@color/app_info_text"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/detalleSoloLectura"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@color/app_warning_container"
+                android:padding="10dp"
+                android:textColor="@color/app_warning_text"
+                android:textSize="13sp"
+                android:text="@string/detail_read_only"
+                android:visibility="gone" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="12dp"
+                android:background="@color/app_outline"
+                android:alpha="0.25"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/detail_section_data"
+                android:textColor="@color/app_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <!-- Estación -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_location_pin"
+                    app:tint="@color/app_accent_text"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/search_station"
+                        android:textColor="@color/app_text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/detalleEstacion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/app_text_secondary"
+                        android:textSize="@dimen/text_body"
+                        tools:text="El Ángel" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="8dp"
+                android:background="@color/app_outline"
+                android:alpha="0.2"
+                android:importantForAccessibility="no" />
+
+            <!-- Fecha del suceso -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_calendar"
+                    app:tint="@color/app_accent_text"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pub_date_hint"
+                        android:textColor="@color/app_text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/detalleFecha"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/app_text_secondary"
+                        android:textSize="@dimen/text_body"
+                        tools:text="18/11/2026" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="8dp"
+                android:background="@color/app_outline"
+                android:alpha="0.2"
+                android:importantForAccessibility="no" />
+
+            <!-- Categoría -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_filter_category"
+                    app:tint="@color/app_accent_text"
+                    android:importantForAccessibility="no" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/pub_category"
+                        android:textColor="@color/app_text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/detalleCategoria"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/app_text_secondary"
+                        android:textSize="@dimen/text_body"
+                        tools:text="Electrónica" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginVertical="10dp"
+                android:background="@color/app_outline"
+                android:alpha="0.2"
+                android:importantForAccessibility="no" />
+
+            <!-- Descripción -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_description"
+                    app:tint="@color/app_accent_text"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/detail_description_label"
+                    android:textColor="@color/app_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/detalleDescripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="@dimen/text_body"
+                android:lineSpacingExtra="2dp"
+                tools:text="Color negro, marca Tech." />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Bloque B: Tarjeta informativa separada sobre el protocolo -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:cardBackgroundColor="@color/app_emphasis_surface"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/home_found_card_stroke"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/recover_explanation"
-            android:textSize="@dimen/text_body"
-            android:textColor="@color/app_text_secondary" />
-        <Button
-            android:id="@+id/btnRecuperarReporte"
-            style="@style/Widget.VuelveAMi.Button.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/recover_action" />
-        <Button
-            android:id="@+id/btnRetirarReporte"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/detail_withdraw"
-            android:minHeight="48dp"
-            style="@style/Widget.VuelveAMi.Button.Danger" />
-    </LinearLayout>
-    <include layout="@layout/view_coincidencias" />
-    <!-- Accesos del Sprint 5, visibles según autor y estado de la publicación. -->
-    <Button
+            android:orientation="horizontal"
+            android:gravity="top"
+            android:padding="14dp">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginTop="1dp"
+                android:src="@drawable/ic_info_outline"
+                app:tint="@color/app_accent_text"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detail_info_heading"
+                    android:textColor="@color/app_accent_text"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/detail_safety"
+                    android:textColor="@color/app_text_primary"
+                    android:textSize="13.5sp"
+                    android:lineSpacingExtra="2dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Acción principal para publicación de otra persona -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnConsultarReporte"
+        style="@style/Widget.MaterialComponents.Button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:layout_marginTop="16dp"
-        android:text="@string/messages_consult"
-        android:visibility="gone"
-        style="@style/Widget.VuelveAMi.Button.Primary" />
-    <Button
-        android:id="@+id/btnVerMensajesReporte"
+        android:layout_marginTop="14dp"
+        android:minHeight="52dp"
+        android:text="@string/detail_consult_chat"
+        android:textAllCaps="false"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="@color/app_found"
+        app:cornerRadius="26dp"
+        app:icon="@drawable/ic_home_messages"
+        app:iconSize="20dp"
+        app:iconTint="#FFFFFF"
+        app:iconGravity="textStart"
+        app:iconPadding="8dp"
+        android:visibility="gone" />
+
+    <!-- Sección exclusiva del propietario: Gestionar publicación -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/detalleAcciones"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:text="@string/messages_view"
-        android:visibility="gone"
-        style="@style/Widget.VuelveAMi.Button.Outlined" />
+        android:layout_marginTop="12dp"
+        app:cardBackgroundColor="@color/app_surface"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="1dp"
+        app:strokeColor="@color/app_outline"
+        app:strokeWidth="1dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/detail_manage_heading"
+                android:textColor="@color/app_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditarReporte"
+                style="@style/Widget.VuelveAMi.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/detail_edit"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRecuperarReporte"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/recover_action"
+                android:textAllCaps="false"
+                android:textSize="@dimen/text_body"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/app_found"
+                app:cornerRadius="@dimen/control_corner" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRetirarReporte"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/detail_withdraw"
+                android:textAllCaps="false"
+                android:textSize="@dimen/text_body"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                app:backgroundTint="@color/app_lost"
+                app:cornerRadius="@dimen/control_corner" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/recover_explanation"
+                android:textSize="12.5sp"
+                android:textColor="@color/app_text_secondary" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Sección exclusiva del propietario: Posibles coincidencias -->
+    <include layout="@layout/view_coincidencias" />
+
+    <!-- Sección exclusiva del propietario: Conversación -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardConversacionReporte"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:cardBackgroundColor="@color/app_surface"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="1dp"
+        app:strokeColor="@color/app_outline"
+        app:strokeWidth="1dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/detail_conversation_heading"
+                android:textColor="@color/app_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVerMensajesReporte"
+                style="@style/Widget.VuelveAMi.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/messages_view"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 </LinearLayout>

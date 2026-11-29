@@ -229,7 +229,13 @@
     <string name="reports_card_meta">%1$s · %2$s · %3$s</string>
     <string name="reports_card_date_category">%1$s · %2$s</string>
     <string name="reports_card_date_category_status">%1$s · %2$s · %3$s</string>
-    <string name="detail_title">Detalle del reporte</string>
+    <string name="detail_title">Detalle de publicación</string>
+    <string name="detail_section_data">Datos del reporte</string>
+    <string name="detail_description_label">Descripción</string>
+    <string name="detail_info_heading">Información importante</string>
+    <string name="detail_manage_heading">Gestionar publicación</string>
+    <string name="detail_conversation_heading">Conversación</string>
+    <string name="detail_consult_chat">Consultar por chat</string>
     <string name="detail_category">Categoría: %1$s</string>
     <string name="detail_station">Estación: %1$s</string>
     <string name="detail_date">Fecha del suceso: %1$s</string>
