@@ -18,14 +18,14 @@ data class SearchState(
     val loading: Boolean = false, val loadingMore: Boolean = false, val mapLoading: Boolean = false,
     val items: List<SearchItem> = emptyList(), val total: Long = 0, val groups: List<SearchMapGroup> = emptyList(),
     val error: Boolean = false, val mapError: Boolean = false, val moreError: Boolean = false,
-    val mapView: Boolean = false, val expanded: Boolean = true,
+    val mapView: Boolean = false, val expanded: Boolean = false,
 )
 
 class SearchViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val repo = SearchRepository()
     private val photos = PublicationThumbnails()
     private val restored = SearchFilters(saved["text"] ?: saved["textoInicial"] ?: "", saved["category"] ?: "", saved["station"] ?: "", saved["type"] ?: "", saved["fromDate"] ?: "")
-    private val mutable = MutableLiveData(SearchState(filters = restored, applied = restored, mapView = saved["mapView"] ?: false, expanded = saved["expanded"] ?: true))
+    private val mutable = MutableLiveData(SearchState(filters = restored, applied = restored, mapView = saved["mapView"] ?: false, expanded = saved["expanded"] ?: false))
     val state: LiveData<SearchState> = mutable
     private val current get() = mutable.value!!
     private var catalogJob: Job? = null
@@ -42,6 +42,12 @@ class SearchViewModel(private val saved: SavedStateHandle) : ViewModel() {
     }
     fun setMap(value: Boolean) { saved["mapView"] = value; mutable.value = current.copy(mapView = value) }
     fun toggleAdvanced() { saved["expanded"] = !current.expanded; mutable.value = current.copy(expanded = !current.expanded) }
+    fun collapseAdvanced() {
+        if (current.expanded) {
+            saved["expanded"] = false
+            mutable.value = current.copy(expanded = false)
+        }
+    }
     fun clear() { edit(SearchFilters()); apply() }
     fun retry() { if (current.catalogs.stations.isEmpty()) loadCatalogs() else apply() }
     private fun loadCatalogs() {
