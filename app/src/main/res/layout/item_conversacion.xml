@@ -1,41 +1,156 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="6dp"
-    android:padding="16dp"
-    android:background="@drawable/bg_search_filters"
-    android:orientation="vertical"
+    android:layout_marginBottom="8dp"
     android:clickable="true"
     android:focusable="true"
-    android:foreground="?attr/selectableItemBackground">
-    <TextView
-        android:id="@+id/conversationTitle"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/app_surface"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/app_outline"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textColor="@color/app_text_primary"
-        android:textStyle="bold"
-        android:textSize="@dimen/text_title_small" />
-    <TextView
-        android:id="@+id/conversationMeta"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/app_accent_text"
-        android:layout_marginTop="6dp" />
-    <TextView
-        android:id="@+id/conversationLast"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/app_text_secondary"
-        android:layout_marginTop="8dp"
-        android:maxLines="2"
-        android:ellipsize="end" />
-    <TextView
-        android:id="@+id/conversationDate"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/app_text_secondary"
-        android:layout_marginTop="6dp"
-        android:textSize="@dimen/text_caption" />
-</LinearLayout>
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="10dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/conversationThumb"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@color/app_surface_variant"
+            android:scaleType="centerCrop"
+            android:src="@drawable/min_logo"
+            android:contentDescription="@string/home_foto_objeto"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.CardThumb" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical">
+
+            <!-- Fila 1: Título del objeto + fecha corta -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/conversationTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textColor="@color/app_text_primary"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    tools:text="Mouse inalámbrico" />
+
+                <TextView
+                    android:id="@+id/conversationDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textColor="@color/app_text_secondary"
+                    android:textSize="12sp"
+                    tools:text="20 nov" />
+            </LinearLayout>
+
+            <!-- Fila 2: Participante + flecha de navegación -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_tab_mine"
+                    app:tint="@color/app_text_secondary"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/conversationMeta"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:textColor="@color/app_text_secondary"
+                    android:textSize="13sp"
+                    tools:text="Carlos M." />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="4dp"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/app_text_hint"
+                    android:importantForAccessibility="no" />
+            </LinearLayout>
+
+            <!-- Fila 3: Último mensaje completo en una línea -->
+            <TextView
+                android:id="@+id/conversationLast"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="13sp"
+                tools:text="Hola, ¿sigue disponible?" />
+
+            <!-- Fila 4: Badges de tipo (Encontrado azul / Perdido rojo) y estado -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/conversationType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_badge_info_soft"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    android:textColor="@color/app_info_text"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:visibility="visible"
+                    tools:text="Encontrado" />
+
+                <TextView
+                    android:id="@+id/conversationStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_found_soft"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    android:textColor="@color/app_accent_text"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    tools:text="Activa" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -12,6 +12,10 @@
     <color name="home_found_card_stroke">#35613E</color>
     <color name="home_quick_icon_bg">#223826</color>
     <color name="profile_title_color">#FFFFFF</color>
+    <color name="chat_bubble_sent_bg">#1F6E2A</color>
+    <color name="chat_bubble_sent_text">#FFFFFF</color>
+    <color name="chat_bubble_sent_meta">#D7F5DA</color>
+    <color name="chat_bubble_received_bg">#2B2B2B</color>
     <color name="app_input_background">#3D3D3D</color>
     <color name="app_text_primary">#FFFFFF</color>
     <color name="app_text_secondary">#CCCCCC</color>

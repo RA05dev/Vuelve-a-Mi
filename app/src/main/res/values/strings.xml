@@ -280,6 +280,9 @@
     <string name="welcome_registration_link">¿No tienes cuenta? <annotation key="role" value="action"><b><u>Regístrate</u></b></annotation></string>
     <!-- SPRINT 5: bandeja y consultas informativas -->
     <string name="messages_title">Mensajes</string>
+    <string name="messages_subtitle">Tus conversaciones</string>
+    <string name="messages_search_hint">Buscar conversación</string>
+    <string name="messages_filter_empty">No hay conversaciones que coincidan con tu búsqueda.</string>
     <string name="messages_consult">Consultar sobre este objeto</string>
     <string name="messages_view">Ver mensajes</string>
     <string name="messages_empty">Aún no tienes conversaciones. Para iniciar una, abre una publicación de otra persona y pulsa Consultar sobre este objeto.</string>
@@ -291,10 +294,21 @@
     <string name="messages_consultant">Persona consultante</string>
     <string name="messages_you">Tú</string>
     <string name="messages_conversation_meta">Conversación con: %1$s · %2$s</string>
+    <string name="messages_conversation_with">Conversación con %1$s</string>
+    <string name="messages_participant_author">%1$s (autor)</string>
     <string name="messages_refresh">Actualizar mensajes</string>
     <string name="messages_back">Volver</string>
     <string name="chat_title">Consulta informativa</string>
     <string name="chat_safety">Chat informativo. Entrega los objetos al personal de la estación y recupéralos allí. No coordines entregas directas ni compartas datos personales.</string>
+    <string name="chat_safety_short">Chat informativo. Sigue el protocolo de Línea 1 y evita compartir datos personales.</string>
+    <string name="chat_view_protocol">Ver protocolo</string>
+    <string name="chat_protocol_title">Protocolo de Línea 1</string>
+    <string name="chat_protocol_open_help">Ver ayuda y protocolos</string>
+    <string name="chat_action_view_publication">Ver publicación</string>
+    <string name="chat_more_actions">Más opciones</string>
+    <string name="chat_block_action">Bloquear conversación</string>
+    <string name="chat_report_action">Reportar conversación</string>
+    <string name="chat_type_station">%1$s · %2$s</string>
     <string name="chat_readonly">Esta publicación ya no está activa. Puedes leer el historial, pero no enviar mensajes.</string>
     <string name="chat_send">Enviar mensaje</string>
     <string name="chat_sending">Enviando…</string>
