@@ -201,8 +201,9 @@
     <!-- SPRINT 4: reportes, detalle y gestión de publicaciones propias -->
     <!-- Reportes: comunidad y gestión personal. -->
     <string name="reports_community">Todos los reportes</string>
-    <string name="reports_community_help">Publicaciones de toda la comunidad, incluidas las tuyas. Elige estado y tipo.</string>
-    <string name="reports_mine_help">Solo publicaciones creadas por ti. Las retiradas son privadas.</string>
+    <string name="reports_community_help">Publicaciones de toda la comunidad, incluidas las tuyas.</string>
+    <string name="reports_mine_help">Solo publicaciones creadas por ti.</string>
+    <string name="reports_filters_heading">Filtros</string>
     <string name="reports_status_filter">Estado</string>
     <string name="reports_type_filter">Tipo</string>
     <string name="reports_active_filter">Activos</string>
@@ -216,13 +217,17 @@
     <string name="reports_active">Activa</string>
     <string name="reports_withdrawn">Retirada</string>
     <string name="reports_recovered_state">Recuperada (declaración del autor)</string>
+    <string name="reports_recovered_short">Recuperada</string>
     <string name="reports_draft">Borrador</string>
-    <string name="reports_count">%1$d reportes · %2$d cargados</string>
+    <string name="reports_count">Publicaciones (%1$d)</string>
     <string name="reports_empty">No hay publicaciones en esta sección.</string>
     <string name="reports_error">No pudimos cargar los reportes. Revisa tu conexión y vuelve a intentar.</string>
     <string name="reports_refresh">Actualizar reportes</string>
-    <string name="reports_loading">Cargando reportes…</string>
+    <string name="reports_refresh_action">Actualizar</string>
+    <string name="reports_loading">Cargando publicaciones…</string>
     <string name="reports_card_meta">%1$s · %2$s · %3$s</string>
+    <string name="reports_card_date_category">%1$s · %2$s</string>
+    <string name="reports_card_date_category_status">%1$s · %2$s · %3$s</string>
     <string name="detail_title">Detalle del reporte</string>
     <string name="detail_category">Categoría: %1$s</string>
     <string name="detail_station">Estación: %1$s</string>
