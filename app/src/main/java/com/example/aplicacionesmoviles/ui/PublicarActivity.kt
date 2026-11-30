@@ -1,17 +1,11 @@
 package com.example.aplicacionesmoviles.ui
 
-import android.app.DatePickerDialog
-import android.content.Context
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
-import android.view.inputmethod.InputMethodManager
-import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
-import android.widget.Spinner
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
@@ -21,11 +15,8 @@ import com.example.aplicacionesmoviles.data.PublicationOption
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 
-/** Both XML entry screens share a form and one publication workflow. */
+/** Both lost/found publication flows share one layout and publication workflow. */
 class PublicarActivity : BaseActivity() {
     private lateinit var model: PublicationFormViewModel
     private var confirmationShown = false
@@ -40,17 +31,16 @@ class PublicarActivity : BaseActivity() {
         finish()
     }
 
-    private fun hideKeyboard() {
-        currentFocus?.let { focused ->
-            (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
-                .hideSoftInputFromWindow(focused.windowToken, 0)
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         model = ViewModelProvider(this)[PublicationFormViewModel::class.java]
-        setContentView(if (model.type == "ENCONTRADO") R.layout.activity_encontre else R.layout.activity_perdi)
+        setContentView(R.layout.activity_publicar)
+
+        val isLost = model.type != "ENCONTRADO"
+        findViewById<TextView>(R.id.pubTitulo).setText(
+            if (isLost) R.string.pub_lost_title else R.string.pub_found_title
+        )
+        bindPublicationTypeBadge(isLost)
 
         val backButton = findViewById<View>(R.id.btnPubVolver)
         val category = findViewById<AutoCompleteTextView>(R.id.pubCategoria)
@@ -62,17 +52,7 @@ class PublicarActivity : BaseActivity() {
         val photoPreview = findViewById<ImageView>(R.id.pubPreview)
         val publishButton = findViewById<Button>(R.id.pubPublicar)
 
-        category.setDropDownBackgroundResource(R.color.app_surface)
-        val openCategories = {
-            if (category.isEnabled && category.adapter != null) {
-                hideKeyboard()
-                category.showDropDown()
-            }
-        }
-        category.setOnClickListener { openCategories() }
-        categoryLayout.setEndIconOnClickListener {
-            if (category.isPopupShowing) category.dismissDropDown() else openCategories()
-        }
+        category.setupDropdown(categoryLayout) { hideKeyboard() }
 
         stationSelector = PublicationStationSelector(
             activity = this,
@@ -81,39 +61,10 @@ class PublicarActivity : BaseActivity() {
         ) { model.stationId = it }
 
         var boundCategories: List<PublicationOption>? = null
-        fun bindCategories(options: List<PublicationOption>, selected: String) {
-            category.setAdapter(ArrayAdapter(this, R.layout.spinner_estacion_dropdown, options))
-            val current = options.firstOrNull { it.id == selected }
-            category.setText(current?.name.orEmpty(), false)
-            category.setOnItemClickListener { _, _, position, _ ->
-                options.getOrNull(position)?.let { chosen ->
-                    model.categoryId = chosen.id
-                    category.setText(chosen.name, false)
-                }
-            }
-        }
-
-        fun enable(view: View, value: Boolean) {
-            if (view.id == R.id.btnPubVolver) return
-            if (view.isClickable || view is EditText || view is Spinner || view is TextInputLayout) {
-                view.isEnabled = value
-            }
-            if (view is ViewGroup) {
-                for (i in 0 until view.childCount) enable(view.getChildAt(i), value)
-            }
-        }
 
         val openDatePicker = {
             if (!model.busy && model.state.value?.published != true) {
-                hideKeyboard()
-                val day = Calendar.getInstance()
-                runCatching { SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(model.state.value!!.date) }
-                    .getOrNull()?.let { day.time = it }
-                DatePickerDialog(this, { _, year, month, date ->
-                    model.setDate(String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, date))
-                }, day.get(Calendar.YEAR), day.get(Calendar.MONTH), day.get(Calendar.DAY_OF_MONTH)).apply {
-                    datePicker.maxDate = System.currentTimeMillis()
-                }.show()
+                showPastDatePicker(model.state.value!!.date) { model.setDate(it) }
             }
         }
 
@@ -140,16 +91,16 @@ class PublicarActivity : BaseActivity() {
         model.state.observe(this) { state ->
             if (boundCategories != state.categories && state.categories.isNotEmpty()) {
                 boundCategories = state.categories
-                bindCategories(state.categories, model.categoryId)
+                category.bindPublicationOptions(state.categories, model.categoryId) { model.categoryId = it.id }
             }
             stationSelector.bind(state.stations, state.mapStations, model.stationId)
             val editable = !model.busy && !state.published
-            enable(findViewById(android.R.id.content), editable)
+            findViewById<View>(android.R.id.content).setEnabledRecursive(editable, skipIds = setOf(R.id.btnPubVolver))
             backButton.isEnabled = !state.saving
             stationSelector.setEnabled(editable)
 
             findViewById<View>(R.id.pubProgress).visibility = if (model.busy) View.VISIBLE else View.GONE
-            dateField.text = state.date.split('-').reversed().joinToString("/")
+            dateField.text = reportDate(state.date)
             publishButton.setText(if (state.saving) R.string.pub_saving else R.string.pub_publish)
 
             if (state.photo != null) {

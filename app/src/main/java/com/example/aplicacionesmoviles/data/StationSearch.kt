@@ -5,7 +5,7 @@ import java.util.Locale
 
 /** Permite buscar fragmentos sin distinguir mayúsculas ni tildes. */
 object StationSearch {
-    private fun normalize(value: String) = Normalizer.normalize(value.trim(), Normalizer.Form.NFD)
+    fun normalize(value: String): String = Normalizer.normalize(value.trim(), Normalizer.Form.NFD)
         .replace(Regex("\\p{M}+"), "").lowercase(Locale.ROOT)
     fun filter(stations: List<PublicationOption>, query: String): List<PublicationOption> {
         val terms = normalize(query).split(Regex("\\s+")).filter { it.isNotEmpty() }

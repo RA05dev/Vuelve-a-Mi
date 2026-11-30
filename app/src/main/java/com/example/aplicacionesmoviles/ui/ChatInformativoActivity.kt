@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.InputMethodManager
 import android.widget.*
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doAfterTextChanged
@@ -158,14 +157,9 @@ class ChatInformativoActivity : BaseActivity() {
         }
     }
 
-    private fun hideKeyboard() {
-        val input = findViewById<View>(R.id.chatInput)
-        (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(input.windowToken, 0)
-    }
-
     private fun showActionsMenu(anchor: View) {
         val state = model.state.value ?: return
-        hideKeyboard()
+        hideKeyboard(fallbackView = findViewById(R.id.chatInput))
         actionsPopup?.dismiss()
         val actionBusy = state.loading || state.sending || state.olderLoading || state.moderating
         val conversation = state.conversation

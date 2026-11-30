@@ -9,6 +9,18 @@
     android:paddingTop="14dp"
     android:paddingBottom="28dp">
 
+    <!-- Nota informativa breve (visible solo al editar una publicación) -->
+    <TextView
+        android:id="@+id/pubEditHelp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="@string/edit_report_help"
+        android:textColor="@color/app_text_secondary"
+        android:textSize="13sp"
+        android:lineSpacingExtra="2dp"
+        android:visibility="gone" />
+
     <!-- Estado de carga / error / reintento -->
     <ProgressBar
         android:id="@+id/pubProgress"
@@ -434,6 +446,21 @@
             </LinearLayout>
         </FrameLayout>
     </FrameLayout>
+
+    <!-- Fotografía original de solo lectura (visible solo al editar una publicación) -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/pubEditPreview"
+        android:layout_width="match_parent"
+        android:layout_height="184dp"
+        android:layout_marginTop="12dp"
+        android:background="@color/app_surface_variant"
+        android:scaleType="centerCrop"
+        android:src="@drawable/min_logo"
+        android:visibility="gone"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.PhotoPreview"
+        app:strokeColor="@color/app_outline"
+        app:strokeWidth="1dp"
+        android:contentDescription="@string/edit_report_photo" />
 
     <!-- 8. Consentimiento -->
     <com.google.android.material.checkbox.MaterialCheckBox

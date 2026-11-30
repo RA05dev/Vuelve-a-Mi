@@ -1,7 +1,6 @@
 package com.example.aplicacionesmoviles.ui
 
 import android.annotation.SuppressLint
-import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -20,7 +19,6 @@ import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.MapsInitializer
 import com.google.android.gms.maps.CameraUpdateFactory
-import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.LatLngBounds
 import com.google.android.gms.maps.model.MarkerOptions
@@ -30,9 +28,6 @@ import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
 
 class BusquedaAvanzadaActivity : BaseActivity() {
     private lateinit var model: SearchViewModel
@@ -63,20 +58,17 @@ class BusquedaAvanzadaActivity : BaseActivity() {
         query = findViewById(R.id.etBusquedaTitulo)
         category = findViewById(R.id.spinnerCategoria)
         station = findViewById(R.id.spinnerEstacionBusqueda)
+        fun destination(value: String) { setResult(RESULT_OK, Intent().putExtra("destination", value)); finish() }
         findViewById<View>(R.id.navBuscar).isSelected = true
-        findViewById<View>(R.id.navHome).setOnClickListener { finish() }
+        findViewById<View>(R.id.navHome).setOnClickListener { destination("home") }
         findViewById<View>(R.id.navBuscar).setOnClickListener {
             query.requestFocus()
             (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(query, InputMethodManager.SHOW_IMPLICIT)
         }
         val swipeRefresh = findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.searchSwipeRefresh)
         swipeRefresh.setOnRefreshListener { model.apply() }
-        findViewById<View>(R.id.navMisReportes).setOnClickListener {
-            setResult(RESULT_OK, Intent().putExtra("destination", "reports")); finish()
-        }
-        findViewById<View>(R.id.navPerfil).setOnClickListener {
-            setResult(RESULT_OK, Intent().putExtra("destination", "profile")); finish()
-        }
+        findViewById<View>(R.id.navMisReportes).setOnClickListener { destination("reports") }
+        findViewById<View>(R.id.navPerfil).setOnClickListener { destination("profile") }
         query.doAfterTextChanged { if (!syncing) model.edit(model.state.value!!.filters.copy(text = it.toString())) }
         query.setOnEditorActionListener { _, action, _ ->
             if (action == EditorInfo.IME_ACTION_SEARCH) { applyFiltersAndShowResults(); true } else false
@@ -95,13 +87,9 @@ class BusquedaAvanzadaActivity : BaseActivity() {
             if (!syncing) model.edit(model.state.value!!.filters.copy(type = "ENCONTRADO"))
         }
         findViewById<View>(R.id.etFechaBusqueda).setOnClickListener {
-            val calendar = Calendar.getInstance()
-            runCatching { SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(model.state.value!!.filters.fromDate) }.getOrNull()?.let { calendar.time = it }
-            DatePickerDialog(this, { _, year, month, day ->
-                model.edit(model.state.value!!.filters.copy(fromDate = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, day)))
-            }, calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH)).apply {
-                datePicker.maxDate = System.currentTimeMillis()
-            }.show()
+            showPastDatePicker(model.state.value!!.filters.fromDate) { chosen ->
+                model.edit(model.state.value!!.filters.copy(fromDate = chosen))
+            }
         }
         findViewById<View>(R.id.searchClearDate).setOnClickListener { model.edit(model.state.value!!.filters.copy(fromDate = "")) }
         findViewById<View>(R.id.btnAplicarFiltros).setOnClickListener { applyFiltersAndShowResults() }
@@ -180,7 +168,7 @@ class BusquedaAvanzadaActivity : BaseActivity() {
             findViewById<MaterialButton>(R.id.rbPerdido).isChecked = type == "PERDIDO"
             findViewById<MaterialButton>(R.id.rbEncontrado).isChecked = type == "ENCONTRADO"
             findViewById<RadioGroup>(R.id.searchView).check(if (state.mapView) R.id.searchMapMode else R.id.searchListMode)
-            findViewById<TextView>(R.id.etFechaBusqueda).text = state.filters.fromDate.takeIf { it.isNotEmpty() }?.split('-')?.reversed()?.joinToString("/").orEmpty()
+            findViewById<TextView>(R.id.etFechaBusqueda).text = state.filters.fromDate.takeIf { it.isNotEmpty() }?.let(::reportDate).orEmpty()
         } finally { syncing = false }
         findViewById<View>(R.id.searchClearText).visibility = if (state.filters.text.isNotEmpty()) View.VISIBLE else View.INVISIBLE
         val hasDate = state.filters.fromDate.isNotEmpty()
@@ -230,7 +218,7 @@ class BusquedaAvanzadaActivity : BaseActivity() {
                 setText(if (item.type == "PERDIDO") R.string.search_lost else R.string.search_found)
                 setBackgroundResource(if (item.type == "PERDIDO") R.drawable.bg_pill_red else R.drawable.bg_pill_green)
             }
-            val date = item.date.split('-').reversed().joinToString("/")
+            val date = reportDate(item.date)
             card.findViewById<View>(R.id.rowFecha).visibility = View.VISIBLE
             card.findViewById<TextView>(R.id.txtFecha).text = date
             card.findViewById<TextView>(R.id.txtFechaCategoria).text = item.category
@@ -335,7 +323,7 @@ class BusquedaAvanzadaActivity : BaseActivity() {
         }
     }
     private fun hideKeyboard() {
-        (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).hideSoftInputFromWindow(query.windowToken, 0)
+        hideKeyboard(fallbackView = query)
         query.clearFocus(); findViewById<View>(R.id.searchRoot).requestFocus()
     }
     override fun onStart() { super.onStart(); started = true; mapView?.onStart() }

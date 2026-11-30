@@ -33,10 +33,10 @@ class ReportesActivity : BaseActivity() {
         setContentView(R.layout.activity_reportes)
         filtersExpanded = savedInstanceState?.getBoolean("filtersExpanded", true) ?: true
         model = ViewModelProvider(this)[ReportsViewModel::class.java]
-        findViewById<View>(R.id.navMisReportes).isSelected = true
-        findViewById<View>(R.id.navHome).setOnClickListener { finish() }
-        findViewById<View>(R.id.navMisReportes).setOnClickListener { model.refresh() }
         fun destination(value: String) { setResult(RESULT_OK, Intent().putExtra("destination", value)); finish() }
+        findViewById<View>(R.id.navMisReportes).isSelected = true
+        findViewById<View>(R.id.navHome).setOnClickListener { destination("home") }
+        findViewById<View>(R.id.navMisReportes).setOnClickListener { model.refresh() }
         findViewById<View>(R.id.navBuscar).setOnClickListener { destination("search") }
         findViewById<View>(R.id.navPerfil).setOnClickListener { destination("profile") }
         findViewById<View>(R.id.reportsRefresh).setOnClickListener { model.refresh() }

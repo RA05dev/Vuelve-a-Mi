@@ -13,7 +13,7 @@ data class MatchesState(val loading: Boolean = false, val error: Boolean = false
 /** On-demand suggestions; never changes publications or starts a conversation automatically. */
 class MatchesViewModel : ViewModel() {
     private val repo = ReportsRepository()
-    private val photos = PublicationThumbnails()
+    private val photos = PublicationThumbnails.shared
     private var source: ReportDetail? = null
     private var job: Job? = null
     private var generation = 0

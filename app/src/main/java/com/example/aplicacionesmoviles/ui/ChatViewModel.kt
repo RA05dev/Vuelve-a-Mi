@@ -29,7 +29,7 @@ data class ChatState(
 class ChatViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val repo = MessagingRepository()
     private val reports = ReportsRepository()
-    private val photos = PublicationThumbnails()
+    private val photos = PublicationThumbnails.shared
     private val mutable = MutableLiveData(ChatState(draft = saved["chatDraft"] ?: ""))
     val state: LiveData<ChatState> = mutable
     private val current get() = mutable.value!!

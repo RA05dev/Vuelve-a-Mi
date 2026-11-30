@@ -88,7 +88,7 @@
         <item name="android:minHeight">@dimen/touch_target</item>
     </style>
     <style name="Widget.VuelveAMi.Chip" parent="Widget.MaterialComponents.Chip.Filter">
-        <item name="android:textColor">@color/chip_text</item>
+        <item name="android:textColor">@color/chip_text_selector</item>
         <item name="chipBackgroundColor">@color/chip_background</item>
         <item name="checkedIconTint">@color/app_accent_text</item>
         <item name="chipStrokeColor">@color/app_outline</item>
@@ -98,7 +98,7 @@
     </style>
     <style name="Widget.VuelveAMi.Chip.ReportFilter" parent="Widget.MaterialComponents.Chip.Filter">
         <item name="android:textColor">@color/chip_text_selector</item>
-        <item name="chipBackgroundColor">@color/reports_filter_chip_bg</item>
+        <item name="chipBackgroundColor">@color/chip_bg_todos</item>
         <item name="checkedIconVisible">false</item>
         <item name="chipStrokeColor">@color/reports_filter_chip_stroke</item>
         <item name="chipStrokeWidth">1dp</item>

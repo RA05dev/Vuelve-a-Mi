@@ -261,7 +261,7 @@
     <string name="detail_conflict">La publicación cambió o ya no está activa. Actualiza el detalle antes de volver a intentar.</string>
     <string name="detail_read_only">Esta publicación ya no está activa. Solo puedes consultar su información.</string>
     <string name="edit_report_title">Editar publicación</string>
-    <string name="edit_report_help">Puedes corregir ls información del objeto. El tipo y la fotografía original se conservan.</string>
+    <string name="edit_report_help">Puedes corregir la información del objeto. El tipo y la fotografía original se conservan.</string>
     <string name="edit_report_save">Guardar cambios</string>
     <string name="edit_report_saved">Los cambios se guardaron correctamente.</string>
     <string name="edit_report_conflict">El reporte cambió o ya no está activo. Vuelve al detalle, actualízalo y abre de nuevo la edición.</string>

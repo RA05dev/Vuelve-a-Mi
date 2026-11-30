@@ -11,12 +11,18 @@ import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 
 object PublicationImageProcessor {
-    suspend fun jpeg(resolver: ContentResolver, uri: Uri): ByteArray = withContext(Dispatchers.IO) {
+    suspend fun jpeg(
+        resolver: ContentResolver,
+        uri: Uri,
+        maxSize: Int = 1600,
+        quality: Int = 85,
+        maxBytes: Int? = 5 * 1024 * 1024,
+    ): ByteArray = withContext(Dispatchers.IO) {
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
-        require(options.outWidth > 0 && options.outHeight > 0)
+        require(options.outWidth > 0 && options.outHeight > 0) { "Invalid image" }
         var sample = 1
-        while (options.outWidth / sample > 1600 || options.outHeight / sample > 1600) sample *= 2
+        while (options.outWidth / sample > maxSize || options.outHeight / sample > maxSize) sample *= 2
         val bitmap = resolver.openInputStream(uri)?.use {
             BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
         } ?: error("Invalid image")
@@ -37,8 +43,10 @@ object PublicationImageProcessor {
         val image = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
         try {
             ByteArrayOutputStream().use { output ->
-                check(image.compress(Bitmap.CompressFormat.JPEG, 85, output))
-                output.toByteArray().also { require(it.size <= 5 * 1024 * 1024) }
+                check(image.compress(Bitmap.CompressFormat.JPEG, quality, output))
+                output.toByteArray().also { bytes ->
+                    if (maxBytes != null) require(bytes.size <= maxBytes)
+                }
             }
         } finally { if (image !== bitmap) image.recycle(); bitmap.recycle() }
     }

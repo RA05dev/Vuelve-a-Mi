@@ -2,14 +2,13 @@ package com.example.aplicacionesmoviles.ui
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Matrix
-import android.media.ExifInterface
 import android.content.ContentResolver
 import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.ByteArrayOutputStream
 import com.example.aplicacionesmoviles.data.DeletionPendingException
+import com.example.aplicacionesmoviles.data.PublicationImageProcessor
+import com.example.aplicacionesmoviles.data.PublicationThumbnails
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -168,6 +167,7 @@ class AccountViewModel : ViewModel() {
             try {
                 summaryJob?.cancel()
                 repo.deleteAccount(password); profileReady = false
+                PublicationThumbnails.clearAll()
                 mutable.value = AccountState()
                 popupMessage("Cuenta eliminada.")
             } catch (e: CancellationException) { throw e }
@@ -177,31 +177,7 @@ class AccountViewModel : ViewModel() {
     fun uploadAvatar(resolver: ContentResolver, uri: Uri) {
         if (current.busy || current.screen != AccountScreen.EDIT || !repo.signedIn) return
         run {
-            val bytes = withContext(Dispatchers.IO) {
-                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-                require(bounds.outWidth > 0 && bounds.outHeight > 0) { "Invalid image" }
-                var sample = 1
-                while (bounds.outWidth / sample > 1024 || bounds.outHeight / sample > 1024) sample *= 2
-                val bitmap = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) } ?: error("Invalid image")
-                val orientation = runCatching {
-                    resolver.openInputStream(uri)?.use { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL) }
-                }.getOrNull()
-                val matrix = Matrix().apply {
-                    when (orientation) {
-                        ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> setScale(-1f, 1f)
-                        ExifInterface.ORIENTATION_ROTATE_180 -> setRotate(180f)
-                        ExifInterface.ORIENTATION_FLIP_VERTICAL -> setScale(1f, -1f)
-                        ExifInterface.ORIENTATION_TRANSPOSE -> { setRotate(90f); postScale(-1f, 1f) }
-                        ExifInterface.ORIENTATION_ROTATE_90 -> setRotate(90f)
-                        ExifInterface.ORIENTATION_TRANSVERSE -> { setRotate(-90f); postScale(-1f, 1f) }
-                        ExifInterface.ORIENTATION_ROTATE_270 -> setRotate(-90f)
-                    }
-                }
-                val oriented = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
-                try { ByteArrayOutputStream().use { out -> oriented.compress(Bitmap.CompressFormat.JPEG, 85, out); out.toByteArray() } }
-                finally { if (oriented !== bitmap) oriented.recycle(); bitmap.recycle() }
-            }
+            val bytes = PublicationImageProcessor.jpeg(resolver, uri, maxSize = 1024, maxBytes = null)
             repo.avatar(bytes)
             mutable.value = current.copy(avatar = BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
             popupMessage("Foto guardada.")
@@ -293,7 +269,9 @@ class AccountViewModel : ViewModel() {
     fun logout() {
         if (current.busy) return
         summaryJob?.cancel()
-        repo.logout(); profileReady = false; lastVerificationSent = 0L; mutable.value = AccountState()
+        repo.logout(); profileReady = false; lastVerificationSent = 0L
+        PublicationThumbnails.clearAll()
+        mutable.value = AccountState()
     }
     private fun inlineMessage(text: String) {
         mutable.value = current.copy(message = text)

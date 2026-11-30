@@ -18,7 +18,7 @@ data class EditPublicationState(val loading: Boolean = false, val saving: Boolea
 class EditPublicationViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val repo = ReportsRepository()
     private val catalogs = PublicationRepository()
-    private val photos = PublicationThumbnails(maxSize = 1600)
+    private val photos = PublicationThumbnails.sharedHd
     private val id = saved.get<String>("publicationId").orEmpty()
     private val mutable = MutableLiveData(EditPublicationState(date = saved["editDate"] ?: ""))
     val state: LiveData<EditPublicationState> = mutable

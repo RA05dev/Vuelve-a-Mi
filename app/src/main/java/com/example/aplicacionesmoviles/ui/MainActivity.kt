@@ -15,7 +15,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import android.view.View
-import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
@@ -37,20 +36,19 @@ class MainActivity : BaseActivity() {
     }
     private fun navigateSection(destination: String) {
         when (destination) {
+            "home" -> accountModel.navigate(AccountScreen.HOME)
             "profile" -> accountModel.navigate(AccountScreen.PROFILE)
             "reports" -> openReports()
             "search" -> openSearch("")
         }
     }
     fun openSearch(text: String) {
-        if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
         sectionLauncher.launch(Intent(this, BusquedaAvanzadaActivity::class.java).putExtra("textoInicial", text))
     }
     fun openMessages() {
         startActivity(Intent(this, MensajesActivity::class.java))
     }
     fun openReports(scope: String? = null, status: String? = null) {
-        if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
         val intent = Intent(this, ReportesActivity::class.java).apply {
             if (scope != null) putExtra("reportsScope", scope)
             if (status != null) putExtra("reportsStatus", status)
@@ -81,11 +79,6 @@ class MainActivity : BaseActivity() {
         fun text(id: Int) = findViewById<EditText?>(id)?.text?.toString().orEmpty()
         fun click(id: Int, action: () -> Unit) { findViewById<View?>(id)?.setOnClickListener { action() } }
         fun label(id: Int, value: String) { findViewById<TextView?>(id)?.text = value }
-        fun enable(view: View, enabled: Boolean) {
-            if (view.id == R.id.editCorreo || view.id == R.id.tilEditCorreo) return
-            if (view.isClickable || view is EditText) view.isEnabled = enabled
-            if (view is ViewGroup) for (i in 0 until view.childCount) enable(view.getChildAt(i), enabled)
-        }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (model.state.value?.busy != true) {
@@ -94,11 +87,13 @@ class MainActivity : BaseActivity() {
             }
         })
         model.state.observe(this) { state ->
-            if (pendingSectionDestination != null && !state.busy && state.screen == AccountScreen.HOME) {
+            if (pendingSectionDestination != null && !state.busy &&
+                (state.screen == AccountScreen.HOME || state.screen == AccountScreen.PROFILE)
+            ) {
                 val destination = pendingSectionDestination!!
                 pendingSectionDestination = null
                 navigateSection(destination)
-                if (destination == "profile") return@observe
+                if (destination == "profile" || destination == "home") return@observe
             }
             if (displayed != state.screen) {
                 displayed = state.screen
@@ -200,7 +195,11 @@ class MainActivity : BaseActivity() {
                     click(R.id.txtIrLogin) { model.logout() }
                 }
             }
-            enable(findViewById(android.R.id.content), !state.busy)
+            findViewById<View>(android.R.id.content).setEnabledRecursive(
+                enabled = !state.busy,
+                skipIds = setOf(R.id.editCorreo, R.id.tilEditCorreo),
+                includeFormWidgets = false,
+            )
             for (id in listOf(R.id.imgPerfilGrande, R.id.imgEditarFoto)) {
                 findViewById<ImageView?>(id)?.let { if (state.avatar != null) it.setImageBitmap(state.avatar) else it.setImageResource(R.drawable.foto_perfil) }
             }

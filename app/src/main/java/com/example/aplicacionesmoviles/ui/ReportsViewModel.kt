@@ -11,7 +11,7 @@ data class ReportsState(val scope: String = "COMUNIDAD", val status: String = "A
     val items: List<ReportItem> = emptyList(), val total: Long = 0, val error: Boolean = false, val moreError: Boolean = false)
 class ReportsViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val repo = ReportsRepository()
-    private val photos = PublicationThumbnails()
+    private val photos = PublicationThumbnails.shared
     private val mutable = MutableLiveData(ReportsState(scope = saved["reportsScope"] ?: "COMUNIDAD", status = saved["reportsStatus"] ?: "ACTIVA", type = saved["reportsType"] ?: "TODOS"))
     val state: LiveData<ReportsState> = mutable
     private val current get() = mutable.value!!

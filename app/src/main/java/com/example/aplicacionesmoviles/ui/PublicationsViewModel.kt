@@ -22,7 +22,7 @@ class PublicationsViewModel : ViewModel() {
     val state: LiveData<PublicationsState> = mutable
     private var job: Job? = null
     private var generation = 0
-    private val photos = PublicationThumbnails(repo)
+    private val photos = PublicationThumbnails.shared
     fun refresh() {
         if (job?.isActive == true) return
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return

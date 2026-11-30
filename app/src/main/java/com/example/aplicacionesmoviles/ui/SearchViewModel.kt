@@ -23,7 +23,7 @@ data class SearchState(
 
 class SearchViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val repo = SearchRepository()
-    private val photos = PublicationThumbnails()
+    private val photos = PublicationThumbnails.shared
     private val restored = SearchFilters(saved["text"] ?: saved["textoInicial"] ?: "", saved["category"] ?: "", saved["station"] ?: "", saved["type"] ?: "", saved["fromDate"] ?: "")
     private val mutable = MutableLiveData(SearchState(filters = restored, applied = restored, mapView = saved["mapView"] ?: false, expanded = saved["expanded"] ?: false))
     val state: LiveData<SearchState> = mutable

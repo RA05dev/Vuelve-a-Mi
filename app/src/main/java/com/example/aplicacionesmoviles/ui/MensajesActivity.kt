@@ -13,13 +13,12 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.Conversation
+import com.example.aplicacionesmoviles.data.StationSearch
 import com.google.android.material.chip.ChipGroup
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import java.text.Normalizer
-import java.util.Locale
 
 class MensajesActivity : BaseActivity() {
     private lateinit var model: InboxViewModel
@@ -61,10 +60,6 @@ class MensajesActivity : BaseActivity() {
         }
     }
 
-    private fun normalize(text: String): String =
-        Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
-            .replace(Regex("""\p{InCombiningDiacriticalMarks}+"""), "")
-
     private fun renderInbox(state: InboxState) {
         val swipeRefresh = findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.inboxSwipeRefresh)
         swipeRefresh.isRefreshing = state.loading || state.moreLoading
@@ -75,7 +70,7 @@ class MensajesActivity : BaseActivity() {
         }
 
         val currentUid = FirebaseAuth.getInstance().currentUser?.uid
-        val needle = normalize(searchQuery.trim())
+        val needle = StationSearch.normalize(searchQuery)
         val filtered = state.items.filter { item ->
             val matchesFilter = !onlyActive || (item.status == "ACTIVA" && !item.blocked)
             if (!matchesFilter) return@filter false
@@ -92,11 +87,11 @@ class MensajesActivity : BaseActivity() {
                 item.status == "RECUPERADA" -> getString(R.string.reports_recovered_short)
                 else -> getString(reportStatusLabel(item.status))
             }
-            normalize(item.title).contains(needle) ||
-                normalize(participant).contains(needle) ||
-                normalize(item.lastText).contains(needle) ||
-                normalize(typeLabel).contains(needle) ||
-                normalize(statusLabel).contains(needle)
+            StationSearch.normalize(item.title).contains(needle) ||
+                StationSearch.normalize(participant).contains(needle) ||
+                StationSearch.normalize(item.lastText).contains(needle) ||
+                StationSearch.normalize(typeLabel).contains(needle) ||
+                StationSearch.normalize(statusLabel).contains(needle)
         }
 
         val statusText = when {

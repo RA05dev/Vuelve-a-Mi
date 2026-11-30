@@ -32,4 +32,13 @@ class PublicationThumbnails(
             bitmap
         }
     }
+
+    companion object {
+        val shared = PublicationThumbnails()
+        val sharedHd = PublicationThumbnails(maxSize = 1600)
+        fun clearAll() {
+            shared.clear()
+            sharedHd.clear()
+        }
+    }
 }

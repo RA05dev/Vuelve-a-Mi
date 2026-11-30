@@ -7,7 +7,6 @@ import android.provider.Settings
 import android.view.View
 import android.widget.RadioGroup
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatDelegate
 import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.AccessibilityPreferences
 import com.google.android.material.dialog.MaterialAlertDialogBuilder

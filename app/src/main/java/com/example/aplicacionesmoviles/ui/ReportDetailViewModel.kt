@@ -14,7 +14,7 @@ data class ReportDetailState(val loading: Boolean = false, val saving: Boolean =
 class ReportDetailViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val repo = ReportsRepository()
     private val account = AccountRepository()
-    private val photos = PublicationThumbnails(maxSize = 1600)
+    private val photos = PublicationThumbnails.sharedHd
     private val id = saved.get<String>("publicationId").orEmpty()
     private val mutable = MutableLiveData(ReportDetailState(changed = saved["changed"] ?: false))
     val state: LiveData<ReportDetailState> = mutable

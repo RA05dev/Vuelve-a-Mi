@@ -19,7 +19,7 @@ data class InboxState(
 class InboxViewModel : ViewModel() {
     private val repo = MessagingRepository()
     private val reports = ReportsRepository()
-    private val photos = PublicationThumbnails()
+    private val photos = PublicationThumbnails.shared
     private val detailCache = mutableMapOf<String, Pair<String, String>>() // publicationId -> (photoPath, type)
     private val mutable = MutableLiveData(InboxState())
     val state: LiveData<InboxState> = mutable

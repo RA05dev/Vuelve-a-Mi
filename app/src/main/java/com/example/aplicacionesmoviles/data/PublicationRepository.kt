@@ -12,19 +12,11 @@ data class PublicationRecord(val id: String, val title: String, val description:
 
 class PublicationRepository(private val client: SupabaseClient = SupabaseClient()) {
     suspend fun catalogs(): PublicationCatalogs {
-        fun options(raw: String) = JSONArray(raw).let { rows -> (0 until rows.length()).map { index ->
-            val row = rows.getJSONObject(index); PublicationOption(row.get("id").toString(), row.getString("nombre"))
-        } }
-        val stationRows = JSONArray(client.json("GET", "/rest/v1/estaciones?select=id,nombre,latitud,longitud&order=orden"))
-        val mapStations = (0 until stationRows.length()).map { index ->
-            val row = stationRows.getJSONObject(index)
-            SearchStation(row.get("id").toString(), row.getString("nombre"),
-                if (row.isNull("latitud")) null else row.getDouble("latitud"),
-                if (row.isNull("longitud")) null else row.getDouble("longitud"))
-        }
+        val catalogs = SearchRepository(client).catalogs()
         return PublicationCatalogs(
-            options(client.json("GET", "/rest/v1/categorias?activo=eq.true&select=id,nombre&order=nombre")),
-            mapStations.map { PublicationOption(it.id, it.name) }, mapStations,
+            catalogs.categories,
+            catalogs.stations.map { PublicationOption(it.id, it.name) },
+            catalogs.stations,
         )
     }
 
