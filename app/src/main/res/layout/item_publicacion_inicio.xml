@@ -64,7 +64,7 @@
                     android:paddingHorizontal="8dp"
                     android:paddingVertical="2dp"
                     tools:text="Encontrado"
-                    android:textColor="@color/app_on_status"
+                    android:textColor="@color/app_on_primary"
                     android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>

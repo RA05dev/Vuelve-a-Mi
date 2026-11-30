@@ -56,7 +56,7 @@ class AccesibilidadActivity : BaseActivity() {
         AccessibilityPreferences.save(this,mode,size)
         intent.putExtra("preferencesSaved",true)
         updateStatus()
-        AppCompatDelegate.setDefaultNightMode(AccessibilityPreferences.mode(this))
+        AccessibilityPreferences.applyTheme(this)
         // A theme change may already have scheduled recreation; otherwise refresh the font resources.
         window.decorView.post { if (!isChangingConfigurations) refreshTextPreferences() }
     }

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_enabled="true">
+    <item android:state_enabled="false">
         <shape android:shape="oval">
-            <solid android:color="@color/app_found" />
+            <solid android:color="@color/app_surface_variant" />
         </shape>
     </item>
     <item>
         <shape android:shape="oval">
-            <solid android:color="@color/app_outline" />
+            <solid android:color="@color/app_primary" />
         </shape>
     </item>
 </selector>

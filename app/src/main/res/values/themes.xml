@@ -13,7 +13,7 @@
         <item name="colorError">@color/app_error_text</item>
         <item name="colorOnError">@color/app_surface</item>
         <item name="android:colorBackground">@color/app_background</item>
-        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:windowBackground">@color/app_background</item>
         <item name="android:textColorPrimary">@color/app_text_primary</item>
         <item name="android:textColorSecondary">@color/app_text_secondary</item>
         <item name="android:textColorHint">@color/app_text_hint</item>
@@ -28,6 +28,7 @@
         <item name="editTextStyle">@style/Widget.VuelveAMi.Input</item>
         <item name="textAppearanceBody1">@style/TextAppearance.VuelveAMi.Body</item>
         <item name="textAppearanceBody2">@style/TextAppearance.VuelveAMi.Caption</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.VuelveAMi.MaterialAlertDialog</item>
     </style>
     <style name="Theme.VuelveAMi" parent="BaseTheme.VuelveAMi" />
 </resources>

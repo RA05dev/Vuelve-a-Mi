@@ -123,9 +123,15 @@ class ReporteDetalleActivity : BaseActivity() {
                 findViewById<View>(R.id.imgDetalleTipo).setBackgroundResource(
                     if (isLost) R.drawable.bg_detail_dot_red else R.drawable.bg_detail_dot_blue
                 )
-                findViewById<TextView>(R.id.txtDetalleTipo).setText(
-                    if (isLost) R.string.detail_type_lost else R.string.detail_type_found
-                )
+                findViewById<TextView>(R.id.txtDetalleTipo).apply {
+                    setText(if (isLost) R.string.detail_type_lost else R.string.detail_type_found)
+                    setTextColor(
+                        androidx.core.content.ContextCompat.getColor(
+                            this@ReporteDetalleActivity,
+                            if (isLost) R.color.app_error_text else R.color.app_info_text
+                        )
+                    )
+                }
 
                 val activeOrRecovered = item.status == "ACTIVA" || item.status == "RECUPERADA"
                 findViewById<View>(R.id.detalleEstadoBadge).setBackgroundResource(
@@ -192,7 +198,7 @@ class ReporteDetalleActivity : BaseActivity() {
         view.findViewById<View>(R.id.btnRetirarReporte).setOnClickListener {
             sheet.dismiss()
             if (model.ownsActive && model.state.value?.saving != true) {
-                MaterialAlertDialogBuilder(this)
+                MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_VuelveAMi_MaterialAlertDialog_Danger)
                     .setTitle(R.string.detail_withdraw_title)
                     .setMessage(R.string.detail_withdraw_message)
                     .setPositiveButton(R.string.detail_withdraw) { _, _ -> model.withdraw() }

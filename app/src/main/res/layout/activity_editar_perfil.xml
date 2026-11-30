@@ -92,7 +92,7 @@
                     android:background="@drawable/bg_profile_camera_badge"
                     android:padding="8dp"
                     android:src="@drawable/ic_camera_outline"
-                    app:tint="@color/app_on_status"
+                    app:tint="@color/app_on_primary"
                     android:contentDescription="@string/edit_profile_change_photo" />
             </FrameLayout>
 
@@ -295,10 +295,10 @@
                 android:insetBottom="0dp"
                 android:text="@string/edit_report_save"
                 android:textAllCaps="false"
-                android:textColor="@color/app_on_status"
+                android:textColor="@color/app_on_primary"
                 android:textSize="15.5sp"
                 android:textStyle="bold"
-                app:backgroundTint="@color/app_found"
+                app:backgroundTint="@color/app_primary"
                 app:cornerRadius="27dp" />
 
             <ProgressBar

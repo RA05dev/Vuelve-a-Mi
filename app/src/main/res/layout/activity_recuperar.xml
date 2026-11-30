@@ -23,7 +23,7 @@
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="50dp"
         android:text="@string/volver_login"
-        android:textColor="@color/app_on_hero"
+        android:textColor="@color/app_on_primary"
         android:textSize="@dimen/text_body_large"
         android:textStyle="normal"
         android:minHeight="48dp"

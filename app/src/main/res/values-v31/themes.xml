@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: splash adaptativo al tema (claro/oscuro/sistema) desde Accesibilidad. -->
+    <style name="Theme.VuelveAMi" parent="BaseTheme.VuelveAMi">
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowSplashScreenBackground">@color/app_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo_linea1</item>
+    </style>
+</resources>

@@ -52,7 +52,7 @@
                         android:scaleType="centerCrop"
                         android:src="@drawable/foto_perfil"
                         app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.Circle"
-                        app:strokeColor="@color/app_on_header"
+                        app:strokeColor="@color/app_on_primary"
                         app:strokeWidth="1.5dp" />
 
                     <TextView
@@ -62,7 +62,7 @@
                         android:layout_weight="1"
                         android:layout_marginStart="12dp"
                         android:layout_marginEnd="8dp"
-                        android:textColor="@color/app_on_header"
+                        android:textColor="@color/app_on_primary"
                         android:textSize="17sp"
                         android:textStyle="bold"
                         android:maxLines="2"
@@ -262,10 +262,9 @@
                         android:focusable="true"
                         android:contentDescription="@string/home_lost_action"
                         app:cardCornerRadius="14dp"
-                        app:cardElevation="0dp"
-                        app:cardBackgroundColor="@color/home_lost_card_bg"
-                        app:strokeColor="@color/home_lost_card_stroke"
-                        app:strokeWidth="1dp">
+                        app:cardElevation="2dp"
+                        app:cardBackgroundColor="@color/app_lost"
+                        app:strokeWidth="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -281,7 +280,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/ic_search_query"
-                                app:tint="@color/app_error_text"
+                                app:tint="@color/app_on_primary"
                                 android:importantForAccessibility="no" />
 
                             <LinearLayout
@@ -297,7 +296,7 @@
                                     android:text="@string/home_lost_title"
                                     android:textSize="14sp"
                                     android:textStyle="bold"
-                                    android:textColor="@color/app_text_primary"
+                                    android:textColor="@color/app_on_primary"
                                     android:maxLines="2" />
 
                                 <TextView
@@ -306,7 +305,8 @@
                                     android:layout_marginTop="2dp"
                                     android:text="@string/home_lost_subtitle"
                                     android:textSize="12sp"
-                                    android:textColor="@color/app_text_secondary"
+                                    android:textColor="@color/app_on_primary"
+                                    android:alpha="0.9"
                                     android:maxLines="2" />
                             </LinearLayout>
 
@@ -315,7 +315,7 @@
                                 android:layout_height="16dp"
                                 android:layout_marginStart="2dp"
                                 android:src="@drawable/ic_chevron_right"
-                                app:tint="@color/app_text_secondary"
+                                app:tint="@color/app_on_primary"
                                 android:importantForAccessibility="no" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -330,10 +330,9 @@
                         android:focusable="true"
                         android:contentDescription="@string/home_found_action"
                         app:cardCornerRadius="14dp"
-                        app:cardElevation="0dp"
-                        app:cardBackgroundColor="@color/home_found_card_bg"
-                        app:strokeColor="@color/home_found_card_stroke"
-                        app:strokeWidth="1dp">
+                        app:cardElevation="2dp"
+                        app:cardBackgroundColor="@color/app_found"
+                        app:strokeWidth="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -349,7 +348,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:src="@drawable/ic_filter_type"
-                                app:tint="@color/app_accent_text"
+                                app:tint="@color/app_on_primary"
                                 android:importantForAccessibility="no" />
 
                             <LinearLayout
@@ -365,7 +364,7 @@
                                     android:text="@string/home_found_title"
                                     android:textSize="14sp"
                                     android:textStyle="bold"
-                                    android:textColor="@color/app_text_primary"
+                                    android:textColor="@color/app_on_primary"
                                     android:maxLines="2" />
 
                                 <TextView
@@ -374,7 +373,8 @@
                                     android:layout_marginTop="2dp"
                                     android:text="@string/home_found_subtitle"
                                     android:textSize="12sp"
-                                    android:textColor="@color/app_text_secondary"
+                                    android:textColor="@color/app_on_primary"
+                                    android:alpha="0.9"
                                     android:maxLines="2" />
                             </LinearLayout>
 
@@ -383,7 +383,7 @@
                                 android:layout_height="16dp"
                                 android:layout_marginStart="2dp"
                                 android:src="@drawable/ic_chevron_right"
-                                app:tint="@color/app_text_secondary"
+                                app:tint="@color/app_on_primary"
                                 android:importantForAccessibility="no" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>

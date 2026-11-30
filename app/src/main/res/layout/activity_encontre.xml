@@ -71,7 +71,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:text="@string/pub_badge_found"
-                android:textColor="@color/pub_badge_found_text"
+                android:textColor="@color/app_info_text"
                 android:textSize="12.5sp"
                 android:textStyle="bold" />
         </LinearLayout>

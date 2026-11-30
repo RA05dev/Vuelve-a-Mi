@@ -375,9 +375,9 @@
         android:insetBottom="0dp"
         android:text="@string/edit_report_save"
         android:textAllCaps="false"
-        android:textColor="@color/app_on_status"
+        android:textColor="@color/app_on_primary"
         android:textSize="15.5sp"
         android:textStyle="bold"
-        app:backgroundTint="@color/app_found"
+        app:backgroundTint="@color/app_primary"
         app:cornerRadius="27dp" />
 </LinearLayout>

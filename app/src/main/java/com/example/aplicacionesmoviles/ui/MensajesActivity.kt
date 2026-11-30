@@ -142,6 +142,11 @@ class MensajesActivity : BaseActivity() {
                     statusView.setBackgroundResource(R.drawable.bg_badge_found_soft)
                     statusView.setTextColor(ContextCompat.getColor(this, R.color.app_accent_text))
                 }
+                item.status == "RETIRADA" -> {
+                    statusView.setText(R.string.reports_withdrawn)
+                    statusView.setBackgroundResource(R.drawable.bg_badge_warning_soft)
+                    statusView.setTextColor(ContextCompat.getColor(this, R.color.app_warning_text))
+                }
                 else -> {
                     statusView.text = if (item.status == "RECUPERADA") getString(R.string.reports_recovered_short) else getString(reportStatusLabel(item.status))
                     statusView.setBackgroundResource(R.drawable.bg_badge_status_soft)

@@ -95,7 +95,7 @@ class ChatInformativoActivity : BaseActivity() {
                 if (detail != null) {
                     val isLost = detail.type == "PERDIDO"
                     val accentColor = ContextCompat.getColor(this, if (isLost) R.color.app_error_text else R.color.app_info_text)
-                    val containerColor = ContextCompat.getColor(this, if (isLost) R.color.app_error_container else R.color.app_info_container)
+                    val containerColor = ContextCompat.getColor(this, if (isLost) R.color.app_lost_container else R.color.app_found_container)
                     typeBadge.apply {
                         visibility = View.VISIBLE
                         setText(if (isLost) R.string.search_lost else R.string.search_found)
@@ -240,7 +240,12 @@ class ChatInformativoActivity : BaseActivity() {
 
     private fun showBlockDialog() {
         val ownBlock = model.state.value?.conversation?.blockedByMe ?: return
-        MaterialAlertDialogBuilder(this)
+        val dialogTheme = if (ownBlock) {
+            R.style.ThemeOverlay_VuelveAMi_MaterialAlertDialog
+        } else {
+            R.style.ThemeOverlay_VuelveAMi_MaterialAlertDialog_Danger
+        }
+        MaterialAlertDialogBuilder(this, dialogTheme)
             .setTitle(if (ownBlock) R.string.chat_unblock else R.string.chat_block)
             .setMessage(if (ownBlock) R.string.chat_unblock_confirm else R.string.chat_block_confirm)
             .setPositiveButton(R.string.chat_confirm) { _, _ -> model.block(!ownBlock) }
@@ -249,7 +254,7 @@ class ChatInformativoActivity : BaseActivity() {
     }
 
     private fun showReportDialog() {
-        val dialog = MaterialAlertDialogBuilder(this)
+        val dialog = MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_VuelveAMi_MaterialAlertDialog_Danger)
             .setTitle(R.string.chat_report)
             .setView(R.layout.dialog_reportar_conversacion)
             .setPositiveButton(R.string.chat_report) { chosen, _ ->

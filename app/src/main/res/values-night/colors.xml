@@ -1,53 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Colores por función. Las pantallas referencian estos nombres, no tonos literales. -->
+    <!-- ================================================================ -->
+    <!-- SISTEMA UNIFICADO DE COLORES SEMÁNTICOS - MODO OSCURO            -->
+    <!-- ================================================================ -->
+
+    <!-- Superficies y fondos -->
     <color name="app_background">#121212</color>
     <color name="app_surface">#1E1E1E</color>
     <color name="app_surface_variant">#333333</color>
-    <color name="app_lost_container">#442724</color>
-    <color name="app_found_container">#203C2A</color>
-    <color name="home_lost_card_bg">#331E1E</color>
-    <color name="home_lost_card_stroke">#6B3A3A</color>
+    <color name="app_input_background">#3D3D3D</color>
+    <color name="app_input_readonly_bg">#1D1F1E</color>
+    <color name="app_emphasis_surface">#202820</color>
+    <color name="app_outline">#555555</color>
+
+    <!-- Textos -->
+    <color name="app_text_primary">#FFFFFF</color>
+    <color name="app_text_secondary">#CCCCCC</color>
+    <color name="app_text_hint">#AAAAAA</color>
+    <color name="app_text_disabled">#A0B1A5</color>
+
+    <!-- Verde Institucional (Acciones del Sistema y Pestaña Activa) -->
+    <color name="app_primary">#2E7D32</color>
+    <color name="app_primary_variant">#4CAF50</color>
+    <color name="app_on_primary">#FFFFFF</color>
+    <color name="app_accent_text">#32CD32</color>
+    <color name="profile_title_color">#FFFFFF</color>
+
+    <!-- Estado PERDIDO (Rojo Vivo y Suave) -->
+    <color name="app_lost">#C62828</color>
+    <color name="app_lost_container">#361B19</color>
+    <color name="app_lost_stroke">#83504E</color>
+    <color name="app_error_text">#EF5350</color>
+
+    <!-- Estado ENCONTRADO (Azul Vivo y Suave) -->
+    <color name="app_found">#1565C0</color>
+    <color name="app_found_container">#1A2F4C</color>
+    <color name="app_found_stroke">#41688C</color>
+    <color name="app_info_text">#B2CEFF</color>
+
+    <!-- Estado ACTIVA / Protocolo / Accesos rápidos (Verde Suave) -->
     <color name="home_found_card_bg">#1B2E20</color>
     <color name="home_found_card_stroke">#35613E</color>
     <color name="home_quick_icon_bg">#223826</color>
-    <color name="profile_title_color">#FFFFFF</color>
+
+    <!-- Advertencias -->
+    <color name="app_warning_container">#3B321A</color>
+    <color name="app_warning_text">#F4D275</color>
+
+    <!-- Chat -->
     <color name="chat_bubble_sent_bg">#1F6E2A</color>
     <color name="chat_bubble_sent_text">#FFFFFF</color>
     <color name="chat_bubble_sent_meta">#D7F5DA</color>
     <color name="chat_bubble_received_bg">#2B2B2B</color>
-    <color name="app_input_background">#3D3D3D</color>
-    <color name="app_input_readonly_bg">#1D1F1E</color>
-    <color name="app_text_primary">#FFFFFF</color>
-    <color name="app_text_secondary">#CCCCCC</color>
-    <color name="app_text_hint">#AAAAAA</color>
-    <color name="app_primary">#32CD32</color>
-    <color name="app_on_primary">#153015</color>
-    <color name="app_primary_variant">#4CAF50</color>
-    <color name="app_accent_text">#32CD32</color>
-    <color name="app_outline">#555555</color>
-    <color name="app_error_text">#FFB4AB</color>
-    <color name="app_warning_text">#F4D275</color>
-    <color name="app_info_text">#B2CEFF</color>
-    <color name="app_warning_container">#3B321A</color>
-    <color name="app_error_container">#442724</color>
-    <color name="app_info_container">#21344D</color>
-    <color name="app_emphasis_surface">#202820</color>
-    <color name="app_chip_selected">#32CD32</color>
-    <color name="app_text_disabled">#A0B1A5</color>
-    <color name="app_map_lost">#C62828</color>
-    <color name="app_map_found">#2E7D32</color>
+
+    <!-- Mapa de Línea 1 (Perdidos=app_lost, Encontrados=app_found) -->
     <color name="app_map_both">#7B1FA2</color>
-    <color name="app_map_selected">#1565C0</color>
-    <color name="app_map_station">#64748B</color>
-    <color name="app_line1_route">#188038</color>
-    <color name="app_lost">#C62828</color>
-    <color name="app_found">#2E7D32</color>
-    <color name="app_both">#7B1FA2</color>
-    <color name="pub_badge_lost_bg">#402626</color>
-    <color name="pub_badge_lost_text">#FFB7AE</color>
-    <color name="pub_badge_lost_stroke">#83504E</color>
-    <color name="pub_badge_found_bg">#1C314A</color>
-    <color name="pub_badge_found_text">#B9D7FF</color>
-    <color name="pub_badge_found_stroke">#41688C</color>
+    <color name="app_line1_route">#64748B</color>
+    <color name="app_map_station">#475569</color>
 </resources>

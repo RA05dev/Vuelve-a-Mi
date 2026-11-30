@@ -67,7 +67,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
-                    android:textColor="@color/app_on_status"
+                    android:textColor="@color/app_on_primary"
                     android:textSize="12.5sp"
                     android:textStyle="bold"
                     tools:text="Perdido" />
@@ -90,7 +90,7 @@
                     android:layout_width="14dp"
                     android:layout_height="14dp"
                     android:src="@drawable/ic_check"
-                    app:tint="@color/app_on_status"
+                    app:tint="@color/app_on_primary"
                     android:importantForAccessibility="no" />
 
                 <TextView
@@ -98,7 +98,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
-                    android:textColor="@color/app_on_status"
+                    android:textColor="@color/app_on_primary"
                     android:textSize="12.5sp"
                     android:textStyle="bold"
                     tools:text="Activa" />
@@ -116,7 +116,7 @@
             android:background="@drawable/bg_detail_badge_neutral"
             android:padding="9dp"
             android:src="@drawable/ic_fullscreen"
-            app:tint="@color/app_on_status"
+            app:tint="@color/app_on_primary"
             android:contentDescription="@string/detail_expand_photo"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="@id/detalleImagen"
@@ -349,7 +349,7 @@
                 android:id="@+id/protocolAccentBar"
                 android:layout_width="4dp"
                 android:layout_height="0dp"
-                android:background="@color/app_found"
+                android:background="@color/app_primary"
                 android:importantForAccessibility="no"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"

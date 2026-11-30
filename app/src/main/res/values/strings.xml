@@ -218,7 +218,7 @@
     <string name="search_map_error">No se pudieron cargar las coincidencias del mapa. Pulsa Reintentar.</string>
     <string name="search_map_key_missing">Falta configurar la clave de Maps para este proyecto. La búsqueda en lista sigue disponible.</string>
     <string name="search_map_unavailable">No se pudo iniciar Google Maps. Comprueba Google Play Services, conexión y configuración de la clave.</string>
-    <string name="search_map_help">La línea verde une las estaciones de la Línea 1 de forma referencial; no representa el trazado exacto de las vías. Las etiquetas verdes identifican estaciones; los pines de colores agrupan resultados. Toca un pin y luego su nombre para consultarlos.</string>
+    <string name="search_map_help">La línea une las estaciones de la Línea 1 de forma referencial; no representa el trazado exacto de las vías. Las etiquetas grises identifican estaciones sin reportes activos; los pines de colores agrupan resultados. Toca un pin y luego su nombre para consultarlos.</string>
     <string name="station_search_hint">Escribe o elige una estación</string>
     <string name="station_select_placeholder">Selecciona una estación</string>
     <string name="station_sheet_title">Seleccionar estación</string>

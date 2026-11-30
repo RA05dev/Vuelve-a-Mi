@@ -134,7 +134,7 @@ class EditarPublicacionActivity : BaseActivity() {
                 typeDot.setBackgroundResource(if (isLost) R.drawable.bg_detail_dot_red else R.drawable.bg_detail_dot_blue)
                 typeText.setText(if (isLost) R.string.pub_badge_lost else R.string.pub_badge_found)
                 typeText.setTextColor(
-                    ContextCompat.getColor(this, if (isLost) R.color.pub_badge_lost_text else R.color.pub_badge_found_text)
+                    ContextCompat.getColor(this, if (isLost) R.color.app_error_text else R.color.app_info_text)
                 )
             }
             if (state.loaded && !bound) {

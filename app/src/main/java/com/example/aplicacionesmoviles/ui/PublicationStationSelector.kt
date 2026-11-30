@@ -182,7 +182,7 @@ class PublicationStationSelector(
     private fun draw() {
         val ready = map ?: return
         ready.clear()
-        markers = TrainMapLayer.draw(ready, stations, density = density)
+        markers = TrainMapLayer.draw(activity, ready, stations, density = density)
         highlight()
         fitCamera()
     }
@@ -210,7 +210,7 @@ class PublicationStationSelector(
         // Solo regenerar el icono anterior y el nuevo al cambiar la selección.
         setOf(highlighted, selected).forEach { id ->
             val marker = markers[id] ?: return@forEach
-            marker.setIcon(TrainMapLayer.stationIcon(marker.title.orEmpty(), id == selected, density))
+            marker.setIcon(TrainMapLayer.stationIcon(activity, marker.title.orEmpty(), id == selected, density))
             marker.zIndex = if (id == selected) 3f else 1f
         }
         highlighted = selected

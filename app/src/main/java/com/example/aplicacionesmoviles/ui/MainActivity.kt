@@ -127,7 +127,7 @@ class MainActivity : BaseActivity() {
                     model.refreshActivitySummary()
                 }
                 when (state.screen) {
-                    AccountScreen.WELCOME -> accessLink(R.id.txtRegistro, R.string.welcome_registration_link)
+                    AccountScreen.WELCOME -> accessLink(R.id.txtRegistro, R.string.welcome_registration_link, onHero = true)
                     AccountScreen.LOGIN -> accessLink(R.id.txtRegistro, R.string.ir_registro)
                     AccountScreen.REGISTER -> accessLink(R.id.txtIrLogin, R.string.ya_cuenta_texto)
                     AccountScreen.RECOVER -> accessLink(R.id.txtVolverLogin, R.string.volver_login)
@@ -169,7 +169,8 @@ class MainActivity : BaseActivity() {
                     val passwordContainer = layoutInflater.inflate(R.layout.dialog_eliminar_cuenta, null)
                     val password = passwordContainer.findViewById<EditText>(R.id.deletePassword)
                     passwordToggle(password, passwordContainer.findViewById(R.id.btnVerDeletePassword))
-                    MaterialAlertDialogBuilder(this).setTitle("Eliminar cuenta")
+                    MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_VuelveAMi_MaterialAlertDialog_Danger)
+                        .setTitle("Eliminar cuenta")
                         .setMessage("Se eliminarán tu acceso, perfil y foto. Esta acción no se puede deshacer. Confirma tu contraseña.")
                         .setView(passwordContainer).setNegativeButton("Cancelar", null)
                         .setPositiveButton("Eliminar cuenta") { _, _ ->
@@ -258,12 +259,13 @@ class MainActivity : BaseActivity() {
         super.onDestroy()
     }
 
-    /** XML marks the action; its color follows the shared hero palette. */
-    private fun accessLink(id: Int, resource: Int) {
+    /** XML marks the action; its color follows the shared semantic palette. */
+    private fun accessLink(id: Int, resource: Int, onHero: Boolean = false) {
         val label = findViewById<TextView>(id)
         val text = SpannableString(getText(resource))
+        val colorRes = if (onHero) R.color.app_on_primary else R.color.app_accent_text
         text.getSpans(0, text.length, Annotation::class.java).filter { it.key == "role" && it.value == "action" }.forEach {
-            text.setSpan(ForegroundColorSpan(ContextCompat.getColor(this, R.color.app_hero_link)),
+            text.setSpan(ForegroundColorSpan(ContextCompat.getColor(this, colorRes)),
                 text.getSpanStart(it), text.getSpanEnd(it), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
         label.text = text

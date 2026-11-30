@@ -291,7 +291,7 @@ class BusquedaAvanzadaActivity : BaseActivity() {
         if (mapKey == key) return
         mapKey = key
         map.clear()
-        TrainMapLayer.draw(map, state.catalogs.stations, state.groups.filter {
+        TrainMapLayer.draw(this, map, state.catalogs.stations, state.groups.filter {
             it.latitude != null && it.longitude != null
         }.map { it.stationId }.toSet(), resources.displayMetrics.density)
         val points: MutableList<LatLng> = mutableListOf<LatLng>()
@@ -299,12 +299,15 @@ class BusquedaAvanzadaActivity : BaseActivity() {
             val lat = group.latitude ?: continue; val lon = group.longitude ?: continue
             val point = LatLng(lat, lon)
             points.add(point)
-            val color = when {
-                group.lost > 0 && group.found > 0 -> android.graphics.Color.parseColor("#7B1FA2") // Ambos: Morado
-                group.lost > 0 -> android.graphics.Color.parseColor("#C62828") // Perdidos: Rojo
-                group.found > 0 -> android.graphics.Color.parseColor("#2E7D32") // Encontrados: Verde
-                else -> android.graphics.Color.parseColor("#64748B") // Estación sin publicaciones: Gris
-            }
+            val color = androidx.core.content.ContextCompat.getColor(
+                this,
+                when {
+                    group.lost > 0 && group.found > 0 -> R.color.app_map_both
+                    group.lost > 0 -> R.color.app_lost
+                    group.found > 0 -> R.color.app_found
+                    else -> R.color.app_map_station
+                }
+            )
             map.addMarker(MarkerOptions().position(point).title(group.station)
                 .snippet(getString(R.string.search_group_count, group.total, group.lost, group.found))
                 .icon(TrainMapLayer.labeledIcon(group.station, color, resources.displayMetrics.density))

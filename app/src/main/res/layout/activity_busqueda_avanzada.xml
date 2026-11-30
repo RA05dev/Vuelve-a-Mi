@@ -123,7 +123,7 @@
                         android:ellipsize="end"
                         android:textColor="@color/chip_text_selector"
                         app:backgroundTint="@color/chip_bg_todos"
-                        app:strokeColor="@color/app_found"
+                        app:strokeColor="@color/app_primary"
                         app:strokeWidth="1.5dp"
                         app:cornerRadius="20dp"
                         app:icon="@drawable/ic_chip_all"
@@ -192,7 +192,7 @@
                         app:iconSize="15dp"
                         app:iconPadding="4dp"
                         app:iconGravity="textStart"
-                        app:iconTint="@color/chip_icon_tint_green" />
+                        app:iconTint="@color/chip_icon_tint_found" />
                 </LinearLayout>
 
                 <!-- 3. Filtros avanzados (Una sola tarjeta unificada: cabecera + contenido) -->
@@ -523,12 +523,12 @@
                         android:textStyle="bold"
                         android:maxLines="1"
                         android:ellipsize="end"
-                        app:backgroundTint="@color/app_found"
-                        android:textColor="#FFFFFF"
+                        app:backgroundTint="@color/app_primary"
+                        android:textColor="@color/app_on_primary"
                         app:cornerRadius="21dp"
                         app:icon="@drawable/ic_search_query"
                         app:iconSize="18dp"
-                        app:iconTint="#FFFFFF"
+                        app:iconTint="@color/app_on_primary"
                         app:iconGravity="textStart"
                         app:iconPadding="6dp" />
 
@@ -659,7 +659,7 @@
                         android:layout_weight="1"
                         android:gravity="center_vertical"
                         android:drawableStart="@drawable/ic_search_map_marker"
-                        android:drawableTint="@color/app_map_lost"
+                        android:drawableTint="@color/app_lost"
                         android:drawablePadding="4dp"
                         android:text="@string/search_legend_lost"
                         android:textSize="12sp"
@@ -671,7 +671,7 @@
                         android:layout_weight="1"
                         android:gravity="center_vertical"
                         android:drawableStart="@drawable/ic_search_map_marker"
-                        android:drawableTint="@color/app_map_found"
+                        android:drawableTint="@color/app_found"
                         android:drawablePadding="4dp"
                         android:text="@string/search_legend_found"
                         android:textSize="12sp"
@@ -735,8 +735,8 @@
                         android:layout_marginTop="4dp"
                         android:text="@string/search_more"
                         android:visibility="gone"
-                        android:backgroundTint="@color/app_found"
-                        android:textColor="#FFFFFF"
+                        android:backgroundTint="@color/app_primary"
+                        android:textColor="@color/app_on_primary"
                         android:minHeight="46dp" />
                 </LinearLayout>
 
