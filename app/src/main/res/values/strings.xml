@@ -58,26 +58,17 @@
 
 
     <string name="app_name">Vuelve a Mí</string>
-    <string name="welcome">Encuentra información sobre objetos perdidos en la Línea Uno. La recuperación se realiza presencialmente en la estación.</string>
     <string name="nombre">Nombre</string>
     <string name="correo">Correo electrónico</string>
     <string name="contrasena">Contraseña</string>
-    <string name="contrasena_nueva">Nueva Contraseña</string>
-    <string name="recuperar">Recuperar contraseña</string>
     <string name="cerrar_sesion">Cerrar sesión</string>
     <string name="login_titulo">Inicia sesión</string>
     <string name="registro_titulo">Crea tu cuenta en Vuelve a Mí</string>
-    <string name="perfil_titulo">Mi perfil</string>
-    <string name="completar_titulo">Completa tu perfil</string>
     <string name="ingresar">Ingresar</string>
     <string name="registro_accion">Crear cuenta</string>
-    <string name="guardar">Guardar nombre</string>
-    <string name="completar">Guardar perfil y continuar</string>
     <string name="ir_registro">¿No tienes cuenta? <annotation key="role" value="action"><b><u>Regístrate</u></b></annotation></string>
-    <string name="ir_login">Ya tengo cuenta</string>
     <string name="saludo">Hola, %1$s</string>
     <string name="ya_cuenta_texto">¿Ya tienes cuenta? <annotation key="role" value="action"><b><u>Inicia sesión</u></b></annotation></string>
-    <string name="op_seguridad">Cambiar Contraseña</string>
     <string name="hint_telefono">Teléfono</string>
     <string name="volver_login">Volver a <annotation key="role" value="action"><b><u>inicio de sesión</u></b></annotation></string>
     <string name="recuperados">Recuperados</string>
@@ -91,18 +82,11 @@
     <string name="edit_profile_new_pass_hint">Ingresa la nueva contraseña</string>
     <string name="edit_profile_email_locked">Correo vinculado a tu cuenta (solo lectura)</string>
     <string name="enviar_codigo">Enviar enlace</string>
-    <string name="op_telefono">Editar teléfono</string>
-    <string name="seccion_ajustes">Información y Ajustes</string>
-    <string name="op_alertas">Alertas de búsqueda (próximamente)</string>
-    <string name="estado">Estado</string>
     <string name="correo_recuperar">Ingresa tu correo</string>
     <string name="cambiar_foto">Foto de perfil</string>
-    <string name="verificado">Verificado</string>
     <string name="hint_nombre">Nombre completo</string>
-    <string name="registro">¿No tienes una cuenta? Regístrate</string>
     <string name="recuperar_titulo">Recuperar contraseña</string>
     <string name="recuperar_texto">¿Olvidaste tu contraseña?</string>
-    <string name="btn_guardar">GUARDAR CAMBIOS</string>
     <string name="hint_correo">Correo electrónico</string>
     <string name="btn_editar_perfil">Editar perfil</string>
     <string name="profile_stat_publications">Publicaciones</string>
@@ -120,20 +104,13 @@
 
     <!-- UI GENERAL -->
     <string name="buscar_objeto">Buscar objeto</string>
-    <string name="lo_perdi">Lo perdí</string>
-    <string name="lo_encontre">Lo encontré</string>
     <string name="notificaciones">Notificaciones</string>
 
     <!-- SPINNER -->
-    <string name="espaniol">Español</string>
-    <string name="ingles">Inglés</string>
     <string name="cerrar">Cerrar</string>
-    <string name="estaciones">Estaciones</string>
     <string name="todos">Todos</string>
 
 
-    <string name="op_busqueda_avanzada">Busqueda Avanzada</string>
-    <string name="accesibilidad">Accesibilidad</string>
 
 
 
@@ -152,25 +129,16 @@
     <string name="pub_description_placeholder">Color, marca, estado, características del objeto…</string>
     <string name="pub_choose_on_map">Elegir en el mapa de Línea 1</string>
     <string name="pub_hide_map">Ocultar mapa de Línea 1</string>
-    <string name="pub_date_helper">Solo hasta la fecha de hoy</string>
     <string name="pub_photo_tap">Toca para adjuntar fotografía</string>
     <string name="pub_photo_privacy_hint">Evita mostrar documentos legibles o datos personales</string>
     <string name="pub_photo_change">Cambiar foto</string>
     <string name="pub_safety_agreement_short">Entiendo que la recuperación se realiza presencialmente con personal autorizado en la estación.</string>
     <string name="pub_back_home">Volver a Inicio</string>
-    <string name="pub_title_hint">Nombre del objeto (3 a 100 caracteres)</string>
-    <string name="pub_descripcion">Descripcion</string>
-    <string name="pub_description_hint">Descripción: color, marca y características (10 a 1500 caracteres)</string>
     <string name="pub_category">Categoría</string>
     <string name="pub_station">Estación del suceso</string>
-    <string name="pub_rango_fecha">Rango de fecha - hasta hoy</string>
     <string name="pub_date_hint">Fecha del suceso</string>
-    <string name="pub_choose_photo">Adjuntar fotografía</string>
     <string name="pub_publish">Publicar reporte</string>
     <string name="pub_photo_preview">Vista previa de la fotografía del objeto</string>
-    <string name="pub_photo_help">Adjunta una fotografía del objeto. Evita mostrar documentos legibles o datos personales.</string>
-    <string name="pub_safety_agreement">Entiendo que la recuperación se realiza presencialmente con personal autorizado en la estación, sin entregas entre usuarios.</string>
-    <string name="pub_select_option">Selecciona una opción</string>
     <string name="pub_retry_catalogs">Reintentar carga de categorías y estaciones</string>
     <string name="pub_loading_catalogs">Cargando categorías y estaciones…</string>
     <string name="pub_processing_photo">Preparando fotografía…</string>
@@ -193,7 +161,6 @@
 
 
     <!-- BUSCAR: filtros remotos, resultados y mapa -->
-    <string name="search_title">Búsqueda avanzada</string>
     <string name="search_text_hint">Nombre o descripción del objeto</string>
     <string name="search_hide_advanced">Ocultar filtros avanzados</string>
     <string name="search_show_advanced">Mostrar filtros avanzados</string>
@@ -218,8 +185,6 @@
     <string name="search_map_error">No se pudieron cargar las coincidencias del mapa. Pulsa Reintentar.</string>
     <string name="search_map_key_missing">Falta configurar la clave de Maps para este proyecto. La búsqueda en lista sigue disponible.</string>
     <string name="search_map_unavailable">No se pudo iniciar Google Maps. Comprueba Google Play Services, conexión y configuración de la clave.</string>
-    <string name="search_map_help">La línea une las estaciones de la Línea 1 de forma referencial; no representa el trazado exacto de las vías. Las etiquetas grises identifican estaciones sin reportes activos; los pines de colores agrupan resultados. Toca un pin y luego su nombre para consultarlos.</string>
-    <string name="station_search_hint">Escribe o elige una estación</string>
     <string name="station_select_placeholder">Selecciona una estación</string>
     <string name="station_sheet_title">Seleccionar estación</string>
     <string name="station_sheet_search_hint">Buscar estación</string>
@@ -227,7 +192,6 @@
     <string name="station_inline_unavailable">Mapa no disponible. Puedes buscar y seleccionar la estación en la lista.</string>
     <string name="station_map_selected">Estación seleccionada: %1$s</string>
     <string name="station_map_loading">Cargando estaciones…</string>
-    <string name="search_advanced_heading">Filtros avanzados</string>
     <string name="search_legend_lost">Perdidos</string>
     <string name="search_legend_found">Encontrados</string>
     <string name="search_legend_both">Ambos</string>
@@ -236,7 +200,6 @@
     <string name="search_all_stations">Todas las estaciones</string>
     <string name="search_group_count">%1$d publicaciones: %2$d perdidas y %3$d encontradas</string>
     <string name="search_group_list">Ver publicaciones de esta estación</string>
-    <string name="search_card_meta">%1$s · %2$s</string>
     <string name="search_loading">Buscando publicaciones…</string>
     <!-- SPRINT 4: reportes, detalle y gestión de publicaciones propias -->
     <!-- Reportes: comunidad y gestión personal. -->
@@ -251,7 +214,6 @@
     <string name="reports_withdrawn_mine_filter">Retiradas</string>
     <string name="reports_recovered_mine_filter">Recuperadas</string>
 
-    <string name="reports_title">Reportes</string>
     <string name="reports_mine">Mis publicaciones</string>
     <string name="reports_recovered">Recuperados</string>
     <string name="reports_active">Activa</string>
@@ -262,7 +224,6 @@
     <string name="reports_count">Publicaciones (%1$d)</string>
     <string name="reports_empty">No hay publicaciones en esta sección.</string>
     <string name="reports_error">No pudimos cargar los reportes. Revisa tu conexión y vuelve a intentar.</string>
-    <string name="reports_refresh">Actualizar reportes</string>
     <string name="reports_refresh_action">Actualizar</string>
     <string name="reports_loading">Cargando publicaciones…</string>
     <string name="reports_card_meta">%1$s · %2$s · %3$s</string>
@@ -285,21 +246,12 @@
     <string name="detail_time_hours">Hace %1$d h</string>
     <string name="detail_time_yesterday">Hace 1 día</string>
     <string name="detail_time_days">Hace %1$d días</string>
-    <string name="detail_section_data">Datos del reporte</string>
     <string name="detail_description_label">Descripción</string>
-    <string name="detail_info_heading">Información importante</string>
-    <string name="detail_manage_heading">Gestionar publicación</string>
-    <string name="detail_conversation_heading">Conversación</string>
     <string name="detail_consult_chat">Consultar por chat</string>
-    <string name="detail_category">Categoría: %1$s</string>
-    <string name="detail_station">Estación: %1$s</string>
-    <string name="detail_date">Fecha del suceso: %1$s</string>
-    <string name="detail_state">%1$s · %2$s</string>
     <string name="detail_loading">Cargando detalle…</string>
     <string name="detail_unavailable">Este reporte ya no está disponible o no tienes acceso.</string>
     <string name="detail_error">No se pudo cargar el detalle. Revisa tu conexión y vuelve a intentar.</string>
     <string name="detail_safety">La aplicación es informativa. La recuperación se realiza presencialmente en la estación mediante el protocolo de Línea 1. No coordines entregas directas ni compartas datos personales.</string>
-    <string name="detail_edit">Editar publicación</string>
     <string name="detail_withdraw">Retirar publicación</string>
     <string name="detail_withdraw_title">¿Retirar esta publicación?</string>
     <string name="detail_withdraw_message">Dejará de aparecer en Inicio, Buscar y los reportes públicos. La conservarás en Mis publicaciones como Retirada. Esta acción no marca el objeto como recuperado y no se puede deshacer desde la aplicación.</string>
@@ -315,11 +267,9 @@
     <string name="edit_report_conflict">El reporte cambió o ya no está activo. Vuelve al detalle, actualízalo y abre de nuevo la edición.</string>
     <string name="edit_report_load_error">No se pudo cargar la publicación para editarla. Regresa al detalle y vuelve a intentar.</string>
     <string name="edit_report_photo">Fotografía original de la publicación</string>
-    <string name="reports_back">Volver a Inicio</string>
     <string name="reports_cancel">Cancelar</string>
     <string name="reports_close">Cerrar</string>
     <string name="reports_date_invalid">Selecciona una fecha válida, igual o anterior a hoy.</string>
-    <string name="reports_withdrawn_tab">Retirados</string>
     <string name="reports_withdrawn_help">Aquí solo aparecen tus publicaciones retiradas.</string>
     <!-- Enlace sobre el fondo claro de bienvenida; las pantallas de acceso usan ir_registro. -->
     <string name="welcome_registration_link">¿No tienes cuenta? <annotation key="role" value="action"><b><u>Regístrate</u></b></annotation></string>
@@ -328,7 +278,6 @@
     <string name="messages_subtitle">Tus conversaciones</string>
     <string name="messages_search_hint">Buscar conversación</string>
     <string name="messages_filter_empty">No hay conversaciones que coincidan con tu búsqueda.</string>
-    <string name="messages_consult">Consultar sobre este objeto</string>
     <string name="messages_view">Ver mensajes</string>
     <string name="messages_empty">Aún no tienes conversaciones. Para iniciar una, abre una publicación de otra persona y pulsa Consultar sobre este objeto.</string>
     <string name="messages_error">No pudimos cargar los mensajes. Revisa tu conexión y vuelve a intentar.</string>
@@ -337,14 +286,11 @@
     <string name="messages_new">Aún no hay mensajes.</string>
     <string name="messages_author">Autor de la publicación</string>
     <string name="messages_consultant">Persona consultante</string>
-    <string name="messages_you">Tú</string>
-    <string name="messages_conversation_meta">Conversación con: %1$s · %2$s</string>
     <string name="messages_conversation_with">Conversación con %1$s</string>
     <string name="messages_participant_author">%1$s (autor)</string>
     <string name="messages_refresh">Actualizar mensajes</string>
     <string name="messages_back">Volver</string>
     <string name="chat_title">Consulta informativa</string>
-    <string name="chat_safety">Chat informativo. Entrega los objetos al personal de la estación y recupéralos allí. No coordines entregas directas ni compartas datos personales.</string>
     <string name="chat_safety_short">Chat informativo. Sigue el protocolo de Línea 1 y evita compartir datos personales.</string>
     <string name="chat_view_protocol">Ver protocolo</string>
     <string name="chat_protocol_title">Protocolo de Línea 1</string>
@@ -353,17 +299,14 @@
     <string name="chat_more_actions">Más opciones</string>
     <string name="chat_block_action">Bloquear conversación</string>
     <string name="chat_report_action">Reportar conversación</string>
-    <string name="chat_type_station">%1$s · %2$s</string>
     <string name="chat_readonly">Esta publicación ya no está activa. Puedes leer el historial, pero no enviar mensajes.</string>
     <string name="chat_send">Enviar mensaje</string>
-    <string name="chat_sending">Enviando…</string>
     <string name="chat_sent">Mensaje enviado.</string>
     <string name="chat_send_error">No pudimos confirmar el envío. Actualiza y reintenta el mismo mensaje si aún no aparece.</string>
     <string name="chat_load_error">No se pudo actualizar la conversación. Revisa tu conexión o vuelve a abrirla desde Mensajes.</string>
     <string name="chat_loading">Cargando conversación…</string>
     <string name="chat_empty">Todavía no hay mensajes en esta conversación.</string>
     <string name="chat_older">Cargar mensajes anteriores</string>
-    <string name="chat_message_meta">%1$s · %2$s</string>
     <string name="chat_unavailable">No se pudo abrir la conversación. Revisa que la publicación siga activa y que tengas acceso.</string>
     <!-- Chat: escritura libre, bloqueo y reporte -->
     <string name="chat_write_hint">Escribe tu mensaje…</string>
@@ -385,6 +328,4 @@
     <string name="chat_reason_data">Solicita o comparte datos personales</string>
     <string name="chat_reason_spam">Acoso, insultos o spam</string>
     <string name="chat_reason_other">Otro problema</string>
-    <!-- Selector de presentación de resultados en Buscar. -->
-    <string name="search_view_heading">Ver resultados como</string>
 </resources>

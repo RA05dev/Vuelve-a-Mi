@@ -76,18 +76,6 @@
         <item name="android:paddingTop">12dp</item>
         <item name="android:paddingBottom">12dp</item>
     </style>
-    <style name="Widget.VuelveAMi.Button.Danger" parent="Widget.VuelveAMi.Button.Primary">
-        <item name="backgroundTint">@color/button_danger_background</item>
-        <item name="android:textColor">@color/status_button_text</item>
-    </style>
-    <style name="Widget.VuelveAMi.Button.Lost" parent="Widget.VuelveAMi.Button.Primary">
-        <item name="backgroundTint">@color/button_lost_background</item>
-        <item name="android:textColor">@color/status_button_text</item>
-    </style>
-    <style name="Widget.VuelveAMi.Button.Found" parent="Widget.VuelveAMi.Button.Primary">
-        <item name="backgroundTint">@color/button_found_background</item>
-        <item name="android:textColor">@color/status_button_text</item>
-    </style>
     <style name="Widget.VuelveAMi.Input" parent="Widget.AppCompat.EditText">
         <item name="android:background">@drawable/bg_capsule_input</item>
         <item name="android:paddingStart">@dimen/input_padding_horizontal</item>
@@ -131,11 +119,6 @@
     <style name="TextAppearance.VuelveAMi.Caption" parent="TextAppearance.MaterialComponents.Caption">
         <item name="android:textSize">@dimen/text_caption</item>
         <item name="android:textColor">@color/app_text_secondary</item>
-    </style>
-    <style name="TextAppearance.VuelveAMi.Title" parent="TextAppearance.MaterialComponents.Headline6">
-        <item name="android:textSize">@dimen/text_title</item>
-        <item name="android:textColor">@color/app_text_primary</item>
-        <item name="android:textStyle">bold</item>
     </style>
 
     <!-- Estilos globales de botones para diálogos modales (MaterialAlertDialog) -->

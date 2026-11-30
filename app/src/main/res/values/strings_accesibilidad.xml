@@ -2,7 +2,6 @@
 <resources>
     <!-- Preferencias locales del Sprint 5. -->
     <string name="acc_title">Accesibilidad</string>
-    <string name="acc_back">Volver a Perfil</string>
     <string name="acc_theme_title">Apariencia</string>
     <string name="acc_theme_help">Elige el tema de la aplicación. Según el sistema sigue el modo claro u oscuro del teléfono.</string>
     <string name="acc_theme_system">Según el sistema</string>

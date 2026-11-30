@@ -11,5 +11,4 @@
     <dimen name="control_corner">24dp</dimen>
     <dimen name="input_padding_horizontal">16dp</dimen>
     <dimen name="input_padding_vertical">12dp</dimen>
-    <dimen name="navigation_min_height">70dp</dimen>
 </resources>

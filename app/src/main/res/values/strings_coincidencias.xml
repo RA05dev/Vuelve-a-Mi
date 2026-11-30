@@ -3,13 +3,10 @@
     <!-- Sprint 6: sugerencias basadas en una publicación propia activa. -->
     <string name="matches_title">Posibles coincidencias</string>
     <string name="matches_open">Ver coincidencias</string>
-    <string name="matches_help">Reportes de otras personas del tipo opuesto, con la misma categoría, en cualquier estación de la línea. Se admite una diferencia de hasta 5 días antes o después entre las fechas del suceso, porque pueden ser aproximadas. Son sugerencias: no confirman propiedad. Abre un reporte para consultar por el chat y respeta el protocolo de la estación.</string>
-    <string name="matches_help_short">Reportes de otras personas del tipo opuesto con la misma categoría y fechas cercanas (hasta 5 días de diferencia).</string>
     <string name="matches_loading">Buscando posibles coincidencias…</string>
     <string name="matches_empty">Sin coincidencias por ahora</string>
     <string name="matches_empty_subtitle">Te avisaremos cuando alguien registre un objeto similar.</string>
     <string name="matches_error">No pudimos cargar las coincidencias. Pulsa Actualizar para reintentar.</string>
-    <string name="matches_refresh">Actualizar coincidencias</string>
     <string name="matches_refresh_short">Actualizar</string>
     <string name="matches_count">%1$d sugerencias · %2$d mostradas (máximo 20). Primero fechas coherentes; luego cercanía de estación, similitud de texto y proximidad de fecha.</string>
     <string name="matches_date_warning">Revisar fechas: el hallazgo figura antes de la pérdida.</string>
