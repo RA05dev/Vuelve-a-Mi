@@ -24,7 +24,7 @@ class Sprint6SystemTest : QaSystemTestSupport() {
         onView(withId(R.id.btnRecuperarReporte)).perform(scrollTo(),click())
         onView(withId(R.id.recoverAcknowledged)).perform(click()); onView(withText(R.string.recover_confirm)).perform(click())
         waitFor(allOf(withId(R.id.detalleSoloLectura),isDisplayed())); capture("S61_recuperacion_confirmada")
-        onView(withId(R.id.detailBack)).perform(click())
+        onView(isRoot()).perform(pressBack())
         launch<ReportesActivity>(Intent(context,ReportesActivity::class.java))
         onView(withId(R.id.reportsMine)).perform(click()); onView(withId(R.id.reportsRecovered)).perform(click())
         waitFor(withText(value.title)); onView(withText(value.title)).perform(scrollTo())

@@ -25,7 +25,6 @@ class AccesibilidadActivity : BaseActivity() {
         text = findViewById(R.id.accText)
         showChoices(savedInstanceState?.getString("themeDraft") ?: AccessibilityPreferences.theme(this),
             savedInstanceState?.getString("textDraft") ?: AccessibilityPreferences.text(this))
-        findViewById<View>(R.id.btnVolverAccesibilidad).setOnClickListener { finish() }
         theme.setOnCheckedChangeListener { _, _ -> updateStatus() }
         text.setOnCheckedChangeListener { _, _ -> updateStatus() }
         findViewById<View>(R.id.btnGuardarAccesibilidad).setOnClickListener { save(themeChoice(),textChoice()) }
@@ -57,7 +56,7 @@ class AccesibilidadActivity : BaseActivity() {
         AccessibilityPreferences.save(this,mode,size)
         intent.putExtra("preferencesSaved",true)
         updateStatus()
-        AppCompatDelegate.setDefaultNightMode(AccessibilityPreferences.mode(this))
+        AccessibilityPreferences.applyTheme(this)
         // A theme change may already have scheduled recreation; otherwise refresh the font resources.
         window.decorView.post { if (!isChangingConfigurations) refreshTextPreferences() }
     }

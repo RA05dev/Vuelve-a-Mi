@@ -49,7 +49,7 @@ class Sprint2UnitCasesTest {
         Dispatchers.setMain(dispatcher)
         mockkObject(PublicationImageProcessor)
         coEvery { PublicationImageProcessor.jpeg(resolver, uri) } returns photoBytes
-        every { PublicationImageProcessor.thumbnail(photoBytes) } returns preview
+        every { PublicationImageProcessor.preview(photoBytes) } returns preview
     }
 
     /** Restaura el hilo principal y elimina las simulaciones al terminar cada caso. */

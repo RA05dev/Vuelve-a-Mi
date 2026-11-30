@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/app_background"
+    android:background="@color/app_surface"
     android:fillViewport="false">
     <LinearLayout
         android:layout_width="match_parent"
@@ -99,14 +99,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@drawable/bg_pill_red"
+            android:background="@drawable/bg_badge_lost_soft"
             android:padding="12dp"
             android:text="@string/linea1_nota_cierre"
-            android:textColor="@color/app_text_primary"
+            android:textColor="@color/app_error_text"
             android:textSize="@dimen/text_caption"
-            android:textStyle="italic"
-            android:gravity="center"
-            app:backgroundTint="@color/app_error_container" />
-        <!-- Rojo muy suave de fondo -->
+            android:textStyle="bold"
+            android:gravity="center" />
     </LinearLayout>
 </ScrollView>

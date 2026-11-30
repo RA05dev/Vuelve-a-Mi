@@ -77,7 +77,7 @@ class PublicationFormViewModel @JvmOverloads constructor(
         viewModelScope.launch {
             try {
                 val bytes = PublicationImageProcessor.jpeg(resolver, uri)
-                val preview = withContext(imageDispatcher) { PublicationImageProcessor.thumbnail(bytes) }
+                val preview = withContext(imageDispatcher) { PublicationImageProcessor.preview(bytes) }
                 check(preview != null)
                 jpeg = bytes
                 mutable.value = current.copy(photo = preview)

@@ -20,7 +20,7 @@
         android:id="@+id/logo"
         android:layout_width="250dp"
         android:layout_height="250dp"
-        android:src="@drawable/logo"
+        android:src="@drawable/logo_blanco"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="40dp" />
     <!-- BOTÓN INGRESAR -->
@@ -40,7 +40,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/welcome_registration_link"
-        android:textColor="@color/app_on_hero"
+        android:textColor="@color/app_on_primary"
         android:textSize="@dimen/text_body_large"
         android:textStyle="normal"
         android:layout_centerHorizontal="true"

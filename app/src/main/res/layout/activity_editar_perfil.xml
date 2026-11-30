@@ -1,215 +1,324 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_background">
-    <ScrollView
+    android:background="@color/app_background"
+    android:orientation="vertical">
+
+    <!-- Cabecera compacta con flecha Atrás y título -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56dp"
+        android:background="@color/app_background"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="4dp">
+
+        <ImageButton
+            android:id="@+id/btnEditarPerfilVolver"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/app_text_primary"
+            android:padding="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/messages_back" />
+
+        <TextView
+            android:id="@+id/txtTituloPantalla"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="16dp"
+            android:text="@string/titulo_editar_perfil"
+            android:textColor="@color/app_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/app_outline"
+        android:alpha="0.16"
+        android:importantForAccessibility="no" />
+
+    <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollViewEditar"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:clipToPadding="false"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:clipToPadding="false">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="24dp">
-            <TextView
-                android:id="@+id/txtTituloPantalla"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="40dp"
-                android:text="@string/titulo_editar_perfil"
-                android:textColor="@color/app_text_primary"
-                android:textSize="@dimen/text_title"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/imgEditarFoto"
-                android:layout_width="110dp"
-                android:layout_height="110dp"
-                android:scaleType="centerCrop"
-                android:src="@drawable/foto_perfil"
-                app:cornerSize="55dp"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.LargeComponent"
-                app:strokeColor="@color/app_accent_text"
-                app:strokeWidth="2dp" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/cambiar_foto"
-                android:textColor="@color/app_accent_text"
-                android:textSize="@dimen/text_caption"
-                android:textStyle="bold" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginTop="30dp"
-                android:text="@string/hint_nombre"
-                android:textColor="@color/app_text_primary"
-                android:textSize="@dimen/text_body" />
-            <EditText
-                android:id="@+id/editNombre"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:background="@drawable/bg_capsule_input"
-                android:hint="Juan Pérez"
-                android:inputType="textPersonName"
-                android:minHeight="55dp"
-                android:textColor="@color/app_text_primary"
-                android:textColorHint="@color/app_text_hint"
-                style="@style/Widget.VuelveAMi.Input"
-                android:textSize="@dimen/text_body_large" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginTop="15dp"
-                android:text="@string/hint_correo"
-                android:textColor="@color/app_text_primary"
-                android:textSize="@dimen/text_body" />
-            <EditText
-                android:id="@+id/editCorreo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:background="@drawable/bg_capsule_input"
-                android:enabled="false"
-                android:hint="juan@gmail.com"
-                android:inputType="textEmailAddress"
-                android:minHeight="55dp"
-                android:textColor="@color/app_text_primary"
-                android:textColorHint="@color/app_text_hint"
-                style="@style/Widget.VuelveAMi.Input"
-                android:textSize="@dimen/text_body_large" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginTop="15dp"
-                android:text="@string/hint_telefono"
-                android:textColor="@color/app_text_primary"
-                android:textSize="@dimen/text_body" />
-            <EditText
-                android:id="@+id/editTelefono"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:background="@drawable/bg_capsule_input"
-                android:hint="999 888 777"
-                android:inputType="phone"
-                android:minHeight="55dp"
-                android:textColor="@color/app_text_primary"
-                android:textColorHint="@color/app_text_hint"
-                style="@style/Widget.VuelveAMi.Input"
-                android:textSize="@dimen/text_body_large" />
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginTop="15dp"
-                android:text="@string/contrasena"
-                android:textColor="@color/app_text_primary"
-                android:textSize="@dimen/text_body" />
+            android:paddingHorizontal="20dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="28dp">
+
+            <!-- Fotografía circular con botón superpuesto de cámara -->
             <FrameLayout
-                android:id="@+id/currentPasswordContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/imgEditarFoto"
+                    android:layout_width="108dp"
+                    android:layout_height="108dp"
+                    android:padding="3dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/foto_perfil"
+                    android:contentDescription="@string/edit_profile_change_photo"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.Circle"
+                    app:strokeColor="@color/app_accent_text"
+                    app:strokeWidth="2.5dp" />
+
+                <ImageButton
+                    android:id="@+id/btnEditarFotoCamara"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_gravity="bottom|end"
+                    android:background="@drawable/bg_profile_camera_badge"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_camera_outline"
+                    app:tint="@color/app_on_primary"
+                    android:contentDescription="@string/edit_profile_change_photo" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/txtCambiarFoto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:minHeight="36dp"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/edit_profile_change_photo"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="13.5sp" />
+
+            <!-- SECCIÓN: DATOS PERSONALES -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:minHeight="55dp">
-                <EditText
+                android:layout_marginTop="18dp"
+                android:text="@string/edit_profile_section_personal"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
+
+            <!-- Nombre completo -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEditNombre"
+                style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:hint="@string/hint_nombre"
+                app:startIconDrawable="@drawable/ic_profile_outline"
+                app:startIconTint="@color/app_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editNombre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:inputType="textPersonName|textCapWords"
+                    android:singleLine="true"
+                    android:minHeight="48dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="@color/app_text_primary"
+                    android:textSize="@dimen/text_body_large" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Correo electrónico (solo lectura con fondo tenue y candado a la derecha) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEditCorreo"
+                style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/hint_correo"
+                app:boxBackgroundColor="@color/app_input_readonly_bg"
+                app:startIconDrawable="@drawable/ic_mail_outline"
+                app:startIconTint="@color/app_text_secondary"
+                app:endIconMode="custom"
+                app:endIconDrawable="@drawable/ic_lock_outline"
+                app:endIconTint="@color/app_text_secondary"
+                app:endIconContentDescription="@string/edit_profile_email_locked">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editCorreo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:clickable="false"
+                    android:longClickable="false"
+                    android:cursorVisible="false"
+                    android:inputType="none"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    android:minHeight="48dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="@color/app_text_secondary"
+                    android:textSize="@dimen/text_body_large" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Teléfono -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilEditTelefono"
+                style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="@string/hint_telefono"
+                app:startIconDrawable="@drawable/ic_phone_outline"
+                app:startIconTint="@color/app_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/editTelefono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:inputType="phone"
+                    android:singleLine="true"
+                    android:minHeight="48dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="@color/app_text_primary"
+                    android:textSize="@dimen/text_body_large" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="16dp"
+                android:background="@color/app_outline"
+                android:alpha="0.18"
+                android:importantForAccessibility="no" />
+
+            <!-- SECCIÓN: SEGURIDAD Y CONTRASEÑA -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/edit_profile_section_security"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
+
+            <!-- Contraseña actual (inicia vacía con placeholder y botón ojo) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/currentPasswordContainer"
+                style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:hint="@string/edit_profile_current_pass_label"
+                app:placeholderText="@string/edit_profile_current_pass_hint"
+                app:startIconDrawable="@drawable/ic_lock_outline"
+                app:startIconTint="@color/app_text_secondary"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/app_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editContraseña"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_capsule_input"
-                    android:hint="Contraseña actual"
+                    android:background="@null"
                     android:inputType="textPassword"
-                    android:minHeight="55dp"
-                    android:textColor="@color/app_text_primary"
-                    android:textColorHint="@color/app_text_hint"
+                    android:singleLine="true"
                     android:saveEnabled="false"
-                    style="@style/Widget.VuelveAMi.Input"
-                    android:textSize="@dimen/text_body_large"
-                    android:paddingEnd="64dp" />
-                <ImageButton
-                    android:id="@+id/btnVerPasswordActual"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_gravity="end|center_vertical"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/mostrar_contrasena"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_visibility" />
-            </FrameLayout>
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginTop="15dp"
-                android:text="@string/contrasena_nueva"
-                android:textColor="@color/app_text_primary"
-                android:textSize="@dimen/text_body" />
-            <FrameLayout
+                    android:importantForAutofill="no"
+                    android:minHeight="48dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="@color/app_text_primary"
+                    android:textSize="@dimen/text_body_large" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Nueva contraseña (inicia vacía con placeholder y botón ojo) -->
+            <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/newPasswordContainer"
+                style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:minHeight="55dp">
-                <EditText
+                android:layout_marginTop="12dp"
+                android:hint="@string/edit_profile_new_pass_label"
+                app:placeholderText="@string/edit_profile_new_pass_hint"
+                app:startIconDrawable="@drawable/ic_key_outline"
+                app:startIconTint="@color/app_text_secondary"
+                app:endIconMode="password_toggle"
+                app:endIconTint="@color/app_text_secondary">
+
+                <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editContraseñaNueva"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_capsule_input"
-                    android:hint="Nueva Contraseña"
+                    android:background="@null"
                     android:inputType="textPassword"
-                    android:minHeight="55dp"
-                    android:textColor="@color/app_text_primary"
-                    android:textColorHint="@color/app_text_hint"
+                    android:singleLine="true"
                     android:saveEnabled="false"
-                    style="@style/Widget.VuelveAMi.Input"
-                    android:textSize="@dimen/text_body_large"
-                    android:paddingEnd="64dp" />
-                <ImageButton
-                    android:id="@+id/btnVerPasswordNueva"
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
-                    android:layout_gravity="end|center_vertical"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/mostrar_contrasena"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_visibility"
-                    app:tint="@color/app_text_primary" />
-            </FrameLayout>
-            <Button
+                    android:importantForAutofill="no"
+                    android:minHeight="48dp"
+                    android:paddingVertical="12dp"
+                    android:textColor="@color/app_text_primary"
+                    android:textSize="@dimen/text_body_large" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Botón principal Guardar cambios -->
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnGuardarPerfil"
+                style="@style/Widget.MaterialComponents.Button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="40dp"
-                android:text="@string/btn_guardar"
-                style="@style/Widget.VuelveAMi.Button.Primary"
-                android:minHeight="60dp" />
+                android:layout_marginTop="24dp"
+                android:minHeight="54dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="@string/edit_report_save"
+                android:textAllCaps="false"
+                android:textColor="@color/app_on_primary"
+                android:textSize="15.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/app_primary"
+                app:cornerRadius="27dp" />
+
             <ProgressBar
                 android:id="@+id/progress"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
                 android:visibility="gone" />
+
             <TextView
                 android:id="@+id/txtEstado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
+                android:gravity="center_horizontal"
                 android:accessibilityLiveRegion="polite"
-                android:textColor="@color/app_text_primary" />
+                android:textColor="@color/app_text_secondary"
+                android:textSize="13.5sp"
+                android:visibility="gone" />
         </LinearLayout>
-    </ScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

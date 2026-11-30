@@ -12,12 +12,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="20dp">
-        <Button
-            android:id="@+id/btnVolverAccesibilidad"
-            style="@style/Widget.VuelveAMi.Button.Text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/acc_back" />
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

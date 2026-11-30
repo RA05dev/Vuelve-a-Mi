@@ -1,19 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/matchesSection" android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:orientation="vertical" android:layout_marginTop="24dp" android:visibility="gone">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/matches_title" android:textSize="@dimen/text_title_small"
-        android:textStyle="bold" android:textColor="@color/app_text_primary" />
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/matches_help" android:textSize="@dimen/text_body"
-        android:textColor="@color/app_text_secondary" android:layout_marginTop="8dp" />
-    <Button android:id="@+id/matchesRefresh" style="@style/Widget.VuelveAMi.Button.Outlined"
-        android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/matches_refresh" />
-    <ProgressBar android:id="@+id/matchesProgress" android:layout_width="32dp" android:layout_height="32dp"
-        android:layout_gravity="center_horizontal" android:visibility="gone" />
-    <TextView android:id="@+id/matchesStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textSize="@dimen/text_body" android:textColor="@color/app_text_secondary" android:accessibilityLiveRegion="polite" />
-    <LinearLayout android:id="@+id/matchesResults" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:layout_marginTop="12dp" />
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/matchesSection"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="22dp"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <!-- Fila de encabezado: título + Actualizar en azul -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/matches_title"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/app_text_primary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/matchesRefresh"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/touch_target"
+            android:minWidth="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="8dp"
+            android:text="@string/matches_refresh_short"
+            android:textAllCaps="false"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/app_info_text"
+            app:icon="@drawable/ic_clear_filters"
+            app:iconSize="18dp"
+            app:iconTint="@color/app_info_text"
+            app:iconGravity="textEnd"
+            app:iconPadding="6dp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/matchesProgress"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:visibility="gone" />
+
+    <!-- Estado vacío / resumen: ícono a la izquierda y textos a la derecha -->
+    <LinearLayout
+        android:id="@+id/matchesEmptyContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:id="@+id/matchesEmptyIcon"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginEnd="14dp"
+            android:src="@drawable/ic_search_sparkles"
+            app:tint="@color/app_text_secondary"
+            android:importantForAccessibility="no" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/matchesStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/app_text_primary"
+                android:accessibilityLiveRegion="polite" />
+
+            <TextView
+                android:id="@+id/matchesEmptySubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/matches_empty_subtitle"
+                android:textSize="12.5sp"
+                android:textColor="@color/app_text_secondary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/matchesResults"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="6dp" />
 </LinearLayout>

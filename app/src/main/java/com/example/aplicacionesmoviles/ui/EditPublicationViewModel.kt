@@ -13,11 +13,12 @@ import java.util.Locale
 
 data class EditPublicationState(val loading: Boolean = false, val saving: Boolean = false, val loaded: Boolean = false,
     val categories: List<PublicationOption> = emptyList(), val stations: List<PublicationOption> = emptyList(),
+    val mapStations: List<SearchStation> = emptyList(), val type: String = "",
     val date: String = "", val photo: Bitmap? = null, val message: Int? = null, val done: Boolean = false)
 class EditPublicationViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val repo = ReportsRepository()
     private val catalogs = PublicationRepository()
-    private val photos = PublicationThumbnails()
+    private val photos = PublicationThumbnails(maxSize = 1600)
     private val id = saved.get<String>("publicationId").orEmpty()
     private val mutable = MutableLiveData(EditPublicationState(date = saved["editDate"] ?: ""))
     val state: LiveData<EditPublicationState> = mutable
@@ -53,7 +54,11 @@ class EditPublicationViewModel(private val saved: SavedStateHandle) : ViewModel(
                     title = item.title; description = item.description; category = item.categoryId; station = item.stationId
                     saved["editRevision"] = item.revision; saved["editDate"] = item.date
                 }
-                mutable.value = current.copy(loading = false, loaded = true, categories = options.categories, stations = options.stations, date = saved["editDate"] ?: item.date)
+                mutable.value = current.copy(
+                    loading = false, loaded = true,
+                    categories = options.categories, stations = options.stations, mapStations = options.mapStations,
+                    type = item.type, date = saved["editDate"] ?: item.date
+                )
                 try {
                     val image = photos.get(item.photoPath)
                     if (FirebaseAuth.getInstance().currentUser?.uid == uid) mutable.value = current.copy(photo = image)

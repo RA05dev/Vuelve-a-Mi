@@ -21,8 +21,8 @@ android {
         manifestPlaceholders["MAPS_API_KEY"] = mapsKey
         buildConfigField("boolean", "MAPS_CONFIGURED", mapsKey.isNotEmpty().toString())
         targetSdk = 34
-        versionCode = 6
-        versionName = "0.6.0"
+        versionCode = 7
+        versionName = "0.7.0"
         buildConfigField("String", "SUPABASE_URL", "\"${localConfig.getProperty("SUPABASE_URL", "")}\"")
         buildConfigField("String", "SUPABASE_KEY", "\"${localConfig.getProperty("SUPABASE_PUBLISHABLE_KEY", "")}\"")
     }
@@ -36,6 +36,7 @@ dependencies {
     // Same SDK used by the original project, compatible with this SDK 34 base.
     implementation("com.google.android.gms:play-services-maps:19.0.0")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.0")

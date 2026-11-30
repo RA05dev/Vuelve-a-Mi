@@ -46,7 +46,7 @@ class Sprint4SystemTest : QaSystemTestSupport() {
         onView(withId(R.id.btnRetirarReporte)).perform(scrollTo(),click())
         onView(withText(R.string.detail_withdraw)).perform(click())
         waitFor(allOf(withId(R.id.detalleSoloLectura),isDisplayed())); capture("S42_reporte_retirado")
-        onView(withId(R.id.detailBack)).perform(click())
+        onView(isRoot()).perform(pressBack())
         launch<BusquedaAvanzadaActivity>(Intent(context,BusquedaAvanzadaActivity::class.java))
         waitFor(allOf(withId(R.id.btnAplicarFiltros),isEnabled()))
         onView(withId(R.id.etBusquedaTitulo)).perform(scrollTo(),replaceText(campaign),closeSoftKeyboard())

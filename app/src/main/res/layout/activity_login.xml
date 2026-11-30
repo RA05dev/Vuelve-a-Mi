@@ -22,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/ir_registro"
-        android:textColor="@color/app_on_hero"
+        android:textColor="@color/app_on_primary"
         android:textSize="@dimen/text_body_large"
         android:textStyle="normal"
         android:layout_centerHorizontal="true"
@@ -141,6 +141,8 @@
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:layout_gravity="center"
+                    android:layout_marginTop="8dp"
+                    android:indeterminate="true"
                     android:visibility="gone" />
                 <TextView
                     android:id="@+id/txtEstado"

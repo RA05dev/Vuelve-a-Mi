@@ -1,14 +1,22 @@
 package com.example.aplicacionesmoviles.ui
 
-import android.graphics.Color
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Typeface
 import android.graphics.Path
+import android.graphics.Typeface
+import androidx.core.content.ContextCompat
+import com.example.aplicacionesmoviles.R
 import com.example.aplicacionesmoviles.data.SearchStation
 import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.model.*
+import com.google.android.gms.maps.model.BitmapDescriptor
+import com.google.android.gms.maps.model.BitmapDescriptorFactory
+import com.google.android.gms.maps.model.LatLng
+import com.google.android.gms.maps.model.Marker
+import com.google.android.gms.maps.model.MarkerOptions
+import com.google.android.gms.maps.model.PolylineOptions
 
 /** Recorrido referencial entre estaciones, respetando el orden del catálogo del servidor. */
 object TrainMapLayer {
@@ -20,27 +28,39 @@ object TrainMapLayer {
     }
 
     /** Los marcadores con resultados se dibujan aparte para conservar sus colores y acciones. */
-    fun draw(map: GoogleMap, stations: List<SearchStation>, excludedMarkers: Set<String> = emptySet(), density: Float = 1f): Map<String, Marker> {
+    fun draw(
+        context: Context,
+        map: GoogleMap,
+        stations: List<SearchStation>,
+        excludedMarkers: Set<String> = emptySet(),
+        density: Float = 1f,
+    ): Map<String, Marker> {
+        val routeColor = ContextCompat.getColor(context, R.color.app_line1_route)
         // No unir saltando estaciones sin coordenadas: evitaría representar falsamente ese tramo.
         stations.zipWithNext().forEach { (from, to) ->
             val a = position(from); val b = position(to)
-            if (a != null && b != null) map.addPolyline(PolylineOptions().add(a, b)
-                .color(Color.parseColor("#188038")).width(8f).zIndex(0f))
+            if (a != null && b != null) map.addPolyline(
+                PolylineOptions().add(a, b).color(routeColor).width(8f).zIndex(0f)
+            )
         }
         return stations.mapNotNull { station ->
             val point = position(station) ?: return@mapNotNull null
             if (station.id in excludedMarkers) return@mapNotNull null
-            val marker = map.addMarker(MarkerOptions().position(point).title(station.name)
-                .icon(stationIcon(station.name, false, density)).anchor(0.5f, 1f).zIndex(1f))
-                ?: return@mapNotNull null
+            val marker = map.addMarker(
+                MarkerOptions().position(point).title(station.name)
+                    .icon(stationIcon(context, station.name, false, density)).anchor(0.5f, 1f).zIndex(1f)
+            ) ?: return@mapNotNull null
             marker.tag = station.id
             station.id to marker
         }.toMap()
     }
 
     /** Pin con nombre permanente sobre transparencia, sin una tarjeta que oculte el mapa. */
-    fun stationIcon(name: String, selected: Boolean, density: Float): BitmapDescriptor {
-        val color = if (selected) Color.parseColor("#1565C0") else Color.parseColor("#64748B")
+    fun stationIcon(context: Context, name: String, selected: Boolean, density: Float): BitmapDescriptor {
+        val color = ContextCompat.getColor(
+            context,
+            if (selected) R.color.app_accent_text else R.color.app_map_station
+        )
         return labeledIcon(name, color, density)
     }
 

@@ -20,6 +20,9 @@ import com.google.android.material.chip.ChipGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /** Binds the XML home to authenticated publications and the account state. */
 class HomeController(private val activity: MainActivity, private val model: AccountViewModel, private val feed: PublicationsViewModel) {
@@ -30,6 +33,9 @@ class HomeController(private val activity: MainActivity, private val model: Acco
     private val favorite = activity.findViewById<MaterialCheckBox>(R.id.checkMiEstacion)
     private val filters = activity.findViewById<ChipGroup>(R.id.homeFilterGroup)
     private val cards = activity.findViewById<LinearLayout>(R.id.homePublicationCards)
+    private val swipeRefresh = activity.findViewById<androidx.swiperefreshlayout.widget.SwipeRefreshLayout>(R.id.homeSwipeRefresh).apply {
+        setOnRefreshListener { feed.refresh() }
+    }
     private val loading get() = accountLoading || feedState.loading
     private var accountLoading = true
     private var feedState = PublicationsState()
@@ -38,7 +44,7 @@ class HomeController(private val activity: MainActivity, private val model: Acco
 
     init {
         activity.findViewById<View>(R.id.navHome).isSelected = true
-        spinner.adapter = ArrayAdapter.createFromResource(activity, R.array.home_estaciones, R.layout.spinner_estacion_selected)
+        spinner.adapter = ArrayAdapter.createFromResource(activity, R.array.home_estaciones, R.layout.spinner_home_station_selected)
             .apply { setDropDownViewResource(R.layout.spinner_estacion_dropdown) }
         val initial = stations.indexOf(preferences.getString(favoriteKey, null)).coerceAtLeast(0)
         spinner.setSelection(initial)
@@ -82,13 +88,23 @@ class HomeController(private val activity: MainActivity, private val model: Acco
         bind(R.id.navMisReportes) { activity.openReports() }
         bind(R.id.btnPerdi) { activity.openPublication("PERDIDO") }
         bind(R.id.btnEncontre) { activity.openPublication("ENCONTRADO") }
+        // Cada tarjeta se anuncia como un único botón con título y explicación.
+        for (id in listOf(R.id.btnPerdi, R.id.btnEncontre)) {
+            androidx.core.view.ViewCompat.setAccessibilityDelegate(activity.findViewById(id),
+                object : androidx.core.view.AccessibilityDelegateCompat() {
+                    override fun onInitializeAccessibilityNodeInfo(host: View, info: androidx.core.view.accessibility.AccessibilityNodeInfoCompat) {
+                        super.onInitializeAccessibilityNodeInfo(host, info)
+                        info.className = android.widget.Button::class.java.name
+                    }
+                })
+        }
         bind(R.id.btnMensajes) { activity.openMessages() }
         bind(R.id.imgNoti) {
             MaterialAlertDialogBuilder(activity).setTitle(R.string.notificaciones)
                 .setView(R.layout.dialog_notificaciones).setPositiveButton(R.string.cerrar, null).show()
         }
         bind(R.id.btnServicio) { showLineInfo() }
-        bind(R.id.txtInfoTren) { showLineInfo() }
+        bind(R.id.btnVerTodasInicio) { activity.openReports() }
         bind(R.id.homeRetry) { feed.refresh() }
     }
 
@@ -111,7 +127,12 @@ class HomeController(private val activity: MainActivity, private val model: Acco
     }
 
     private fun renderPublications() {
-        activity.findViewById<View>(R.id.homeProgress).visibility = if (loading) View.VISIBLE else View.GONE
+        swipeRefresh.isRefreshing = loading
+        val showProgress = loading
+        activity.findViewById<View>(R.id.homeProgress).apply {
+            visibility = if (showProgress) View.VISIBLE else View.GONE
+            if (showProgress) startShimmerPulse() else stopShimmerPulse()
+        }
         activity.findViewById<View>(R.id.homeRetry).visibility = if (feedState.error && !loading) View.VISIBLE else View.GONE
         val publications = feedState.items
         val checked = filters.checkedChipId
@@ -139,14 +160,22 @@ class HomeController(private val activity: MainActivity, private val model: Acco
                 else -> R.string.home_sin_publicaciones
             })
         }
+        val dateFormatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
         for (item in results) {
             val card = activity.layoutInflater.inflate(R.layout.item_publicacion_inicio, cards, false)
             card.findViewById<TextView>(R.id.txtNombreObjeto).text = item.title
             card.findViewById<TextView>(R.id.txtDescripcion).text = item.description
             card.findViewById<TextView>(R.id.txtEstacion).text = item.station
             card.findViewById<TextView>(R.id.txtTipo).apply {
-                setText(if (item.type == HomePublication.Type.PERDIDO) R.string.perdidos else R.string.encontrados)
+                setText(if (item.type == HomePublication.Type.PERDIDO) R.string.search_lost else R.string.search_found)
                 setBackgroundResource(if (item.type == HomePublication.Type.PERDIDO) R.drawable.bg_pill_red else R.drawable.bg_pill_green)
+            }
+            val dateRow = card.findViewById<View>(R.id.rowFechaInicio)
+            if (item.createdAt > 0L) {
+                dateRow.visibility = View.VISIBLE
+                card.findViewById<TextView>(R.id.txtFechaInicio).text = dateFormatter.format(Date(item.createdAt))
+            } else {
+                dateRow.visibility = View.GONE
             }
             val image = card.findViewById<ImageView>(R.id.imgObjeto)
             imageJobs += activity.lifecycleScope.launch {

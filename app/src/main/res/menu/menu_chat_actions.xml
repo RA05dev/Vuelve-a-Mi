@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_view_publication"
+        android:icon="@drawable/ic_description"
+        android:title="@string/chat_action_view_publication" />
+    <item
+        android:id="@+id/action_refresh_messages"
+        android:icon="@drawable/ic_clear_filters"
+        android:title="@string/messages_refresh" />
+    <item
+        android:id="@+id/action_block_conversation"
+        android:icon="@drawable/ic_block"
+        android:title="@string/chat_block_action" />
+    <item
+        android:id="@+id/action_report_conversation"
+        android:icon="@drawable/ic_flag_report"
+        android:title="@string/chat_report_action" />
+</menu>

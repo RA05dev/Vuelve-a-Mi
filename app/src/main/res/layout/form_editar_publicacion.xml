@@ -4,137 +4,380 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="28dp">
+
+    <!-- Nota informativa breve -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="@string/edit_report_help"
+        android:textColor="@color/app_text_secondary"
+        android:textSize="13sp"
+        android:lineSpacingExtra="2dp" />
+
+    <!-- Estado de carga / error / reintento -->
     <ProgressBar
         android:id="@+id/pubProgress"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
         android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
         android:visibility="gone" />
+
     <TextView
         android:id="@+id/pubEstado"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:textColor="@color/app_text_primary"
-        android:accessibilityLiveRegion="polite" />
-    <Button
+        android:layout_marginBottom="10dp"
+        android:gravity="center_horizontal"
+        android:textColor="@color/app_text_secondary"
+        android:textSize="13.5sp"
+        android:accessibilityLiveRegion="polite"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/pubRecargar"
+        style="@style/Widget.VuelveAMi.Button.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="14dp"
         android:text="@string/pub_retry_catalogs"
-        android:visibility="gone"
-        style="@style/Widget.VuelveAMi.Button.Primary" />
-    <EditText
-        android:id="@+id/pubNombre"
+        android:visibility="gone" />
+
+    <!-- SECCIÓN 1: INFORMACIÓN DEL OBJETO -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_capsule_input"
-        android:hint="@string/pub_title_hint"
-        android:textColorHint="@color/app_text_hint"
-        android:textColor="@color/app_text_primary"
-        android:layout_marginBottom="16dp"
-        android:inputType="textCapSentences"
-        android:maxLength="100"
-        style="@style/Widget.VuelveAMi.Input"
-        android:textSize="@dimen/text_body_large"
-        android:minHeight="54dp" />
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/pub_category"
-        android:textColor="@color/app_accent_text"
-        android:textSize="@dimen/text_caption"
-        android:layout_marginStart="12dp"
-        android:layout_marginBottom="4dp" />
-    <FrameLayout
+        android:background="@drawable/bg_pub_section_header"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="7dp">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_cube_object"
+            app:tint="@color/app_accent_text"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/pub_section_object"
+            android:textColor="@color/app_text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.04" />
+    </LinearLayout>
+
+    <!-- 1. Nombre del objeto -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPubNombre"
+        style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_capsule_input"
-        android:layout_marginBottom="16dp"
-        android:minHeight="54dp">
-        <Spinner
+        android:layout_marginTop="12dp"
+        android:hint="@string/pub_name_label"
+        app:placeholderText="@string/pub_name_placeholder"
+        app:counterEnabled="true"
+        app:counterMaxLength="100">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/pubNombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:inputType="textCapSentences"
+            android:maxLength="100"
+            android:maxLines="1"
+            android:minHeight="48dp"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="12dp"
+            android:textColor="@color/app_text_primary"
+            android:textSize="@dimen/text_body_large" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- 2. Categoría -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPubCategoria"
+        style="@style/Widget.VuelveAMi.TextInputLayout.Dropdown"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:hint="@string/pub_category"
+        app:placeholderText="@string/pub_category_placeholder">
+
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
             android:id="@+id/pubCategoria"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/app_text_secondary"
-            android:paddingHorizontal="16dp"
-            android:popupBackground="@color/app_surface"
-            android:minHeight="54dp" />
-    </FrameLayout>
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/pub_station"
-        android:textColor="@color/app_accent_text"
-        android:textSize="@dimen/text_caption"
-        android:layout_marginStart="12dp"
-        android:layout_marginBottom="4dp" />
-    <FrameLayout
+            android:background="@null"
+            android:inputType="none"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:minHeight="48dp"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="12dp"
+            android:textColor="@color/app_text_primary"
+            android:textSize="@dimen/text_body_large" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- 3. Descripción -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPubDescripcion"
+        style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_capsule_input"
-        android:layout_marginBottom="16dp"
-        android:minHeight="54dp">
-        <Spinner
+        android:layout_marginTop="12dp"
+        android:hint="@string/pub_description_label"
+        app:placeholderText="@string/pub_description_placeholder"
+        app:counterEnabled="true"
+        app:counterMaxLength="1500">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/pubDescripcion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:gravity="top|start"
+            android:inputType="textMultiLine|textCapSentences"
+            android:minLines="3"
+            android:maxLines="6"
+            android:maxLength="1500"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="12dp"
+            android:textColor="@color/app_text_primary"
+            android:textSize="@dimen/text_body_large" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- SECCIÓN 2: UBICACIÓN Y FECHA -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_pub_section_header"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="7dp">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_location_pin"
+            app:tint="@color/app_accent_text"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/pub_section_location_date"
+            android:textColor="@color/app_text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.04" />
+    </LinearLayout>
+
+    <!-- 4. Estación del suceso (selector no editable -> BottomSheet) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPubEstacion"
+        style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:hint="@string/pub_station"
+        app:placeholderText="@string/station_select_placeholder"
+        app:startIconDrawable="@drawable/ic_header_train"
+        app:startIconTint="@color/app_text_secondary"
+        app:endIconMode="custom"
+        app:endIconDrawable="@drawable/ic_expand_more"
+        app:endIconTint="@color/app_text_secondary"
+        app:endIconContentDescription="@string/station_sheet_title">
+
+        <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/pubEstacion"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="@color/app_text_secondary"
-            android:paddingHorizontal="16dp"
-            android:popupBackground="@color/app_surface"
-            android:minHeight="54dp" />
-    </FrameLayout>
-    <EditText
-        android:id="@+id/pubDescripcion"
+            android:background="@null"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:inputType="none"
+            android:singleLine="true"
+            android:saveEnabled="false"
+            android:minHeight="48dp"
+            android:paddingVertical="12dp"
+            android:textColor="@color/app_text_primary"
+            android:textSize="@dimen/text_body_large" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- 5. Acción secundaria: Elegir en el mapa de Línea 1 -->
+    <LinearLayout
+        android:id="@+id/pubToggleMap"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_capsule_input"
-        android:hint="@string/pub_description_hint"
-        android:textColorHint="@color/app_text_hint"
-        android:textColor="@color/app_text_primary"
-        android:gravity="top"
-        android:layout_marginBottom="16dp"
-        android:inputType="textMultiLine"
-        android:maxLength="1500"
-        style="@style/Widget.VuelveAMi.Input"
-        android:textSize="@dimen/text_body_large"
-        android:minHeight="100dp" />
-    <EditText
-        android:id="@+id/pubFecha"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_capsule_input"
-        android:hint="@string/pub_date_hint"
-        android:textColorHint="@color/app_text_hint"
-        android:textColor="@color/app_text_primary"
-        android:focusable="false"
+        android:minHeight="@dimen/touch_target"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="4dp"
+        android:paddingVertical="8dp"
         android:clickable="true"
-        android:layout_marginBottom="16dp"
-        android:drawableStart="@android:drawable/ic_menu_my_calendar"
-        android:drawablePadding="12dp"
-        android:drawableTint="@color/app_accent_text"
-        style="@style/Widget.VuelveAMi.Input"
-        android:textSize="@dimen/text_body_large"
-        android:minHeight="54dp" />
+        android:focusable="true"
+        android:background="?attr/selectableItemBackground">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_view_map"
+            app:tint="@color/app_accent_text"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/pubToggleMapText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="@string/pub_choose_on_map"
+            android:textColor="@color/app_accent_text"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Panel desplegable del mapa (oculto inicialmente) -->
+    <LinearLayout
+        android:id="@+id/pubStationMapPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/app_outline"
+            app:strokeWidth="1dp">
+
+            <com.example.aplicacionesmoviles.ui.MapTouchFrameLayout
+                android:id="@+id/pubStationMapHost"
+                android:layout_width="match_parent"
+                android:layout_height="260dp">
+
+                <com.google.android.gms.maps.MapView
+                    android:id="@+id/pubStationMap"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    app:cameraTargetLat="-12.08326"
+                    app:cameraTargetLng="-76.99"
+                    app:cameraZoom="10.5" />
+            </com.example.aplicacionesmoviles.ui.MapTouchFrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/pubStationMapStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/app_text_secondary"
+            android:textSize="12.5sp"
+            android:accessibilityLiveRegion="polite"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- 6. Fecha del suceso -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPubFecha"
+        style="@style/Widget.VuelveAMi.TextInputLayout.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:hint="@string/pub_date_hint"
+        app:startIconDrawable="@drawable/ic_calendar"
+        app:startIconTint="@color/app_text_secondary">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/pubFecha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@null"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:inputType="none"
+            android:minHeight="48dp"
+            android:paddingVertical="12dp"
+            android:textColor="@color/app_text_primary"
+            android:textSize="@dimen/text_body_large" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- SECCIÓN 3: FOTO DEL OBJETO (se conserva la original) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_pub_section_header"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="7dp">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/ic_camera_outline"
+            app:tint="@color/app_accent_text"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/pub_section_photo"
+            android:textColor="@color/app_text_primary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.04" />
+    </LinearLayout>
+
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/pubPreview"
         android:layout_width="match_parent"
-        android:layout_height="180dp"
+        android:layout_height="184dp"
+        android:layout_marginTop="12dp"
         android:background="@color/app_surface_variant"
-        android:scaleType="centerInside"
-        android:src="@android:drawable/ic_menu_gallery"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.LargeComponent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/min_logo"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.PhotoPreview"
         app:strokeColor="@color/app_outline"
         app:strokeWidth="1dp"
         android:contentDescription="@string/edit_report_photo" />
-    <Button
+
+    <!-- Botón Guardar cambios (verde institucional) -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/pubPublicar"
+        style="@style/Widget.MaterialComponents.Button"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="32dp"
+        android:layout_marginTop="20dp"
+        android:minHeight="54dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
         android:text="@string/edit_report_save"
-        style="@style/Widget.VuelveAMi.Button.Primary"
-        android:minHeight="60dp" />
+        android:textAllCaps="false"
+        android:textColor="@color/app_on_primary"
+        android:textSize="15.5sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/app_primary"
+        app:cornerRadius="27dp" />
 </LinearLayout>

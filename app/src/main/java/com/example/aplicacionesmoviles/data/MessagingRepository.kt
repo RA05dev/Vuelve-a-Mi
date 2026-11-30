@@ -6,14 +6,48 @@ import org.json.JSONTokener
 import java.net.URLEncoder
 import java.util.UUID
 
-data class Conversation(val id: String, val publicationId: String, val title: String, val status: String,
-    val author: String, val activity: String, val lastText: String, val blocked: Boolean = false, val blockedByMe: Boolean = false)
+data class Conversation(
+    val id: String,
+    val publicationId: String,
+    val title: String,
+    val status: String,
+    val author: String,
+    val activity: String,
+    val lastText: String,
+    val blocked: Boolean = false,
+    val blockedByMe: Boolean = false,
+    val otherName: String = "",
+    val type: String = "",
+)
 data class InformativeMessage(val id: String, val sender: String, val text: String, val createdAt: String)
 class MessagingRepository(private val client: SupabaseClient = SupabaseClient()) {
     private fun uuid(id: String) = UUID.fromString(id).toString()
     private fun encode(text: String) = URLEncoder.encode(text,"UTF-8").replace("+","%20")
-    private fun conversation(r: JSONObject) = Conversation(r.getString("id"),r.getString("publicacion_id"),r.getString("titulo"),
-        r.getString("estado"),r.getString("autor_uid"),r.getString("ultima_actividad"),if (r.isNull("ultimo_texto")) "" else r.getString("ultimo_texto"),r.optBoolean("bloqueada"),r.optBoolean("bloqueada_por_mi"))
+    private fun optName(r: JSONObject, vararg keys: String): String =
+        keys.firstNotNullOfOrNull { key ->
+            if (!r.has(key) || r.isNull(key)) null else r.optString(key).trim().takeIf { it.isNotEmpty() }
+        }.orEmpty()
+    private fun conversation(r: JSONObject): Conversation {
+        val authorUid = r.getString("autor_uid")
+        val currentUid = runCatching { client.uid }.getOrNull()
+        val participantName = optName(r, "otro_nombre", "participante_nombre").ifEmpty {
+            if (currentUid != null && authorUid == currentUid) optName(r, "consultor_nombre")
+            else optName(r, "autor_nombre")
+        }
+        return Conversation(
+            r.getString("id"),
+            r.getString("publicacion_id"),
+            r.getString("titulo"),
+            r.getString("estado"),
+            authorUid,
+            r.getString("ultima_actividad"),
+            if (r.isNull("ultimo_texto")) "" else r.getString("ultimo_texto"),
+            r.optBoolean("bloqueada"),
+            r.optBoolean("bloqueada_por_mi"),
+            participantName,
+            optName(r, "tipo"),
+        )
+    }
     suspend fun inbox(after: Conversation? = null): List<Conversation> {
         val body = JSONObject().put("p_despues_fecha",after?.activity ?: JSONObject.NULL).put("p_despues_id",after?.id ?: JSONObject.NULL)
         val rows = JSONArray(client.json("POST","/rest/v1/rpc/listar_conversaciones",body))

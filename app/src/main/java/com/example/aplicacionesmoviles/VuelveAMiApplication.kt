@@ -7,6 +7,6 @@ import com.example.aplicacionesmoviles.data.AccessibilityPreferences
 class VuelveAMiApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-        AppCompatDelegate.setDefaultNightMode(AccessibilityPreferences.mode(this))
+        AccessibilityPreferences.applyTheme(this)
     }
 }

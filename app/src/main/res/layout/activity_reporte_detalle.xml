@@ -1,44 +1,278 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_background"
-    android:orientation="vertical">
-    <Button
-        android:id="@+id/detailBack"
-        android:layout_width="wrap_content"
+    android:background="@color/app_background">
+
+    <!-- 1. Top App Bar fija -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/detailTopBar"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="@string/reports_close"
-        style="@style/Widget.VuelveAMi.Button.Text"
-        android:minHeight="48dp" />
-    <ProgressBar
-        android:id="@+id/detailProgress"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_gravity="center_horizontal"
-        android:visibility="gone" />
-    <TextView
-        android:id="@+id/detailStatus"
-        android:layout_width="match_parent"
+        android:minHeight="56dp"
+        android:background="@color/app_background"
+        android:paddingVertical="4dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnDetalleVolver"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:layout_marginStart="4dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/app_text_primary"
+            android:padding="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/messages_back"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@+id/detalleTitulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="8dp"
+            app:layout_goneMarginEnd="16dp"
+            android:text="@string/detail_title"
+            android:textColor="@color/app_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            app:layout_constraintStart_toEndOf="@id/btnDetalleVolver"
+            app:layout_constraintEnd_toStartOf="@id/btnDetalleOpciones"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDetalleOpciones"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:minHeight="@dimen/touch_target"
+            android:minWidth="0dp"
+            android:insetTop="6dp"
+            android:insetBottom="6dp"
+            android:paddingHorizontal="12dp"
+            android:text="@string/detail_options"
+            android:textAllCaps="false"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/app_text_primary"
+            app:backgroundTint="@color/app_surface"
+            app:strokeColor="@color/app_outline"
+            app:strokeWidth="1dp"
+            app:cornerRadius="10dp"
+            app:icon="@drawable/ic_settings"
+            app:iconSize="16dp"
+            app:iconTint="@color/app_text_secondary"
+            app:iconGravity="textStart"
+            app:iconPadding="6dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <View
+        android:id="@+id/detailTopDivider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@color/app_outline"
+        android:alpha="0.16"
+        android:importantForAccessibility="no"
+        app:layout_constraintTop_toBottomOf="@id/detailTopBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Estado de carga o error -->
+    <LinearLayout
+        android:id="@+id/detailStateContainer"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="24dp"
-        android:textColor="@color/app_text_primary"
-        android:accessibilityLiveRegion="polite" />
-    <Button
-        android:id="@+id/detailRetry"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/reports_refresh"
-        style="@style/Widget.VuelveAMi.Button.Primary"
-        android:minHeight="48dp" />
-    <ScrollView
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        app:layout_constraintTop_toBottomOf="@id/detailTopDivider"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ProgressBar
+            android:id="@+id/detailProgress"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginTop="14dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/detailStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="10dp"
+            android:gravity="center_horizontal"
+            android:textColor="@color/app_text_secondary"
+            android:textSize="@dimen/text_body"
+            android:accessibilityLiveRegion="polite"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/detailRetry"
+            style="@style/Widget.VuelveAMi.Button.Outlined"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/pub_retry"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Contenido central scrollable -->
+    <androidx.core.widget.NestedScrollView
         android:id="@+id/detailContent"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:visibility="gone">
-        <include
-            layout="@layout/layout_detalle_reporte" />
-    </ScrollView>
-</LinearLayout>
+        android:clipToPadding="false"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/detailStateContainer"
+        app:layout_constraintBottom_toTopOf="@id/detailBottomBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <include layout="@layout/layout_detalle_reporte" />
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- 8. Barra inferior fija (Sticky Bottom Bar) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/detailBottomBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/app_background"
+        android:elevation="8dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <View
+            android:id="@+id/detailBottomDivider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/app_outline"
+            android:alpha="0.22"
+            android:importantForAccessibility="no"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            app:layout_constraintTop_toBottomOf="@id/detailBottomDivider"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Propietario: Ver mensajes (izquierda, ~42%) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVerMensajesReporte"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:minHeight="@dimen/touch_target"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="@string/messages_view"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/app_text_primary"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:backgroundTint="@color/app_surface"
+                app:strokeColor="@color/app_outline"
+                app:strokeWidth="1dp"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/ic_home_messages"
+                app:iconSize="17dp"
+                app:iconTint="@color/app_text_primary"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                android:visibility="gone"
+                app:layout_goneMarginEnd="0dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btnRecuperarReporte"
+                app:layout_constraintHorizontal_weight="0.42"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- Propietario activo: Marcar como recuperado (derecha, ~58%) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRecuperarReporte"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_target"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="@string/recover_action"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="@color/app_on_primary"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:backgroundTint="@color/app_primary"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/ic_check"
+                app:iconSize="17dp"
+                app:iconTint="@color/app_on_primary"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                android:visibility="gone"
+                app:layout_constraintStart_toEndOf="@id/btnVerMensajesReporte"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_weight="0.58"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- Publicación ajena activa: Consultar por chat (ancho completo) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnConsultarReporte"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="50dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="@string/detail_consult_chat"
+                android:textAllCaps="false"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/app_on_primary"
+                app:backgroundTint="@color/app_primary"
+                app:cornerRadius="25dp"
+                app:icon="@drawable/ic_home_messages"
+                app:iconSize="20dp"
+                app:iconTint="@color/app_on_primary"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

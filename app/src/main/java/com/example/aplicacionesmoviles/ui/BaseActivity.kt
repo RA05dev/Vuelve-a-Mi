@@ -7,10 +7,12 @@ import com.example.aplicacionesmoviles.data.AccessibilityPreferences
 
 /** Adjust resource scaling, preserving every XML text size and the system font preference. */
 open class BaseActivity : AppCompatActivity() {
+    private var appliedTheme = "SYSTEM"
     private var appliedText = "SYSTEM"
     private var recreationRequested = false
     private var appliedSystemScale = 1f
     override fun attachBaseContext(newBase: Context) {
+        appliedTheme = AccessibilityPreferences.theme(newBase)
         appliedText = AccessibilityPreferences.text(newBase)
         appliedSystemScale = newBase.resources.configuration.fontScale
         val multiplier = AccessibilityPreferences.multiplier(newBase)
@@ -27,9 +29,11 @@ open class BaseActivity : AppCompatActivity() {
         refreshTextPreferences()
     }
     protected fun refreshTextPreferences() {
-        // A screen underneath preferences may still hold resources for the previous size.
+        // A screen underneath preferences may still hold resources for the previous size or theme.
         val systemScale = applicationContext.resources.configuration.fontScale
-        val changed = appliedText != AccessibilityPreferences.text(this) || kotlin.math.abs(appliedSystemScale - systemScale) > 0.001f
+        val changed = appliedTheme != AccessibilityPreferences.theme(this) ||
+            appliedText != AccessibilityPreferences.text(this) ||
+            kotlin.math.abs(appliedSystemScale - systemScale) > 0.001f
         if (!recreationRequested && !isFinishing && !isDestroyed && changed) {
             recreationRequested = true
             recreate()

@@ -9,10 +9,12 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 data class ReportDetailState(val loading: Boolean = false, val saving: Boolean = false,
-    val item: ReportDetail? = null, val photo: Bitmap? = null, val error: Int? = null, val message: Int? = null, val changed: Boolean = false, val savingLabel: Int = R.string.detail_withdrawing)
+    val item: ReportDetail? = null, val photo: Bitmap? = null, val authorName: String? = null,
+    val error: Int? = null, val message: Int? = null, val changed: Boolean = false, val savingLabel: Int = R.string.detail_withdrawing)
 class ReportDetailViewModel(private val saved: SavedStateHandle) : ViewModel() {
     private val repo = ReportsRepository()
-    private val photos = PublicationThumbnails()
+    private val account = AccountRepository()
+    private val photos = PublicationThumbnails(maxSize = 1600)
     private val id = saved.get<String>("publicationId").orEmpty()
     private val mutable = MutableLiveData(ReportDetailState(changed = saved["changed"] ?: false))
     val state: LiveData<ReportDetailState> = mutable
@@ -29,7 +31,19 @@ class ReportDetailViewModel(private val saved: SavedStateHandle) : ViewModel() {
             try {
                 val item = repo.detail(id)
                 if (FirebaseAuth.getInstance().currentUser?.uid != uid) return@launch
-                mutable.value = current.copy(loading = false, item = item)
+                val fallbackAuthor = if (item.author == uid) account.suggestedName.ifBlank { null } else null
+                mutable.value = current.copy(loading = false, item = item, authorName = fallbackAuthor)
+                if (item.author == uid) {
+                    launch {
+                        try {
+                            val profileName = account.profile()?.name?.trim().orEmpty()
+                            if (profileName.isNotEmpty() && current.item?.id == item.id && FirebaseAuth.getInstance().currentUser?.uid == uid) {
+                                mutable.value = current.copy(authorName = profileName)
+                            }
+                        } catch (e: CancellationException) { throw e }
+                        catch (_: Exception) { /* Keep fallback author label. */ }
+                    }
+                }
                 try {
                     val photo = photos.get(item.photoPath)
                     if (current.item?.revision == item.revision && FirebaseAuth.getInstance().currentUser?.uid == uid)

@@ -4,6 +4,7 @@ import android.text.Annotation
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.content.res.ColorStateList
 import androidx.core.content.ContextCompat
 import android.content.Intent
 import android.os.Bundle
@@ -48,9 +49,13 @@ class MainActivity : BaseActivity() {
     fun openMessages() {
         startActivity(Intent(this, MensajesActivity::class.java))
     }
-    fun openReports() {
+    fun openReports(scope: String? = null, status: String? = null) {
         if (accountModel.state.value?.screen == AccountScreen.PROFILE) accountModel.navigate(AccountScreen.HOME)
-        sectionLauncher.launch(Intent(this, ReportesActivity::class.java))
+        val intent = Intent(this, ReportesActivity::class.java).apply {
+            if (scope != null) putExtra("reportsScope", scope)
+            if (status != null) putExtra("reportsStatus", status)
+        }
+        sectionLauncher.launch(intent)
     }
     private val detailLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         publications.refresh()
@@ -77,6 +82,7 @@ class MainActivity : BaseActivity() {
         fun click(id: Int, action: () -> Unit) { findViewById<View?>(id)?.setOnClickListener { action() } }
         fun label(id: Int, value: String) { findViewById<TextView?>(id)?.text = value }
         fun enable(view: View, enabled: Boolean) {
+            if (view.id == R.id.editCorreo || view.id == R.id.tilEditCorreo) return
             if (view.isClickable || view is EditText) view.isEnabled = enabled
             if (view is ViewGroup) for (i in 0 until view.childCount) enable(view.getChildAt(i), enabled)
         }
@@ -116,9 +122,12 @@ class MainActivity : BaseActivity() {
                     click(R.id.navBuscar) { openSearch("") }
                     click(R.id.navMisReportes) { openReports() }
                     click(R.id.navPerfil) { findViewById<android.widget.ScrollView>(R.id.profileScroll).smoothScrollTo(0, 0) }
+                    click(R.id.cardPerfilPublicaciones) { openReports("MIAS", "ACTIVA") }
+                    click(R.id.cardPerfilRecuperados) { openReports("MIAS", "RECUPERADA") }
+                    model.refreshActivitySummary()
                 }
                 when (state.screen) {
-                    AccountScreen.WELCOME -> accessLink(R.id.txtRegistro, R.string.welcome_registration_link)
+                    AccountScreen.WELCOME -> accessLink(R.id.txtRegistro, R.string.welcome_registration_link, onHero = true)
                     AccountScreen.LOGIN -> accessLink(R.id.txtRegistro, R.string.ir_registro)
                     AccountScreen.REGISTER -> accessLink(R.id.txtIrLogin, R.string.ya_cuenta_texto)
                     AccountScreen.RECOVER -> accessLink(R.id.txtVolverLogin, R.string.volver_login)
@@ -136,42 +145,49 @@ class MainActivity : BaseActivity() {
                 click(R.id.btnAyuda) { startActivity(Intent(this, AyudaActivity::class.java)) }
                 click(R.id.btnEditarPerfil) { model.navigate(AccountScreen.EDIT) }
                 click(R.id.btnLogout) { model.logout() }
-                click(R.id.txtVerificacion) {
+                val openVerificationDialog = {
                     MaterialAlertDialogBuilder(this).setTitle("Verificar correo")
                         .setMessage("Abre el enlace enviado a tu correo para verificarlo. Puedes actualizar el estado o solicitar otro enlace.")
                         .setPositiveButton("Actualizar estado") { _, _ -> model.checkVerification() }
                         .setNeutralButton("Reenviar enlace") { _, _ -> model.sendVerification() }
                         .setNegativeButton("Cancelar", null).show()
                 }
+                click(R.id.txtVerificacion) { openVerificationDialog() }
+                click(R.id.rowVerificacion) { openVerificationDialog() }
+                click(R.id.btnEditarPerfilVolver) { if (model.state.value?.busy != true) model.back() }
                 click(R.id.btnGuardarPerfil) {
                     val old = text(R.id.editContraseña); val new = text(R.id.editContraseñaNueva)
                     model.submit(text(R.id.editNombre), state.email, "", text(R.id.editTelefono), old, new)
                     label(R.id.editContraseña, ""); label(R.id.editContraseñaNueva, "")
                 }
-                click(R.id.imgEditarFoto) { photoPicker.launch("image/*") }
-                findViewById<View?>(R.id.imgEditarFoto)?.contentDescription = "Cambiar foto de perfil"
+                val openPhotoPicker = { photoPicker.launch("image/*") }
+                click(R.id.imgEditarFoto) { openPhotoPicker() }
+                click(R.id.btnEditarFotoCamara) { openPhotoPicker() }
+                click(R.id.txtCambiarFoto) { openPhotoPicker() }
+                findViewById<View?>(R.id.imgEditarFoto)?.contentDescription = getString(R.string.edit_profile_change_photo)
                 click(R.id.btnEliminar) {
                     val passwordContainer = layoutInflater.inflate(R.layout.dialog_eliminar_cuenta, null)
                     val password = passwordContainer.findViewById<EditText>(R.id.deletePassword)
                     passwordToggle(password, passwordContainer.findViewById(R.id.btnVerDeletePassword))
-                    MaterialAlertDialogBuilder(this).setTitle("Eliminar cuenta")
+                    MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_VuelveAMi_MaterialAlertDialog_Danger)
+                        .setTitle("Eliminar cuenta")
                         .setMessage("Se eliminarán tu acceso, perfil y foto. Esta acción no se puede deshacer. Confirma tu contraseña.")
                         .setView(passwordContainer).setNegativeButton("Cancelar", null)
                         .setPositiveButton("Eliminar cuenta") { _, _ ->
                             val value = password.text.toString(); password.text.clear(); model.deleteAccount(value)
                         }.show()
                 }
-                for ((fieldId, buttonId) in listOf(
-                    R.id.etPassword to R.id.btnVerPassword,
-                    R.id.editContraseña to R.id.btnVerPasswordActual,
-                    R.id.editContraseñaNueva to R.id.btnVerPasswordNueva,
-                )) {
-                    val field = findViewById<EditText?>(fieldId)
-                    val button = findViewById<ImageButton?>(buttonId)
-                    if (field != null && button != null) passwordToggle(field, button)
-                }
+                val loginPassword = findViewById<EditText?>(R.id.etPassword)
+                val loginPasswordButton = findViewById<ImageButton?>(R.id.btnVerPassword)
+                if (loginPassword != null && loginPasswordButton != null) passwordToggle(loginPassword, loginPasswordButton)
                 if (state.screen == AccountScreen.EDIT) {
-                    label(R.id.editNombre, state.name); label(R.id.editCorreo, state.email); label(R.id.editTelefono, state.phone)
+                    label(R.id.editNombre, state.name)
+                    label(R.id.editCorreo, state.email)
+                    label(R.id.editTelefono, state.phone)
+                    label(R.id.editContraseña, "")
+                    label(R.id.editContraseñaNueva, "")
+                    findViewById<EditText?>(R.id.editCorreo)?.keyListener = null
+                    findViewById<com.google.android.material.textfield.TextInputLayout?>(R.id.tilEditCorreo)?.isEndIconCheckable = false
                 }
                 if (state.screen == AccountScreen.RECOVER) label(R.id.etCorreoRecuperar, state.email)
                 if (state.screen == AccountScreen.COMPLETE) {
@@ -185,26 +201,43 @@ class MainActivity : BaseActivity() {
                 }
             }
             enable(findViewById(android.R.id.content), !state.busy)
-            findViewById<View?>(R.id.editCorreo)?.isEnabled = false
-            findViewById<View?>(R.id.switchAlertas)?.isEnabled = false
             for (id in listOf(R.id.imgPerfilGrande, R.id.imgEditarFoto)) {
                 findViewById<ImageView?>(id)?.let { if (state.avatar != null) it.setImageBitmap(state.avatar) else it.setImageResource(R.drawable.foto_perfil) }
             }
             label(R.id.txtNombrePerfil, state.name)
             label(R.id.txtCorreoPerfil, state.email)
             label(R.id.txtTelefonoPerfil, state.phone.ifBlank { "Sin teléfono registrado" })
-            label(R.id.txtVerificacion, if (state.verified) "Correo verificado" else "Correo sin verificar · toca para verificar")
+            findViewById<TextView?>(R.id.txtVerificacion)?.apply {
+                text = getString(if (state.verified) R.string.profile_verified_email else R.string.profile_unverified_email)
+                setTextColor(ContextCompat.getColor(this@MainActivity, if (state.verified) R.color.app_accent_text else R.color.app_warning_text))
+            }
+            findViewById<ImageView?>(R.id.imgVerificacion)?.apply {
+                setImageResource(if (state.verified) R.drawable.ic_verified_check else R.drawable.ic_info_outline)
+                imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this@MainActivity, if (state.verified) R.color.app_accent_text else R.color.app_warning_text))
+            }
+            label(R.id.txtPerfilTotalPublicaciones, when {
+                state.ownReportsCount != null -> state.ownReportsCount.toString()
+                state.summaryLoading -> "…"
+                else -> "—"
+            })
+            label(R.id.txtPerfilTotalRecuperados, when {
+                state.ownRecoveredCount != null -> state.ownRecoveredCount.toString()
+                state.summaryLoading -> "…"
+                else -> "—"
+            })
             homeController?.render(state)
             if (state.screen == AccountScreen.WELCOME) publications.reset()
             label(R.id.txtEstado, state.message)
+            if (state.screen == AccountScreen.PROFILE || state.screen == AccountScreen.EDIT) {
+                findViewById<View?>(R.id.txtEstado)?.visibility = if (state.message.isNotBlank()) View.VISIBLE else View.GONE
+            }
             findViewById<View?>(R.id.progress)?.visibility = if (state.busy) View.VISIBLE else View.GONE
         }
         publications.state.observe(this) { state -> homeController?.renderFeed(state) }
         model.notice.observe(this) { text ->
             if (text != null) {
                 model.noticeShown()
-                Snackbar.make(findViewById(android.R.id.content), text, Snackbar.LENGTH_INDEFINITE)
-                    .setAction("Entendido") { }.show()
+                Snackbar.make(findViewById(android.R.id.content), text, Snackbar.LENGTH_LONG).show()
             }
         }
     }
@@ -213,7 +246,11 @@ class MainActivity : BaseActivity() {
         super.onResume()
         if (::accountModel.isInitialized) {
             accountModel.refreshVerification()
-            if (accountModel.state.value?.screen == AccountScreen.HOME) publications.refresh()
+            when (accountModel.state.value?.screen) {
+                AccountScreen.HOME -> publications.refresh()
+                AccountScreen.PROFILE -> accountModel.refreshActivitySummary()
+                else -> Unit
+            }
         }
     }
 
@@ -222,12 +259,13 @@ class MainActivity : BaseActivity() {
         super.onDestroy()
     }
 
-    /** XML marks the action; its color follows the shared hero palette. */
-    private fun accessLink(id: Int, resource: Int) {
+    /** XML marks the action; its color follows the shared semantic palette. */
+    private fun accessLink(id: Int, resource: Int, onHero: Boolean = false) {
         val label = findViewById<TextView>(id)
         val text = SpannableString(getText(resource))
+        val colorRes = if (onHero) R.color.app_on_primary else R.color.app_accent_text
         text.getSpans(0, text.length, Annotation::class.java).filter { it.key == "role" && it.value == "action" }.forEach {
-            text.setSpan(ForegroundColorSpan(ContextCompat.getColor(this, R.color.app_hero_link)),
+            text.setSpan(ForegroundColorSpan(ContextCompat.getColor(this, colorRes)),
                 text.getSpanStart(it), text.getSpanEnd(it), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         }
         label.text = text

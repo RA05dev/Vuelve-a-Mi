@@ -1,5 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+    <string name="home_actions_title">¿Qué deseas hacer?</string>
+    <string name="home_lost_title">Perdí un objeto</string>
+    <string name="home_lost_subtitle">Publica tu pérdida</string>
+    <string name="home_found_title">Encontré un objeto</string>
+    <string name="home_found_subtitle">Reporta un hallazgo</string>
+    <string name="home_lost_action">Perdí un objeto. Publica tu pérdida.</string>
+    <string name="home_found_action">Encontré un objeto. Reporta un hallazgo.</string>
 
 
     <!-- MENÚ   inicio- buscar reportes perfil-->
@@ -25,15 +32,16 @@
     <string name="home_linea_uno">Información de Línea 1</string>
     <string name="home_web_oficial">Web oficial</string>
     <string name="home_web_url" translatable="false">https://www.lineauno.pe/estaciones/</string>
-    <string name="home_selecciona_estacion">Estación de referencia</string>
-    <string name="home_estacion_ayuda">Solo se aplica a «Cerca de mi estación». Todos, Perdidos y Encontrados muestran toda la línea.</string>
+    <string name="home_selecciona_estacion">Mi estación de referencia</string>
+    <string name="home_estacion_ayuda">Se usa en Cerca de mi estación.</string>
     <string name="home_estacion">Estación de referencia para Cerca de mi estación</string>
     <string name="home_usar_estacion">Guardar como mi estación</string>
     <string name="home_estacion_guardada">Estación guardada en este teléfono.</string>
     <string name="home_elegir_estacion">Selecciona primero una estación de referencia.</string>
     <string name="home_cerca">Cerca de mi estación</string>
     <string name="home_cerca_detalle">Incluye la estación elegida y sus vecinas inmediatas, cuando existan.</string>
-    <string name="home_accesos">Filtros rápidos</string>
+    <string name="home_accesos">Explorar publicaciones</string>
+    <string name="home_ver_todas">Ver todas</string>
     <string name="home_limpiar_busqueda">Limpiar búsqueda y ocultar teclado</string>
     <string name="home_resultados">Resultados de búsqueda</string>
     <string name="home_recientes">Publicaciones recientes</string>
@@ -73,7 +81,15 @@
     <string name="hint_telefono">Teléfono</string>
     <string name="volver_login">Volver a <annotation key="role" value="action"><b><u>inicio de sesión</u></b></annotation></string>
     <string name="recuperados">Recuperados</string>
-    <string name="titulo_editar_perfil">Editar Perfil</string>
+    <string name="titulo_editar_perfil">Editar perfil</string>
+    <string name="edit_profile_change_photo">Cambiar foto de perfil</string>
+    <string name="edit_profile_section_personal">DATOS PERSONALES</string>
+    <string name="edit_profile_section_security">SEGURIDAD Y CONTRASEÑA</string>
+    <string name="edit_profile_current_pass_label">Contraseña actual</string>
+    <string name="edit_profile_current_pass_hint">Ingresa tu contraseña actual</string>
+    <string name="edit_profile_new_pass_label">Nueva contraseña</string>
+    <string name="edit_profile_new_pass_hint">Ingresa la nueva contraseña</string>
+    <string name="edit_profile_email_locked">Correo vinculado a tu cuenta (solo lectura)</string>
     <string name="enviar_codigo">Enviar enlace</string>
     <string name="op_telefono">Editar teléfono</string>
     <string name="seccion_ajustes">Información y Ajustes</string>
@@ -88,7 +104,17 @@
     <string name="recuperar_texto">¿Olvidaste tu contraseña?</string>
     <string name="btn_guardar">GUARDAR CAMBIOS</string>
     <string name="hint_correo">Correo electrónico</string>
-    <string name="btn_editar_perfil">Editar Perfil</string>
+    <string name="btn_editar_perfil">Editar perfil</string>
+    <string name="profile_stat_publications">Publicaciones</string>
+    <string name="profile_stat_publications_sub">Mis reportes</string>
+    <string name="profile_stat_recovered_sub">Historial</string>
+    <string name="profile_account_section">Mi cuenta</string>
+    <string name="profile_preferences_section">Preferencias y ayuda</string>
+    <string name="profile_alerts_title">Alertas de búsqueda</string>
+    <string name="profile_coming_soon">Próximamente</string>
+    <string name="profile_delete_account">Eliminar cuenta</string>
+    <string name="profile_verified_email">Correo verificado</string>
+    <string name="profile_unverified_email">Correo sin verificar · toca para verificar</string>
     <string name="mostrar_contrasena">Mostrar contraseña</string>
     <string name="ocultar_contrasena">Ocultar contraseña</string>
 
@@ -114,6 +140,23 @@
     <!-- PUBLICACIONES: formularios Perdí/Encontré, validación y guardado -->
     <string name="pub_lost_title">Reportar pérdida</string>
     <string name="pub_found_title">Reportar hallazgo</string>
+    <string name="pub_badge_lost">Pérdida</string>
+    <string name="pub_badge_found">Hallazgo</string>
+    <string name="pub_section_object">INFORMACIÓN DEL OBJETO</string>
+    <string name="pub_section_location_date">UBICACIÓN Y FECHA</string>
+    <string name="pub_section_photo">FOTO DEL OBJETO</string>
+    <string name="pub_name_label">Nombre del objeto</string>
+    <string name="pub_name_placeholder">Ej. Mouse negro, Mochila azul</string>
+    <string name="pub_category_placeholder">Selecciona una categoría</string>
+    <string name="pub_description_label">Descripción</string>
+    <string name="pub_description_placeholder">Color, marca, estado, características del objeto…</string>
+    <string name="pub_choose_on_map">Elegir en el mapa de Línea 1</string>
+    <string name="pub_hide_map">Ocultar mapa de Línea 1</string>
+    <string name="pub_date_helper">Solo hasta la fecha de hoy</string>
+    <string name="pub_photo_tap">Toca para adjuntar fotografía</string>
+    <string name="pub_photo_privacy_hint">Evita mostrar documentos legibles o datos personales</string>
+    <string name="pub_photo_change">Cambiar foto</string>
+    <string name="pub_safety_agreement_short">Entiendo que la recuperación se realiza presencialmente con personal autorizado en la estación.</string>
     <string name="pub_back_home">Volver a Inicio</string>
     <string name="pub_title_hint">Nombre del objeto (3 a 100 caracteres)</string>
     <string name="pub_descripcion">Descripcion</string>
@@ -155,17 +198,17 @@
     <string name="search_hide_advanced">Ocultar filtros avanzados</string>
     <string name="search_show_advanced">Mostrar filtros avanzados</string>
     <string name="search_station">Estación</string>
-    <string name="search_type">Tipo</string>
-    <string name="search_lost">Perdido</string>
-    <string name="search_found">Encontrado</string>
-    <string name="search_date_from">Fecha del suceso desde</string>
+    <string name="search_type">Tipos</string>
+    <string name="search_lost">Perdidos</string>
+    <string name="search_found">Encontrados</string>
+    <string name="search_date_from">Fecha desde</string>
     <string name="search_any_date">Cualquier fecha</string>
     <string name="search_clear_date">Quitar fecha desde</string>
     <string name="search_apply">Buscar</string>
     <string name="search_clear_filters">Limpiar filtros</string>
     <string name="search_pending">Hay cambios sin aplicar. Pulsa Buscar para actualizar los resultados.</string>
     <string name="search_results">Resultados</string>
-    <string name="search_count">%1$d resultados · %2$d cargados en lista</string>
+    <string name="search_count">Resultados (%1$d)</string>
     <string name="search_list">Lista</string>
     <string name="search_map">Mapa</string>
     <string name="search_more">Cargar más resultados</string>
@@ -175,8 +218,12 @@
     <string name="search_map_error">No se pudieron cargar las coincidencias del mapa. Pulsa Reintentar.</string>
     <string name="search_map_key_missing">Falta configurar la clave de Maps para este proyecto. La búsqueda en lista sigue disponible.</string>
     <string name="search_map_unavailable">No se pudo iniciar Google Maps. Comprueba Google Play Services, conexión y configuración de la clave.</string>
-    <string name="search_map_help">La línea verde une las estaciones de la Línea 1 de forma referencial; no representa el trazado exacto de las vías. Las etiquetas verdes identifican estaciones; los pines de colores agrupan resultados. Toca un pin y luego su nombre para consultarlos.</string>
+    <string name="search_map_help">La línea une las estaciones de la Línea 1 de forma referencial; no representa el trazado exacto de las vías. Las etiquetas grises identifican estaciones sin reportes activos; los pines de colores agrupan resultados. Toca un pin y luego su nombre para consultarlos.</string>
     <string name="station_search_hint">Escribe o elige una estación</string>
+    <string name="station_select_placeholder">Selecciona una estación</string>
+    <string name="station_sheet_title">Seleccionar estación</string>
+    <string name="station_sheet_search_hint">Buscar estación</string>
+    <string name="station_sheet_empty">No se encontraron estaciones.</string>
     <string name="station_inline_unavailable">Mapa no disponible. Puedes buscar y seleccionar la estación en la lista.</string>
     <string name="station_map_selected">Estación seleccionada: %1$s</string>
     <string name="station_map_loading">Cargando estaciones…</string>
@@ -194,8 +241,9 @@
     <!-- SPRINT 4: reportes, detalle y gestión de publicaciones propias -->
     <!-- Reportes: comunidad y gestión personal. -->
     <string name="reports_community">Todos los reportes</string>
-    <string name="reports_community_help">Publicaciones de toda la comunidad, incluidas las tuyas. Elige estado y tipo.</string>
-    <string name="reports_mine_help">Solo publicaciones creadas por ti. Las retiradas son privadas.</string>
+    <string name="reports_community_help">Publicaciones de toda la comunidad, incluidas las tuyas.</string>
+    <string name="reports_mine_help">Solo publicaciones creadas por ti.</string>
+    <string name="reports_filters_heading">Filtros</string>
     <string name="reports_status_filter">Estado</string>
     <string name="reports_type_filter">Tipo</string>
     <string name="reports_active_filter">Activos</string>
@@ -209,14 +257,40 @@
     <string name="reports_active">Activa</string>
     <string name="reports_withdrawn">Retirada</string>
     <string name="reports_recovered_state">Recuperada (declaración del autor)</string>
+    <string name="reports_recovered_short">Recuperada</string>
     <string name="reports_draft">Borrador</string>
-    <string name="reports_count">%1$d reportes · %2$d cargados</string>
+    <string name="reports_count">Publicaciones (%1$d)</string>
     <string name="reports_empty">No hay publicaciones en esta sección.</string>
     <string name="reports_error">No pudimos cargar los reportes. Revisa tu conexión y vuelve a intentar.</string>
     <string name="reports_refresh">Actualizar reportes</string>
-    <string name="reports_loading">Cargando reportes…</string>
+    <string name="reports_refresh_action">Actualizar</string>
+    <string name="reports_loading">Cargando publicaciones…</string>
     <string name="reports_card_meta">%1$s · %2$s · %3$s</string>
-    <string name="detail_title">Detalle del reporte</string>
+    <string name="reports_card_date_category">%1$s · %2$s</string>
+    <string name="reports_card_date_category_status">%1$s · %2$s · %3$s</string>
+    <string name="detail_title">Detalle de publicación</string>
+    <string name="detail_expand_photo">Ver fotografía completa</string>
+    <string name="detail_options">Opciones</string>
+    <string name="detail_options_title">Opciones del reporte</string>
+    <string name="detail_edit_short">Editar datos</string>
+    <string name="detail_edit_subtitle">Corregir título, estación, fecha o descripción</string>
+    <string name="detail_withdraw_short">Borrar reporte</string>
+    <string name="detail_withdraw_subtitle">Ocultar de las publicaciones activas</string>
+    <string name="detail_reported_by_time">Reportado por %1$s · %2$s</string>
+    <string name="detail_published_time">Publicado · %1$s</string>
+    <string name="detail_type_lost">Perdido</string>
+    <string name="detail_type_found">Encontrado</string>
+    <string name="detail_protocol_compact">Entrega oficial en estación mediante el protocolo de Línea 1.</string>
+    <string name="detail_time_just_now">Hace un momento</string>
+    <string name="detail_time_hours">Hace %1$d h</string>
+    <string name="detail_time_yesterday">Hace 1 día</string>
+    <string name="detail_time_days">Hace %1$d días</string>
+    <string name="detail_section_data">Datos del reporte</string>
+    <string name="detail_description_label">Descripción</string>
+    <string name="detail_info_heading">Información importante</string>
+    <string name="detail_manage_heading">Gestionar publicación</string>
+    <string name="detail_conversation_heading">Conversación</string>
+    <string name="detail_consult_chat">Consultar por chat</string>
     <string name="detail_category">Categoría: %1$s</string>
     <string name="detail_station">Estación: %1$s</string>
     <string name="detail_date">Fecha del suceso: %1$s</string>
@@ -235,7 +309,7 @@
     <string name="detail_conflict">La publicación cambió o ya no está activa. Actualiza el detalle antes de volver a intentar.</string>
     <string name="detail_read_only">Esta publicación ya no está activa. Solo puedes consultar su información.</string>
     <string name="edit_report_title">Editar publicación</string>
-    <string name="edit_report_help">Puedes corregir los datos del reporte. El tipo y la fotografía original se conservan.</string>
+    <string name="edit_report_help">Puedes corregir ls información del objeto. El tipo y la fotografía original se conservan.</string>
     <string name="edit_report_save">Guardar cambios</string>
     <string name="edit_report_saved">Los cambios se guardaron correctamente.</string>
     <string name="edit_report_conflict">El reporte cambió o ya no está activo. Vuelve al detalle, actualízalo y abre de nuevo la edición.</string>
@@ -251,6 +325,9 @@
     <string name="welcome_registration_link">¿No tienes cuenta? <annotation key="role" value="action"><b><u>Regístrate</u></b></annotation></string>
     <!-- SPRINT 5: bandeja y consultas informativas -->
     <string name="messages_title">Mensajes</string>
+    <string name="messages_subtitle">Tus conversaciones</string>
+    <string name="messages_search_hint">Buscar conversación</string>
+    <string name="messages_filter_empty">No hay conversaciones que coincidan con tu búsqueda.</string>
     <string name="messages_consult">Consultar sobre este objeto</string>
     <string name="messages_view">Ver mensajes</string>
     <string name="messages_empty">Aún no tienes conversaciones. Para iniciar una, abre una publicación de otra persona y pulsa Consultar sobre este objeto.</string>
@@ -262,10 +339,21 @@
     <string name="messages_consultant">Persona consultante</string>
     <string name="messages_you">Tú</string>
     <string name="messages_conversation_meta">Conversación con: %1$s · %2$s</string>
+    <string name="messages_conversation_with">Conversación con %1$s</string>
+    <string name="messages_participant_author">%1$s (autor)</string>
     <string name="messages_refresh">Actualizar mensajes</string>
     <string name="messages_back">Volver</string>
     <string name="chat_title">Consulta informativa</string>
     <string name="chat_safety">Chat informativo. Entrega los objetos al personal de la estación y recupéralos allí. No coordines entregas directas ni compartas datos personales.</string>
+    <string name="chat_safety_short">Chat informativo. Sigue el protocolo de Línea 1 y evita compartir datos personales.</string>
+    <string name="chat_view_protocol">Ver protocolo</string>
+    <string name="chat_protocol_title">Protocolo de Línea 1</string>
+    <string name="chat_protocol_open_help">Ver ayuda y protocolos</string>
+    <string name="chat_action_view_publication">Ver publicación</string>
+    <string name="chat_more_actions">Más opciones</string>
+    <string name="chat_block_action">Bloquear conversación</string>
+    <string name="chat_report_action">Reportar conversación</string>
+    <string name="chat_type_station">%1$s · %2$s</string>
     <string name="chat_readonly">Esta publicación ya no está activa. Puedes leer el historial, pero no enviar mensajes.</string>
     <string name="chat_send">Enviar mensaje</string>
     <string name="chat_sending">Enviando…</string>

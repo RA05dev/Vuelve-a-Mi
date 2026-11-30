@@ -2,141 +2,388 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/app_background"
     android:orientation="vertical"
-    android:padding="24dp">
-    <TextView
-        android:id="@+id/detalleTitulo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/detail_title"
-        android:textColor="@color/app_text_primary"
-        android:textSize="@dimen/text_title"
-        android:textStyle="bold" />
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/detalleImagen"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="24dp">
+
+    <!-- 2. Hero Image con badges sobrepuestos en esquina inferior izquierda -->
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:layout_marginTop="16dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/min_logo"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.MediumComponent"
-        android:contentDescription="@string/edit_report_photo" />
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/detalleImagen"
+            android:layout_width="0dp"
+            android:layout_height="248dp"
+            android:background="@color/app_surface_variant"
+            android:scaleType="centerCrop"
+            android:src="@drawable/min_logo"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.VuelveAMi.DetailHero"
+            android:contentDescription="@string/detail_expand_photo"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginBottom="12dp"
+            android:elevation="2dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            app:layout_constraintStart_toStartOf="@id/detalleImagen"
+            app:layout_constraintBottom_toBottomOf="@id/detalleImagen">
+
+            <!-- Badge de tipo: ● Perdido / ● Encontrado -->
+            <LinearLayout
+                android:id="@+id/detalleTipoBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_detail_badge_lost"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp">
+
+                <View
+                    android:id="@+id/imgDetalleTipo"
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:background="@drawable/bg_detail_dot_red"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/txtDetalleTipo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:textColor="@color/app_on_primary"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold"
+                    tools:text="Perdido" />
+            </LinearLayout>
+
+            <!-- Badge de estado: ✓ Activa / Recuperada / Retirada -->
+            <LinearLayout
+                android:id="@+id/detalleEstadoBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_detail_badge_active"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp">
+
+                <ImageView
+                    android:id="@+id/imgDetalleEstado"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_check"
+                    app:tint="@color/app_on_primary"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/detalleEstado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:textColor="@color/app_on_primary"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold"
+                    tools:text="Activa" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Indicador discreto para ver foto completa -->
+        <ImageButton
+            android:id="@+id/detalleAmpliarFoto"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="12dp"
+            android:elevation="2dp"
+            android:background="@drawable/bg_detail_badge_neutral"
+            android:padding="9dp"
+            android:src="@drawable/ic_fullscreen"
+            app:tint="@color/app_on_primary"
+            android:contentDescription="@string/detail_expand_photo"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/detalleImagen"
+            app:layout_constraintBottom_toBottomOf="@id/detalleImagen" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- 3. Título y autor -->
     <TextView
         android:id="@+id/detalleNombre"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:textColor="@color/app_text_primary"
-        android:textSize="@dimen/text_title_small"
-        android:textStyle="bold" />
-    <TextView
-        android:id="@+id/detalleFecha"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="@color/app_text_secondary" />
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/app_accent_text"
+        android:textSize="25sp"
         android:textStyle="bold"
-        android:id="@+id/detalleEstacion" />
+        tools:text="Mouse" />
+
     <TextView
-        android:id="@+id/detalleCategoria"
+        android:id="@+id/detalleSubtitulo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/app_text_secondary" />
-    <TextView
-        android:id="@+id/detalleEstado"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/app_accent_text" />
+        android:layout_marginTop="4dp"
+        android:textColor="@color/app_text_secondary"
+        android:textSize="13.5sp"
+        tools:text="Reportado por Gabriel · Hace 2 días" />
+
+    <!-- Avisos condicionales de estado no activo -->
     <TextView
         android:id="@+id/detalleRecuperacion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
+        android:background="@drawable/bg_badge_info_soft"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp"
         android:text="@string/recover_declared"
-        android:textSize="@dimen/text_body"
+        android:textSize="13sp"
         android:textColor="@color/app_info_text"
         android:visibility="gone" />
-    <TextView
-        android:id="@+id/detalleDescripcion"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:textColor="@color/app_text_primary" />
+
     <TextView
         android:id="@+id/detalleSoloLectura"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="8dp"
+        android:background="@color/app_warning_container"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp"
         android:textColor="@color/app_warning_text"
+        android:textSize="13sp"
         android:text="@string/detail_read_only"
         android:visibility="gone" />
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/detail_safety"
-        android:textColor="@color/app_text_secondary" />
+
+    <!-- 4. Datos del reporte (plano, sin tarjetas) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:orientation="vertical"
-        android:id="@+id/detalleAcciones"
-        android:visibility="gone">
-        <Button
-            android:id="@+id/btnEditarReporte"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/detail_edit"
-            android:minHeight="48dp"
-            style="@style/Widget.VuelveAMi.Button.Outlined" />
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/recover_explanation"
-            android:textSize="@dimen/text_body"
-            android:textColor="@color/app_text_secondary" />
-        <Button
-            android:id="@+id/btnRecuperarReporte"
-            style="@style/Widget.VuelveAMi.Button.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/recover_action" />
-        <Button
-            android:id="@+id/btnRetirarReporte"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/detail_withdraw"
-            android:minHeight="48dp"
-            style="@style/Widget.VuelveAMi.Button.Danger" />
-    </LinearLayout>
-    <include layout="@layout/view_coincidencias" />
-    <!-- Accesos del Sprint 5, visibles según autor y estado de la publicación. -->
-    <Button
-        android:id="@+id/btnConsultarReporte"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="48dp"
         android:layout_marginTop="16dp"
-        android:text="@string/messages_consult"
-        android:visibility="gone"
-        style="@style/Widget.VuelveAMi.Button.Primary" />
-    <Button
-        android:id="@+id/btnVerMensajesReporte"
+        android:orientation="vertical">
+
+        <!-- Fila 1: Estación -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="44dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="10dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_header_train"
+                app:tint="@color/app_accent_text"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/search_station"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/detalleEstacion"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:gravity="end"
+                android:textColor="@color/app_text_primary"
+                android:textSize="14.5sp"
+                android:textStyle="bold"
+                tools:text="Atocongo" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/app_outline"
+            android:alpha="0.2"
+            android:importantForAccessibility="no" />
+
+        <!-- Fila 2: Fecha del suceso -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="44dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="10dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_calendar"
+                app:tint="@color/app_accent_text"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/pub_date_hint"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/detalleFecha"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:gravity="end"
+                android:textColor="@color/app_text_primary"
+                android:textSize="14.5sp"
+                android:textStyle="bold"
+                tools:text="13/11/2026" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/app_outline"
+            android:alpha="0.2"
+            android:importantForAccessibility="no" />
+
+        <!-- Fila 3: Categoría -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="44dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="10dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_filter_category"
+                app:tint="@color/app_accent_text"
+                android:importantForAccessibility="no" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/pub_category"
+                android:textColor="@color/app_text_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/detalleCategoria"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:gravity="end"
+                android:textColor="@color/app_text_primary"
+                android:textSize="14.5sp"
+                android:textStyle="bold"
+                tools:text="Electrónica" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/app_outline"
+            android:alpha="0.2"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+
+    <!-- 5. Sección Descripción -->
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:text="@string/messages_view"
-        android:visibility="gone"
-        style="@style/Widget.VuelveAMi.Button.Outlined" />
+        android:layout_marginTop="18dp"
+        android:text="@string/detail_description_label"
+        android:textColor="@color/app_text_secondary"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/detalleDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/app_text_primary"
+        android:textSize="15sp"
+        android:lineSpacingExtra="4dp"
+        tools:text="Mouse negro alámbrico HP, hallado/perdido en la estación Atocongo." />
+
+    <!-- 6. Banner compacto de información oficial -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        app:cardBackgroundColor="@color/app_emphasis_surface"
+        app:cardCornerRadius="10dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/home_found_card_stroke"
+        app:strokeWidth="1dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <View
+                android:id="@+id/protocolAccentBar"
+                android:layout_width="4dp"
+                android:layout_height="0dp"
+                android:background="@color/app_primary"
+                android:importantForAccessibility="no"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <ImageView
+                android:id="@+id/protocolInfoIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="12dp"
+                android:src="@drawable/ic_info_outline"
+                app:tint="@color/app_accent_text"
+                android:importantForAccessibility="no"
+                app:layout_constraintStart_toEndOf="@id/protocolAccentBar"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="14dp"
+                android:paddingVertical="12dp"
+                android:text="@string/detail_protocol_compact"
+                android:textColor="@color/app_text_primary"
+                android:textSize="13sp"
+                android:lineSpacingExtra="2dp"
+                app:layout_constraintStart_toEndOf="@id/protocolInfoIcon"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 7. Posibles coincidencias (propietario activo) -->
+    <include layout="@layout/view_coincidencias" />
 </LinearLayout>
