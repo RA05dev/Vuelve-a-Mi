@@ -81,7 +81,15 @@
     <string name="hint_telefono">Teléfono</string>
     <string name="volver_login">Volver a <annotation key="role" value="action"><b><u>inicio de sesión</u></b></annotation></string>
     <string name="recuperados">Recuperados</string>
-    <string name="titulo_editar_perfil">Editar Perfil</string>
+    <string name="titulo_editar_perfil">Editar perfil</string>
+    <string name="edit_profile_change_photo">Cambiar foto de perfil</string>
+    <string name="edit_profile_section_personal">DATOS PERSONALES</string>
+    <string name="edit_profile_section_security">SEGURIDAD Y CONTRASEÑA</string>
+    <string name="edit_profile_current_pass_label">Contraseña actual</string>
+    <string name="edit_profile_current_pass_hint">Ingresa tu contraseña actual</string>
+    <string name="edit_profile_new_pass_label">Nueva contraseña</string>
+    <string name="edit_profile_new_pass_hint">Ingresa la nueva contraseña</string>
+    <string name="edit_profile_email_locked">Correo vinculado a tu cuenta (solo lectura)</string>
     <string name="enviar_codigo">Enviar enlace</string>
     <string name="op_telefono">Editar teléfono</string>
     <string name="seccion_ajustes">Información y Ajustes</string>

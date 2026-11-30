@@ -17,6 +17,7 @@
     <color name="chat_bubble_sent_meta">#D7F5DA</color>
     <color name="chat_bubble_received_bg">#2B2B2B</color>
     <color name="app_input_background">#3D3D3D</color>
+    <color name="app_input_readonly_bg">#1D1F1E</color>
     <color name="app_text_primary">#FFFFFF</color>
     <color name="app_text_secondary">#CCCCCC</color>
     <color name="app_text_hint">#AAAAAA</color>

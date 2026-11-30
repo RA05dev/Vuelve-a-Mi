@@ -82,6 +82,7 @@ class MainActivity : BaseActivity() {
         fun click(id: Int, action: () -> Unit) { findViewById<View?>(id)?.setOnClickListener { action() } }
         fun label(id: Int, value: String) { findViewById<TextView?>(id)?.text = value }
         fun enable(view: View, enabled: Boolean) {
+            if (view.id == R.id.editCorreo || view.id == R.id.tilEditCorreo) return
             if (view.isClickable || view is EditText) view.isEnabled = enabled
             if (view is ViewGroup) for (i in 0 until view.childCount) enable(view.getChildAt(i), enabled)
         }
@@ -153,13 +154,17 @@ class MainActivity : BaseActivity() {
                 }
                 click(R.id.txtVerificacion) { openVerificationDialog() }
                 click(R.id.rowVerificacion) { openVerificationDialog() }
+                click(R.id.btnEditarPerfilVolver) { if (model.state.value?.busy != true) model.back() }
                 click(R.id.btnGuardarPerfil) {
                     val old = text(R.id.editContraseña); val new = text(R.id.editContraseñaNueva)
                     model.submit(text(R.id.editNombre), state.email, "", text(R.id.editTelefono), old, new)
                     label(R.id.editContraseña, ""); label(R.id.editContraseñaNueva, "")
                 }
-                click(R.id.imgEditarFoto) { photoPicker.launch("image/*") }
-                findViewById<View?>(R.id.imgEditarFoto)?.contentDescription = "Cambiar foto de perfil"
+                val openPhotoPicker = { photoPicker.launch("image/*") }
+                click(R.id.imgEditarFoto) { openPhotoPicker() }
+                click(R.id.btnEditarFotoCamara) { openPhotoPicker() }
+                click(R.id.txtCambiarFoto) { openPhotoPicker() }
+                findViewById<View?>(R.id.imgEditarFoto)?.contentDescription = getString(R.string.edit_profile_change_photo)
                 click(R.id.btnEliminar) {
                     val passwordContainer = layoutInflater.inflate(R.layout.dialog_eliminar_cuenta, null)
                     val password = passwordContainer.findViewById<EditText>(R.id.deletePassword)
@@ -171,17 +176,17 @@ class MainActivity : BaseActivity() {
                             val value = password.text.toString(); password.text.clear(); model.deleteAccount(value)
                         }.show()
                 }
-                for ((fieldId, buttonId) in listOf(
-                    R.id.etPassword to R.id.btnVerPassword,
-                    R.id.editContraseña to R.id.btnVerPasswordActual,
-                    R.id.editContraseñaNueva to R.id.btnVerPasswordNueva,
-                )) {
-                    val field = findViewById<EditText?>(fieldId)
-                    val button = findViewById<ImageButton?>(buttonId)
-                    if (field != null && button != null) passwordToggle(field, button)
-                }
+                val loginPassword = findViewById<EditText?>(R.id.etPassword)
+                val loginPasswordButton = findViewById<ImageButton?>(R.id.btnVerPassword)
+                if (loginPassword != null && loginPasswordButton != null) passwordToggle(loginPassword, loginPasswordButton)
                 if (state.screen == AccountScreen.EDIT) {
-                    label(R.id.editNombre, state.name); label(R.id.editCorreo, state.email); label(R.id.editTelefono, state.phone)
+                    label(R.id.editNombre, state.name)
+                    label(R.id.editCorreo, state.email)
+                    label(R.id.editTelefono, state.phone)
+                    label(R.id.editContraseña, "")
+                    label(R.id.editContraseñaNueva, "")
+                    findViewById<EditText?>(R.id.editCorreo)?.keyListener = null
+                    findViewById<com.google.android.material.textfield.TextInputLayout?>(R.id.tilEditCorreo)?.isEndIconCheckable = false
                 }
                 if (state.screen == AccountScreen.RECOVER) label(R.id.etCorreoRecuperar, state.email)
                 if (state.screen == AccountScreen.COMPLETE) {
@@ -195,7 +200,6 @@ class MainActivity : BaseActivity() {
                 }
             }
             enable(findViewById(android.R.id.content), !state.busy)
-            findViewById<View?>(R.id.editCorreo)?.isEnabled = false
             for (id in listOf(R.id.imgPerfilGrande, R.id.imgEditarFoto)) {
                 findViewById<ImageView?>(id)?.let { if (state.avatar != null) it.setImageBitmap(state.avatar) else it.setImageResource(R.drawable.foto_perfil) }
             }
@@ -223,7 +227,7 @@ class MainActivity : BaseActivity() {
             homeController?.render(state)
             if (state.screen == AccountScreen.WELCOME) publications.reset()
             label(R.id.txtEstado, state.message)
-            if (state.screen == AccountScreen.PROFILE) {
+            if (state.screen == AccountScreen.PROFILE || state.screen == AccountScreen.EDIT) {
                 findViewById<View?>(R.id.txtEstado)?.visibility = if (state.message.isNotBlank()) View.VISIBLE else View.GONE
             }
             findViewById<View?>(R.id.progress)?.visibility = if (state.busy) View.VISIBLE else View.GONE
